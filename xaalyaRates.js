@@ -239,7 +239,7 @@
         </div>
 
         <!-- ESPACE PUB -->
-        <p id="xaalya-estimation-disclaimer" class="mt-3 text-xs text-slate-400">Vérifier le montant réel auprès de l'opérateur avant l'envoi · <a href="transparence.html#calcul-estimation" class="underline text-emerald-400 hover:text-emerald-300 font-medium">Comment calculons-nous cette estimation ?</a> · Xaalya n'a aucun lien commercial ou de partenariat avec aucun des opérateurs de transfert listés.</p>
+        <p id="xaalya-estimation-disclaimer" class="mt-3 text-xs text-slate-400">Vérifier le montant réel auprès de l'opérateur avant l'envoi · <a href="transparence.html#calcul-estimation" class="underline hover:text-emerald-300 font-medium">Comment calculons-nous cette estimation ?</a> · Xaalya n'a aucun lien commercial ou de partenariat avec aucun des opérateurs de transfert listés.</p>
         <aside id="xaalya-ad-space" aria-label="${getRatesI18n().adAria}" class="bg-slate-900/50 border border-slate-800/80 rounded-2xl p-4 text-center">
           <div class="text-[11px] uppercase tracking-widest text-slate-500">${getRatesI18n().adTitle}</div>
           <div class="text-xs text-slate-400 mt-1">${getRatesI18n().adSub}</div>
