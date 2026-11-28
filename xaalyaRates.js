@@ -210,6 +210,41 @@
           <p class="text-[11px] text-slate-400 pt-0.5">
             Xaalya n'a aucun lien commercial ou de partenariat avec aucun des opérateurs de transfert listés.
           </p>
+        
+        <div id="xaalya-top-operators" class="bg-slate-900/70 border border-slate-800 rounded-2xl p-3 sm:p-5 space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <h3 class="text-xs sm:text-sm font-bold uppercase tracking-wider text-slate-200">${getRatesI18n().topOpsTitle}</h3>
+          </div>
+          <div class="overflow-x-auto -mx-1 sm:mx-0">
+            <table class="w-full text-left border-collapse text-[11px] sm:text-sm">
+              <thead>
+                <tr class="border-b border-slate-800 text-slate-400 text-[10px] sm:text-xs uppercase">
+                  <th class="py-2 px-1.5 sm:px-3">${getRatesI18n().colOperator}</th>
+                  <th class="py-2 px-1.5 sm:px-3">${getRatesI18n().colRange}</th>
+                  <th class="py-2 px-1.5 sm:px-3">${getRatesI18n().colCost}</th>
+                  <th class="py-2 px-1.5 sm:px-3">${getRatesI18n().colReceive}</th>
+                  <th class="py-2 px-1.5 sm:px-3 text-right">${getRatesI18n().colAction}</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-800/80">
+                ${(Array.isArray(estimates) ? estimates : []).map((item) => `
+                  <tr class="${item.profile && item.profile.neutralBenchmark ? "bg-slate-950/50 text-slate-300" : "hover:bg-slate-950/60 text-white"}">
+                    <td class="py-2.5 px-1.5 sm:px-3 font-semibold leading-tight">${item.profile ? item.profile.name : ""}</td>
+                    <td class="py-2.5 px-1.5 sm:px-3 font-mono text-[10px] sm:text-xs text-slate-300 leading-tight">${formatMoney(item.netMin, target)} – ${formatMoney(item.netMax, target)}</td>
+                    <td class="py-2.5 px-1.5 sm:px-3 font-mono text-[10px] sm:text-xs text-slate-300 whitespace-nowrap">${item.effectiveCostPct} %</td>
+                    <td class="py-2.5 px-1.5 sm:px-3 font-bold text-emerald-400 whitespace-nowrap">${formatMoney(item.netCentral, target)}</td>
+                    <td class="py-2.5 px-1.5 sm:px-3 text-right whitespace-nowrap">
+                      <a href="${item.profile ? item.profile.url : "#"}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center px-2 sm:px-3 py-1 sm:py-1.5 rounded-lg text-[10px] sm:text-xs font-semibold bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-400 border border-emerald-500/30 transition">
+                        ${getRatesI18n().btnSend}
+                      </a>
+                    </td>
+                  </tr>
+                `).join("")}
+              </tbody>
+            </table>
+          </div>
+        </div>
+
         <aside id="xaalya-ad-space" aria-label="${getRatesI18n().adAria}" class="bg-slate-900/50 border border-slate-800/80 rounded-2xl p-4 text-center">
           <div class="text-[11px] uppercase tracking-widest text-slate-500">${getRatesI18n().adTitle}</div>
           <div class="text-xs text-slate-400 mt-1">${getRatesI18n().adSub}</div>
