@@ -221,7 +221,7 @@
       locale: "fr-FR",
       netTitle: "Estimation nette Xaalya",
       refRateLabel: "Taux de référence :",
-      verifyNotice: "Vérifier le montant réel chez l'opérateur avant l'envoi"envoyer",
+      verifyNotice: "Vérifier le montant réel auprès de l'opérateur avant l'envoi.",
       topOpsTitle: "Top opérateurs non sponsorisés",
       colOperator: "Opérateur",
       colRange: "Intervalle net estimé",
