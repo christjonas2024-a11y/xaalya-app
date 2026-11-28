@@ -196,10 +196,10 @@
             ${getRatesI18n().refRateLabel} <span class="font-mono text-slate-300">1 ${source} = ${refRate.toLocaleString(getRatesI18n().locale, { maximumFractionDigits: 4 })} ${target}</span>
           </div>
           <p class="text-xs text-emerald-400 pt-1">
-            Vérifier le montant réel auprès de l'opérateur avant l'envoi · <a href="transparence.html#calcul-estimation" class="underline hover:text-emerald-300 font-medium">Comment calculons-nous cette estimation ?</a>
+            ${getRatesI18n().verifyNotice} · <a href="transparence.html#calcul-estimation" class="underline hover:text-emerald-300 font-medium">${getRatesI18n().howWeEstimateLabel}</a>
           </p>
           <p class="text-[11px] text-slate-400 pt-0.5">
-            Xaalya n'a aucun lien commercial ou de partenariat avec aucun des opérateurs de transfert listés.
+            ${getRatesI18n().noCommercialTie}
           </p>
         </div>
 
@@ -216,7 +216,7 @@
                   <th class="py-2 px-1.5 sm:px-3">${getRatesI18n().colRange}</th>
                   <th class="py-2 px-1.5 sm:px-3">${getRatesI18n().colCost}</th>
                   <th class="py-2 px-1.5 sm:px-3">${getRatesI18n().colReceive}</th>
-                  <th class="py-2 px-1.5 sm:px-3 text-right">Montant Réel à envoyer (Action)</th>
+                  <th class="py-2 px-1.5 sm:px-3 text-right">${getRatesI18n().colAction}</th>
                 </tr>
               </thead>
               <tbody class="divide-y divide-slate-800/80">
@@ -254,7 +254,7 @@
       locale: "fr-FR",
       netTitle: "Estimation nette Xaalya",
       refRateLabel: "Taux de référence :",
-      verifyNotice: "Vérifier auprès des opérateurs avant d'envoyer",
+      verifyNotice: "Vérifier le montant réel chez l'opérateur avant l'envoi"envoyer",
       topOpsTitle: "Top opérateurs non sponsorisés",
       colOperator: "Opérateur",
       colRange: "Intervalle net estimé",
@@ -264,247 +264,279 @@
       btnSend: "Envoyer",
       adAria: "Espace publicitaire",
       adTitle: "Espace pub",
-      adSub: "Emplacement réservé — Partenariat / annonce neutre"
+      adSub: "Emplacement réservé — Partenariat / annonce neutre",
+      howWeEstimateLabel: "Comment calculons-nous cette estimation ?",
+      noCommercialTie: "Xaalya n'a aucun lien commercial ou de partenariat avec aucun des opérateurs de transfert listés."
     },
     en: {
       locale: "en-GB",
       netTitle: "Xaalya Net Estimate",
       refRateLabel: "Reference rate:",
-      verifyNotice: "Verify with operators before sending",
+      verifyNotice: "Verify the actual amount with the operator before sending",
       topOpsTitle: "Top non-sponsored operators",
       colOperator: "Operator",
       colRange: "Estimated net range",
       colCost: "Estimated avg. cost",
       colReceive: "Estimated amount received",
-      colAction: "Montant Réel à envoyer (Action)",
+      colAction: "Actual Amount to Send (Action)",
       btnSend: "Send",
       adAria: "Advertising space",
       adTitle: "Ad space",
-      adSub: "Reserved slot — Neutral partnership / announcement"
+      adSub: "Reserved slot — Neutral partnership / announcement",
+      howWeEstimateLabel: "How do we calculate this estimate?",
+      noCommercialTie: "Xaalya has no commercial or partnership ties with any of the listed transfer operators."
     },
     es: {
       locale: "es-ES",
       netTitle: "Estimación neta Xaalya",
       refRateLabel: "Tipo de referencia:",
-      verifyNotice: "Verifica con los operadores antes de enviar",
+      verifyNotice: "Verifica el monto real con el operador antes de enviar",
       topOpsTitle: "Principales operadores no patrocinados",
       colOperator: "Operador",
       colRange: "Rango neto estimado",
       colCost: "Coste medio estimado",
       colReceive: "Importe estimado a recibir",
-      colAction: "Acción",
+      colAction: "Monto Real a enviar (Acción)",
       btnSend: "Enviar",
       adAria: "Espacio publicitario",
       adTitle: "Espacio publicitario",
-      adSub: "Espacio reservado — Colaboración / anuncio neutral"
+      adSub: "Espacio reservado — Colaboración / anuncio neutral",
+      howWeEstimateLabel: "¿Cómo calculamos esta estimación?",
+      noCommercialTie: "Xaalya no tiene vínculos comerciales ni de asociación con ninguno de los operadores de transferencia indicados."
     },
     pt: {
       locale: "pt-PT",
       netTitle: "Estimativa líquida Xaalya",
       refRateLabel: "Taxa de referência:",
-      verifyNotice: "Verifique com os operadores antes de enviar",
+      verifyNotice: "Verifique o valor real com a operadora antes de enviar",
       topOpsTitle: "Principais operadores não patrocinados",
       colOperator: "Operador",
       colRange: "Intervalo líquido estimado",
       colCost: "Custo médio estimado",
       colReceive: "Valor estimado a receber",
-      colAction: "Ação",
+      colAction: "Valor Real a enviar (Ação)",
       btnSend: "Enviar",
       adAria: "Espaço publicitário",
       adTitle: "Espaço publicitário",
-      adSub: "Espaço reservado — Parceria / anúncio neutro"
+      adSub: "Espaço reservado — Parceria / anúncio neutro",
+      howWeEstimateLabel: "Como calculamos esta estimativa?",
+      noCommercialTie: "A Xaalya não tem vínculos comerciais nem parcerias com nenhuma das operadoras de transferência listadas."
     },
     de: {
       locale: "de-DE",
       netTitle: "Xaalya-Nettoschätzung",
       refRateLabel: "Referenzkurs:",
-      verifyNotice: "Vor dem Senden beim Anbieter prüfen",
+      verifyNotice: "Prüfe den tatsächlichen Betrag vor dem Senden beim Anbieter",
       topOpsTitle: "Top nicht gesponserte Anbieter",
       colOperator: "Anbieter",
       colRange: "Geschätzter Nettobereich",
       colCost: "Geschätzte Ø-Kosten",
       colReceive: "Geschätzter Empfangsbetrag",
-      colAction: "Aktion",
+      colAction: "Tatsächlicher Sende-Betrag (Aktion)",
       btnSend: "Senden",
       adAria: "Werbefläche",
       adTitle: "Werbefläche",
-      adSub: "Reservierter Platz — Neutrale Partnerschaft / Anzeige"
+      adSub: "Reservierter Platz — Neutrale Partnerschaft / Anzeige",
+      howWeEstimateLabel: "Wie berechnen wir diese Schätzung?",
+      noCommercialTie: "Xaalya hat keinerlei kommerzielle Beziehungen oder Partnerschaften mit den aufgeführten Transferanbietern."
     },
     it: {
       locale: "it-IT",
       netTitle: "Stima netta Xaalya",
       refRateLabel: "Tasso di riferimento:",
-      verifyNotice: "Verifica presso gli operatori prima di inviare",
+      verifyNotice: "Verifica l'importo reale presso l'operatore prima dell'invio",
       topOpsTitle: "Migliori operatori non sponsorizzati",
       colOperator: "Operatore",
       colRange: "Intervallo netto stimato",
       colCost: "Costo medio stimato",
       colReceive: "Importo stimato ricevuto",
-      colAction: "Azione",
+      colAction: "Importo Reale da inviare (Azione)",
       btnSend: "Invia",
       adAria: "Spazio pubblicitario",
       adTitle: "Spazio pub",
-      adSub: "Spazio riservato — Partnership / annuncio neutrale"
+      adSub: "Spazio riservato — Partnership / annuncio neutrale",
+      howWeEstimateLabel: "Come calcoliamo questa stima?",
+      noCommercialTie: "Xaalya non ha alcun legame commerciale o di partnership con nessuno degli operatori di trasferimento elencati."
     },
     ar: {
       locale: "en-GB",
       netTitle: "تقدير Xaalya الصافي",
       refRateLabel: "سعر الصرف المرجعي:",
-      verifyNotice: "تحقق لدى مزوّدي الخدمة قبل الإرسال",
+      verifyNotice: "تحقق من المبلغ الفعلي لدى مزوّد الخدمة قبل الإرسال",
       topOpsTitle: "أفضل مزوّدي التحويل غير المموّلين",
       colOperator: "المزوّد",
       colRange: "النطاق الصافي المقدّر",
       colCost: "متوسط التكلفة المقدّر",
       colReceive: "المبلغ المقدّر استلامه",
-      colAction: "إجراء",
+      colAction: "المبلغ الفعلي للإرسال (إجراء)",
       btnSend: "إرسال",
       adAria: "مساحة إعلانية",
       adTitle: "مساحة إعلانية",
-      adSub: "مساحة محجوزة — شراكة أو إعلان محايد"
+      adSub: "مساحة محجوزة — شراكة أو إعلان محايد",
+      howWeEstimateLabel: "كيف نحسب هذا التقدير؟",
+      noCommercialTie: "لا تربط Xaalya أي علاقة تجارية أو شراكة بأي من مزوّدي خدمات التحويل المدرجين."
     },
     zh: {
       locale: "zh-CN",
       netTitle: "Xaalya 净额估算（ 模型）",
       refRateLabel: "参考汇率：",
-      verifyNotice: "汇款前请向汇款机构核实",
+      verifyNotice: "汇款前请向汇款机构核实实际金额",
       topOpsTitle: "热门非赞助汇款机构",
       colOperator: "机构",
       colRange: "预计净收款区间",
       colCost: "预计平均成本",
       colReceive: "预计收款金额",
-      colAction: "操作",
+      colAction: "实际汇款金额（操作）",
       btnSend: "汇款",
       adAria: "广告位",
       adTitle: "广告位",
-      adSub: "预留位置 — 中立合作 / 公告"
+      adSub: "预留位置 — 中立合作 / 公告",
+      howWeEstimateLabel: "我们如何计算此估算？",
+      noCommercialTie: "Xaalya 与所列任何汇款机构均无商业关系或合作伙伴关系。"
     },
     sw: {
       locale: "en-GB",
       netTitle: "Makadirio halisi ya Xaalya",
       refRateLabel: "Kiwango cha marejeleo:",
-      verifyNotice: "Thibitisha na watoa huduma kabla ya kutuma",
+      verifyNotice: "Thibitisha kiasi halisi kwa mtoa huduma kabla ya kutuma",
       topOpsTitle: "Watoa huduma bora wasiodhaminiwa",
       colOperator: "Mtoa huduma",
       colRange: "Kiwango halisi kinachokadiriwa",
       colCost: "Gharama ya wastani",
       colReceive: "Kiasi kinachokadiriwa kupokelewa",
-      colAction: "Hatua",
+      colAction: "Kiasi Halisi cha Kutuma (Hatua)",
       btnSend: "Tuma",
       adAria: "Nafasi ya tangazo",
       adTitle: "Tangazo",
-      adSub: "Nafasi iliyohifadhiwa — Ushirikiano / tangazo huru"
+      adSub: "Nafasi iliyohifadhiwa — Ushirikiano / tangazo huru",
+      howWeEstimateLabel: "Tunakadiriaje kiasi hiki?",
+      noCommercialTie: "Xaalya haina uhusiano wa kibiashara wala ubia na mtoa huduma yeyote wa uhamisho aliyeorodheshwa."
     },
     am: {
       locale: "en-GB",
       netTitle: "የXaalya የተጣራ ግምት",
       refRateLabel: "የማጣቀሻ ተመን:",
-      verifyNotice: "ከመላክዎ በፊት ከአገልግሎት ሰጪዎች ጋር ያረጋግጡ",
+      verifyNotice: "ከመላክዎ በፊት ትክክለኛውን መጠን ከአገልግሎት ሰጪው ያረጋግጡ",
       topOpsTitle: "ያልተደገፉ ዋና አገልግሎት ሰጪዎች",
       colOperator: "አገልግሎት ሰጪ",
       colRange: "የተገመተ የተጣራ ክልል",
       colCost: "አማካይ ወጪ ግምት",
       colReceive: "የሚደርስ መጠን ግምት",
-      colAction: "እርምጃ",
+      colAction: "የሚላክ ትክክለኛ መጠን (እርምጃ)",
       btnSend: "ላክ",
       adAria: "የማስታወቂያ ቦታ",
       adTitle: "ማስታወቂያ",
-      adSub: "የተያዘ ቦታ — ገለልተኛ አጋርነት / ማስታወቂያ"
+      adSub: "የተያዘ ቦታ — ገለልተኛ አጋርነት / ማስታወቂያ",
+      howWeEstimateLabel: "ይህን ግምት እንዴት እናሰላለን?",
+      noCommercialTie: "Xaalya ከተዘረዘሩት የገንዘብ አስተላላፊ አገልግሎት ሰጪዎች ጋር ምንም ዓይነት የንግድ ወይም የሽርክና ግንኙነት የለውም።"
     },
     yo: {
       locale: "en-GB",
       netTitle: "Ìṣírò àpapọ̀ Xaalya",
       refRateLabel: "Oṣùwọ̀n ìtọ́kasí:",
-      verifyNotice: "Ṣàyẹ̀wò pẹ̀lú àwọn olùpèsè kí o tó fi ránṣẹ́",
+      verifyNotice: "Ṣàyẹ̀wò iye gidi pẹ̀lú olùpèsè kí o tó fi ránṣẹ́",
       topOpsTitle: "Àwọn olùpèsè tó dára jù láìní ìpolówó",
       colOperator: "Olùpèsè",
       colRange: "Ìwọ̀n àpapọ̀ tí a fojú bù",
       colCost: "Ìdá iye owó ìnáwó",
       colReceive: "Iye tí a fojú bù pé yóò dé",
-      colAction: "Ìgbésẹ̀",
+      colAction: "Iye Gidi láti Firánṣẹ́ (Ìgbésẹ̀)",
       btnSend: "Fi ránṣẹ́",
       adAria: "Ààyè ìpolówó",
       adTitle: "Ìpolówó",
-      adSub: "Ààyè tí a yà sọ́tọ̀ — Ìbáṣepọ̀ / ìkéde"
+      adSub: "Ààyè tí a yà sọ́tọ̀ — Ìbáṣepọ̀ / ìkéde",
+      howWeEstimateLabel: "Báwo la ṣe ń ṣírò ìṣirò yìí?",
+      noCommercialTie: "Xaalya kò ní àjọṣe ìṣòwò tàbí ìbákẹ́gbẹ́ pẹ̀lú èyíkéyìí nínú àwọn olùpèsè ìfiránṣẹ́ tí a tò."
     },
     ha: {
       locale: "en-GB",
       netTitle: "Ƙididdigar tsantsa ta Xaalya",
       refRateLabel: "Farashin musaya na asali:",
-      verifyNotice: "Tabbatar da masu aiko da kuɗi kafin ka tura",
+      verifyNotice: "Tabbatar da ainihin kuɗin wajen mai aiko da kuɗi kafin ka tura",
       topOpsTitle: "Manyan masu aiko da kuɗi ba tare da talla ba",
       colOperator: "Mai aiko",
       colRange: "Kewayon tsantsa da aka ƙiyasta",
       colCost: "Matsakaicin farashi",
       colReceive: "Adadin da aka ƙiyasta za a karɓa",
-      colAction: "Mataki",
+      colAction: "Ainihin Kuɗin da za a tura (Mataki)",
       btnSend: "Tura",
       adAria: "Wurin talla",
       adTitle: "Wurin talla",
-      adSub: "Wuri na musamman — Haɗin gwiwa / sanarwa"
+      adSub: "Wuri na musamman — Haɗin gwiwa / sanarwa",
+      howWeEstimateLabel: "Yaya muke ƙididdige wannan kimantawa?",
+      noCommercialTie: "Xaalya ba ta da wata alaƙar kasuwanci ko haɗin gwiwa da kowane mai ba da sabis na tura kuɗi da aka jera."
     },
     zu: {
       locale: "en-GB",
       netTitle: "Isilinganiso esiphelele se-Xaalya",
       refRateLabel: "Izinga lesithenjwa:",
-      verifyNotice: "Qinisekisa nabanikezeli ngaphambi kokuthumela",
+      verifyNotice: "Qinisekisa inani langempela kumhlinzeki ngaphambi kokuthumela",
       topOpsTitle: "Abanikezeli abaphezulu abangaxhasiwe",
       colOperator: "Umnikezeli",
       colRange: "Ibanga elilinganiselwe",
       colCost: "Izindleko ezilinganiselwe",
       colReceive: "Imali elinganiselwe ezotholwa",
-      colAction: "Isenzo",
+      colAction: "Inani Langempela Lokuthumela (Isenzo)",
       btnSend: "Thumela",
       adAria: "Isikhala sesikhangiso",
       adTitle: "Isikhangiso",
-      adSub: "Isikhala esigciniwe — Ubambiswano / isimemezelo"
+      adSub: "Isikhala esigciniwe — Ubambiswano / isimemezelo",
+      howWeEstimateLabel: "Silubala kanjani lolu qagelo?",
+      noCommercialTie: "I-Xaalya ayinabudlelwano bezohwebo noma ubudlelwano nanoma yimuphi umhlinzeki wokudlulisa imali obaluliwe."
     },
     sn: {
       locale: "en-GB",
       netTitle: "Fungidziro yakachena yeXaalya",
       refRateLabel: "Mutengo wekuyera:",
-      verifyNotice: "Ongorora nevanotumira mari usati watumira",
+      verifyNotice: "Ongorora huwandu chaihwo kumupi webasa usati watumira",
       topOpsTitle: "Vanotumira mari vakasarudzika vasina kushambadzwa",
       colOperator: "Mutumiri",
       colRange: "Huwandu hunofungidzirwa",
       colCost: "Mutengo wepakati unofungidzirwa",
       colReceive: "Mari inofungidzirwa kugamuchirwa",
-      colAction: "Chiito",
+      colAction: "Huwandu Chaihwo Hwekutumira (Chiito)",
       btnSend: "Tumira",
       adAria: "Nzvimbo yekushambadza",
       adTitle: "Shambadziro",
-      adSub: "Nzvimbo yakachengeterwa — Kudyidzana / chiziviso"
+      adSub: "Nzvimbo yakachengeterwa — Kudyidzana / chiziviso",
+      howWeEstimateLabel: "Tinoverenga sei fungidziro iyi?",
+      noCommercialTie: "Xaalya haina hukama hwekutengeserana kana kudyidzana nechero chero chipi chezvikamu zvekutumira mari zvakanyorwa."
     },
     ln: {
       locale: "fr-FR",
       netTitle: "Bokaboli ya solo ya Xaalya",
       refRateLabel: "Taux ya référence :",
-      verifyNotice: "Tala malamu epai ya ba opérateurs liboso ya kotinda",
+      verifyNotice: "Tala malamu motango ya solo epai ya opérateur liboso ya kotinda",
       topOpsTitle: "Ba opérateurs minene bazangi sponsor",
       colOperator: "Opérateur",
       colRange: "Motuya ya pɛtɛɛ oyo ekoki kozwa",
       colCost: "Ntalo ya mwayene",
       colReceive: "Mbongo oyo ekoki kokoma",
-      colAction: "Mosala",
+      colAction: "Motango ya Solo ya Kotinda (Mosala)",
       btnSend: "Tinda",
       adAria: "Esika ya piblisite",
       adTitle: "Piblisite",
-      adSub: "Esika ebombami — Boyokani / liyebisi"
+      adSub: "Esika ebombami — Boyokani / liyebisi",
+      howWeEstimateLabel: "Ndenge nini tosalaka calcul oyo?",
+      noCommercialTie: "Xaalya ezali na boyokani ya mombongo to ya boyokani te na ba opérateurs nyonso ya botindi oyo batángi."
     },
     wo: {
       locale: "fr-FR",
       netTitle: "Nattub Xaalya bu leer",
       refRateLabel: "Nattub wéccoo :",
-      verifyNotice: "Seetal ci opérateurs yi bala ngay yónnee",
+      verifyNotice: "Seetal ci opérateur bi xaalis bi nu wóor bala ngay yónnee",
       topOpsTitle: "Opérateurs yi gën te amul sponsor",
       colOperator: "Opérateur",
       colRange: "Li ñu yaakaar ci xaalis bu mat",
       colCost: "Njàggat bu ñu yaakaar",
       colReceive: "Xaalis bi ñu yaakaar mu jot",
-      colAction: "Jëf",
+      colAction: "Xaalis Bu Wóor Bu Ñuy Yónnee (Jëf)",
       btnSend: "Yónnee",
       adAria: "Bérabub yégle",
       adTitle: "Yégle",
-      adSub: "Bérab bu ñu téye — Lëkkaloo / yégle"
+      adSub: "Bérab bu ñu téye — Lëkkaloo / yégle",
+      howWeEstimateLabel: "Naka lanuy limale natt bii?",
+      noCommercialTie: "Xaalya amul benn lëkkaloo walla ànd ak benn opérateur bu ñu lim ci wàllu yónnee xaalis."
     }
   };
 
