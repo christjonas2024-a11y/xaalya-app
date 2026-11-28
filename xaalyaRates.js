@@ -196,7 +196,7 @@
             ${getRatesI18n().refRateLabel} <span class="font-mono text-slate-300">1 ${source} = ${refRate.toLocaleString(getRatesI18n().locale, { maximumFractionDigits: 4 })} ${target}</span>
           </div>
           <p class="text-xs text-emerald-400 pt-1">
-            Vérifier le montant réel auprès de l'opérateur avant l'envoi · <a href="transparence.html#calcul-estimation" class="underline hover:text-emerald-300 font-medium">Comment calculons-nous cette estimation ?</a>
+            ${getRatesI18n().verifyNotice} <a href="transparence.html#calcul-estimation" class="underline hover:text-emerald-300 font-medium">[Comment calculons-nous cette estimation ?]</a>
           </p>
           <p class="text-[11px] text-slate-400 pt-0.5">
             Xaalya n'a aucun lien commercial ou de partenariat avec aucun des opérateurs de transfert listés.
