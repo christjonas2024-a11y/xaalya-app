@@ -8,12 +8,12 @@
     { id: "taptap", name: "Taptap Send", category: "digital", costOffset: -0.0012, neutralBenchmark: false, url: "https://www.taptapsend.com/" },
     { id: "lemfi", name: "Lemfi", category: "digital", costOffset: 0.0000, neutralBenchmark: false, url: "https://lemfi.com/" },
     { id: "paysend", name: "Paysend", category: "digital", costOffset: 0.0012, neutralBenchmark: false, url: "https://paysend.com/" },
-    { id: "wise", name: "Wise", category: "digital", costOffset: 0.0020, neutralBenchmark: false, url: "https://wise.com/fr/send-money/" },
-    { id: "remitly", name: "Remitly", category: "digital", costOffset: 0.0028, neutralBenchmark: false, url: "https://www.remitly.com/fr/home" },
-    { id: "worldremit", name: "WorldRemit", category: "digital", costOffset: 0.0035, neutralBenchmark: false, url: "https://www.worldremit.com/fr" },
+    { id: "wise", name: "Wise", category: "digital", costOffset: 0.0020, neutralBenchmark: false, url: "https://wise.com/us/send-money/" },
+    { id: "remitly", name: "Remitly", category: "digital", costOffset: 0.0028, neutralBenchmark: false, url: "https://www.remitly.com/us/en/money-transfer" },
+    { id: "worldremit", name: "WorldRemit", category: "digital", costOffset: 0.0035, neutralBenchmark: false, url: "https://www.worldremit.com/en-us" },
     { id: "wu", name: "Western Union", category: "traditional", costOffset: -0.0030, neutralBenchmark: false, url: "https://www.westernunion.com/fr/fr/web/send-money.html" },
-    { id: "mg", name: "MoneyGram", category: "traditional", costOffset: 0.0000, neutralBenchmark: false, url: "https://www.moneygram.com/m/fr/fr/send.html" },
-    { id: "ria", name: "Ria Money Transfer", category: "traditional", costOffset: 0.0025, neutralBenchmark: false, url: "https://www.riamoneytransfer.com/fr/fr/" }
+    { id: "mg", name: "MoneyGram", category: "traditional", costOffset: 0.0000, neutralBenchmark: false, url: "https://www.moneygram.com/us/en" },
+    { id: "ria", name: "Ria Money Transfer", category: "traditional", costOffset: 0.0025, neutralBenchmark: false, url: "https://www.riamoneytransfer.com/en-us/" }
   ];
 
   const CORRIDOR_PRIORS = {

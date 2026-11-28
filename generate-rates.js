@@ -68,15 +68,15 @@ async function executerMiseAJourXaalya() {
         operateurs = JSON.parse(rawConfig);
     } catch (err) {
         operateurs = [
-            { nom: "NALA", fraisFixes: 1.50, margeSpread: 0.003, delai: "Instantané", url: "https://www.nala.com", promoRawText: "" },
+            { nom: "NALA", fraisFixes: 1.50, margeSpread: 0.003, delai: "Instantané", url: "https://www.nala.com/", promoRawText: "" },
             { nom: "Lemfi", fraisFixes: 0.00, margeSpread: 0.002, delai: "Instantané", url: "https://lemfi.com", promoRawText: "Frais offerts jusqu'au 31/12/2026", promoType: "FREE_FEES" },
             { nom: "Taptap Send", fraisFixes: 0.99, margeSpread: 0.0045, delai: "Instantané", url: "https://www.taptapsend.com", promoRawText: "" },
             { nom: "Sendwave", fraisFixes: 0.00, margeSpread: 0.0075, delai: "Instantané", url: "https://www.sendwave.com", promoRawText: "" },
             { nom: "Chipper Cash", fraisFixes: 0.00, margeSpread: 0.008, delai: "Instantané", url: "https://chippercash.com", promoRawText: "" },
-            { nom: "Wise", fraisFixes: 2.50, margeSpread: 0.001, delai: "1-2 jours", url: "https://wise.com", promoRawText: "" },
+            { nom: "Wise", fraisFixes: 2.50, margeSpread: 0.001, delai: "1-2 jours", url: "https://wise.com/us/send-money/", promoRawText: "" },
             { nom: "Paysend", fraisFixes: 1.50, margeSpread: 0.006, delai: "Instantané", url: "https://paysend.com", promoRawText: "" },
-            { nom: "Remitly", fraisFixes: 1.99, margeSpread: 0.0095, delai: "Instantané", url: "https://www.remitly.com", promoRawText: "" },
-            { nom: "WorldRemit", fraisFixes: 1.99, margeSpread: 0.0085, delai: "Quelques minutes", url: "https://www.worldremit.com", promoRawText: "" },
+            { nom: "Remitly", fraisFixes: 1.99, margeSpread: 0.0095, delai: "Instantané", url: "https://www.remitly.com/us/en/money-transfer", promoRawText: "" },
+            { nom: "WorldRemit", fraisFixes: 1.99, margeSpread: 0.0085, delai: "Quelques minutes", url: "https://www.worldremit.com/en-us", promoRawText: "" },
             { nom: "Western Union", fraisFixes: 3.90, margeSpread: 0.016, delai: "Instantané", url: "https://www.westernunion.com", promoRawText: "" }
         ];
     }
