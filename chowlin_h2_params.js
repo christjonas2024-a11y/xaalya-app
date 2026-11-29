@@ -127,7 +127,9 @@
     const beta = opCfg
       ? (liveRefRate && baseRef ? opCfg.beta * (liveRefRate / baseRef) : opCfg.beta)
       : (liveRefRate || baseRef || 1);
-    return beta * (Number(amount) + Number(alphaSrc));
+    const effectiveSourceAmount = Math.max(0, Number(amount) + Number(alphaSrc || 0));
+    const safeBeta = Number.isFinite(Number(beta)) && Number(beta) > 0 ? Number(beta) : 0;
+    return safeBeta * effectiveSourceAmount;
   }
 
   return {
