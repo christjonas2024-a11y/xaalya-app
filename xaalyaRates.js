@@ -177,28 +177,64 @@
   function formatMoney(val, currency) {
     return `${Number(val).toLocaleString("fr-FR", { minimumFractionDigits: 1, maximumFractionDigits: 2 })} ${currency}`;
   }
-
   function renderOrderedSections(container, payload) {
     const { source, target, refRate, stamp, estimates, isNewDailyStamp } = payload;
-    const bestNonNeutral = estimates.find((e) => !e.profile.neutralBenchmark) || estimates[0];
+    const list = Array.isArray(estimates) ? estimates : [];
+    const bestNonNeutral = list.find((e) => !e.profile.neutralBenchmark) || list[0];
+
+    const netDisplay = bestNonNeutral
+      ? formatMoney(bestNonNeutral.netCentral, target)
+      : "—";
+
+    const rowsHtml = list.length
+      ? list.map((item) => `
+          <tr class="${item.profile && item.profile.neutralBenchmark ? "bg-slate-950/50 text-slate-300" : "hover:bg-slate-950/60 text-white"}">
+            <td class="py-2.5 px-1.5 sm:px-3 font-semibold leading-tight">${item.profile ? item.profile.name : ""}</td>
+            <td class="py-2.5 px-1.5 sm:px-3 font-mono text-[10px] sm:text-xs text-slate-300 leading-tight">${formatMoney(item.netMin, target)} – ${formatMoney(item.netMax, target)}</td>
+            <td class="py-2.5 px-1.5 sm:px-3 font-mono text-[10px] sm:text-xs text-slate-300 whitespace-nowrap">${item.effectiveCostPct} %</td>
+            <td class="py-2.5 px-1.5 sm:px-3 font-bold text-emerald-400 whitespace-nowrap">${formatMoney(item.netCentral, target)}</td>
+            <td class="py-2.5 px-1.5 sm:px-3 text-right whitespace-nowrap">
+              <a href="${item.profile ? item.profile.url : "#"}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center px-2 sm:px-3 py-1 sm:py-1.5 rounded-lg text-[10px] sm:text-xs font-semibold bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-400 border border-emerald-500/30 transition">
+                ${getRatesI18n().btnSend}
+              </a>
+            </td>
+          </tr>
+        `).join("")
+      : `<tr><td colspan="5" class="py-4 text-center text-slate-400 text-xs">Aucun opérateur disponible pour ce corridor.</td></tr>`;
+
+    // Bloc Résultat détaché dans son propre conteneur au-dessus de container
+    let detachedHost = document.getElementById("xaalya-result-detached-host");
+    if (!detachedHost && container && container.parentNode) {
+      detachedHost = document.createElement("div");
+      detachedHost.id = "xaalya-result-detached-host";
+      detachedHost.style.marginBottom = "2.5rem";
+      container.parentNode.insertBefore(detachedHost, container);
+    }
+
+    const resultCardHtml = `
+      <div id="xaalya-result-block" style="margin-bottom: 2.5rem;" class="bg-slate-900/90 border border-slate-700/80 rounded-2xl p-6 text-center space-y-2 shadow-md" data-xaalya-detached="true">
+        <div class="text-xs font-semibold uppercase tracking-wider text-slate-200">
+          ${getRatesI18n().netTitle}
+        </div>
+        <div id="xaalya-net-main" class="text-2xl sm:text-3xl font-black text-emerald-400 pt-1">
+          ${netDisplay}
+        </div>
+        <div class="text-xs text-slate-400">
+          ${getRatesI18n().refRateLabel} <span class="font-mono text-slate-300">1 ${source} = ${Number(refRate).toLocaleString(getRatesI18n().locale, { maximumFractionDigits: 4 })} ${target}</span>
+        </div>
+        <p class="text-xs text-emerald-400 pt-1">
+          ${getRatesI18n().verifyNotice} <a href="transparence.html#calcul-estimation" class="underline hover:text-emerald-300 font-medium">[Comment calculons-nous cette estimation ?]</a>
+        </p>
+      </div>
+    `;
+
+    if (detachedHost) {
+      detachedHost.innerHTML = resultCardHtml;
+    }
 
     container.innerHTML = `
-      <div class="space-y-6" data-xaalya-ordered="true">
-        <!-- 2. ESTIMATION NETTE XAALYA — CENTRÉ -->
-        <div id="xaalya-result-block" class="bg-slate-900/90 border border-slate-800 rounded-2xl p-6 text-center space-y-2">
-          <div class="text-xs font-semibold uppercase tracking-wider text-slate-200">
-            ${getRatesI18n().netTitle}
-          </div>
-<div id="xaalya-net-main" class="text-2xl sm:text-3xl font-black text-emerald-400 pt-1">
-            ${formatMoney(bestNonNeutral.netCentral, target)}
-          </div>
-          <div class="text-xs text-slate-400">
-            ${getRatesI18n().refRateLabel} <span class="font-mono text-slate-300">1 ${source} = ${refRate.toLocaleString(getRatesI18n().locale, { maximumFractionDigits: 4 })} ${target}</span>
-          </div>
-          <p class="text-xs text-emerald-400 pt-1">
-            ${getRatesI18n().verifyNotice} <a href="transparence.html#calcul-estimation" class="underline hover:text-emerald-300 font-medium">[Comment calculons-nous cette estimation ?]</a>
-          </p>
-        
+      ${detachedHost ? "" : resultCardHtml}
+      <div style="margin-top: 2.5rem;" class="space-y-6" data-xaalya-ordered="true">
         <div id="xaalya-top-operators" class="bg-slate-900/70 border border-slate-800 rounded-2xl p-3 sm:p-5 space-y-3">
           <div class="flex items-center justify-between gap-2">
             <h3 class="text-xs sm:text-sm font-bold uppercase tracking-wider text-slate-200">${getRatesI18n().topOpsTitle}</h3>
@@ -215,21 +251,12 @@
                 </tr>
               </thead>
               <tbody class="divide-y divide-slate-800/80">
-                ${(Array.isArray(estimates) ? estimates : []).map((item) => `
-                  <tr class="${item.profile && item.profile.neutralBenchmark ? "bg-slate-950/50 text-slate-300" : "hover:bg-slate-950/60 text-white"}">
-                    <td class="py-2.5 px-1.5 sm:px-3 font-semibold leading-tight">${item.profile ? item.profile.name : ""}</td>
-                    <td class="py-2.5 px-1.5 sm:px-3 font-mono text-[10px] sm:text-xs text-slate-300 leading-tight">${formatMoney(item.netMin, target)} – ${formatMoney(item.netMax, target)}</td>
-                    <td class="py-2.5 px-1.5 sm:px-3 font-mono text-[10px] sm:text-xs text-slate-300 whitespace-nowrap">${item.effectiveCostPct} %</td>
-                    <td class="py-2.5 px-1.5 sm:px-3 font-bold text-emerald-400 whitespace-nowrap">${formatMoney(item.netCentral, target)}</td>
-                    <td class="py-2.5 px-1.5 sm:px-3 text-right whitespace-nowrap">
-                      <a href="${item.profile ? item.profile.url : "#"}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center px-2 sm:px-3 py-1 sm:py-1.5 rounded-lg text-[10px] sm:text-xs font-semibold bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-400 border border-emerald-500/30 transition">
-                        ${getRatesI18n().btnSend}
-                      </a>
-                    </td>
-                  </tr>
-                `).join("")}
+                ${rowsHtml}
               </tbody>
             </table>
+          </div>
+          <div id="xaalya-top-operators-footer" class="pt-3 mt-2 border-t border-slate-800 text-xs text-slate-300 text-center">
+            Xaalya n'a aucun lien commercial ou de partenariat avec aucun des opérateurs de transfert listés.
           </div>
         </div>
 
