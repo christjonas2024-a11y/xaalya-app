@@ -501,3 +501,13 @@
     computeAllCorridors
   };
 });
+
+// --- Chow-Lin H2 Calibration Hook (2026-11-29) ---
+const __chowlinH2 = (typeof require === "function")
+  ? (() => { try { return require("./chowlin_h2_params.js"); } catch (_) { return globalThis.XaalyaChowLinH2 || null; } })()
+  : (globalThis.XaalyaChowLinH2 || null);
+if (__chowlinH2) {
+  if (typeof module === "object" && module.exports) {
+    module.exports.chowlinH2 = __chowlinH2;
+  }
+}
