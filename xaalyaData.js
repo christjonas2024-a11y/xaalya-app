@@ -498,11 +498,66 @@
     getCorridorProfile,
     buildChannelComparison,
     buildGovernanceMetadata,
-    computeAllCorridors
+    computeAllCorridors,
+    computeNeoTechEstimates
   };
 });
 
 // --- Chow-Lin H2 Calibration Hook (2026-11-29) ---
+
+  function computeNeoTechEstimates({ source, target, amount, liveRefRate = null, ratesData = null } = {}) {
+    const srcCode = String(source || "").toUpperCase();
+    const tgtCode = String(target || "").toUpperCase();
+    const corridor = srcCode + "/" + tgtCode;
+    const amt = Number(amount);
+    const estFn = (__chowlinH2 && typeof __chowlinH2.estimateNeoTechNet === "function")
+      ? __chowlinH2.estimateNeoTechNet
+      : null;
+
+    let refRate = Number(liveRefRate);
+    if (!Number.isFinite(refRate) || refRate <= 0) {
+      if (typeof getReferenceRate === "function") {
+        refRate = Number(getReferenceRate({ source: srcCode, target: tgtCode, ratesData }));
+      }
+      if ((!Number.isFinite(refRate) || refRate <= 0) && __chowlinH2 && __chowlinH2.CHOWLIN_H2_PARAMS && __chowlinH2.CHOWLIN_H2_PARAMS.corridors && __chowlinH2.CHOWLIN_H2_PARAMS.corridors[corridor]) {
+        refRate = Number(__chowlinH2.CHOWLIN_H2_PARAMS.corridors[corridor].ref_rate);
+      }
+    }
+
+    const operators = ["lemfi", "nala", "taptapsend", "sendwave", "paysend"];
+    const paramsObj = (__chowlinH2 && __chowlinH2.CHOWLIN_H2_PARAMS) ? __chowlinH2.CHOWLIN_H2_PARAMS : {};
+    const corrCfg = (paramsObj.corridors && paramsObj.corridors[corridor]) ? paramsObj.corridors[corridor] : null;
+
+    return operators.map((op) => {
+      const opCfg = (corrCfg && corrCfg.operators && corrCfg.operators[op]) ? corrCfg.operators[op] : null;
+      const defaultOp = (paramsObj.defaults_by_operator && paramsObj.defaults_by_operator[op]) ? paramsObj.defaults_by_operator[op] : { alpha_src: 0 };
+      const alphaSrc = opCfg ? opCfg.alpha_src : defaultOp.alpha_src;
+      const rawSourceSum = amt + Number(alphaSrc || 0);
+      const clampedSourceAmount = Math.max(0, rawSourceSum);
+      const isClamped = rawSourceSum <= 0;
+      const isCalibratedCorridor = Boolean(opCfg);
+      const netEstimated = estFn
+        ? estFn(corridor, op, amt, Number.isFinite(refRate) && refRate > 0 ? refRate : null, paramsObj)
+        : (Number.isFinite(refRate) && refRate > 0 ? refRate * clampedSourceAmount : null);
+      const effectiveRate = (Number.isFinite(netEstimated) && amt > 0) ? (netEstimated / amt) : null;
+
+      return {
+        corridor,
+        source: srcCode,
+        target: tgtCode,
+        operator: op,
+        amount: amt,
+        alphaSrc: Number(alphaSrc || 0),
+        netEstimated,
+        effectiveRate,
+        refRate: Number.isFinite(refRate) && refRate > 0 ? refRate : null,
+        clampedSourceAmount,
+        isClamped,
+        isCalibratedCorridor
+      };
+    });
+  }
+
 const __chowlinH2 = (typeof require === "function")
   ? (() => { try { return require("./chowlin_h2_params.js"); } catch (_) { return globalThis.XaalyaChowLinH2 || null; } })()
   : (globalThis.XaalyaChowLinH2 || null);
