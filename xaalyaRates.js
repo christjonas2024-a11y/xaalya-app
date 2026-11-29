@@ -185,7 +185,7 @@
     if (!match) return;
     const sectionEl = match.tagName === "SECTION" ? match : match.closest("section") || match;
     const wrapper = document.createElement("div");
-    wrapper.innerHTML = "<aside id=\"xaalya-diaspora-pros\" aria-label=\"Les professionnels de confiance de la diaspora\" class=\"mt-6 bg-slate-900/60 border border-slate-800 rounded-2xl p-5 text-center space-y-1.5\">\n  <h2 class=\"text-base sm:text-lg font-bold text-white\">Les professionnels de confiance de la diaspora</h2>\n  <p class=\"text-xs sm:text-sm text-slate-300\">Le Réseau Xaalya — Annuaire des partenaires et services pour vos projets au pays.</p>\n  <p class=\"text-[11px] text-slate-500 pt-1\">Emplacement réservé — Partenariat / annonce neutre.</p>\n</aside>";
+    wrapper.innerHTML = "\n</aside>";
     const node = wrapper.firstElementChild;
     if (node && sectionEl && sectionEl.parentNode) {
       sectionEl.insertAdjacentElement("afterend", node);
@@ -293,9 +293,6 @@
       colReceive: "Montant à recevoir estimé",
       colAction: "Montant Réel à envoyer (Action)",
       btnSend: "Envoyer",
-      adAria: "Espace publicitaire",
-      adTitle: "Espace pub",
-      adSub: "Emplacement réservé — Partenariat / annonce neutre",
       howWeEstimateLabel: "Comment calculons-nous cette estimation ?",
       noCommercialTie: "Xaalya n'a aucun lien commercial ou de partenariat avec aucun des opérateurs de transfert listés."
     },
@@ -311,9 +308,6 @@
       colReceive: "Estimated amount received",
       colAction: "Actual Amount to Send (Action)",
       btnSend: "Send",
-      adAria: "Advertising space",
-      adTitle: "Ad space",
-      adSub: "Reserved slot — Neutral partnership / announcement",
       howWeEstimateLabel: "How do we calculate this estimate?",
       noCommercialTie: "Xaalya has no commercial or partnership ties with any of the listed transfer operators."
     },
@@ -329,9 +323,6 @@
       colReceive: "Importe estimado a recibir",
       colAction: "Monto Real a enviar (Acción)",
       btnSend: "Enviar",
-      adAria: "Espacio publicitario",
-      adTitle: "Espacio publicitario",
-      adSub: "Espacio reservado — Colaboración / anuncio neutral",
       howWeEstimateLabel: "¿Cómo calculamos esta estimación?",
       noCommercialTie: "Xaalya no tiene vínculos comerciales ni de asociación con ninguno de los operadores de transferencia indicados."
     },
@@ -347,9 +338,6 @@
       colReceive: "Valor estimado a receber",
       colAction: "Valor Real a enviar (Ação)",
       btnSend: "Enviar",
-      adAria: "Espaço publicitário",
-      adTitle: "Espaço publicitário",
-      adSub: "Espaço reservado — Parceria / anúncio neutro",
       howWeEstimateLabel: "Como calculamos esta estimativa?",
       noCommercialTie: "A Xaalya não tem vínculos comerciais nem parcerias com nenhuma das operadoras de transferência listadas."
     },
@@ -365,9 +353,6 @@
       colReceive: "Geschätzter Empfangsbetrag",
       colAction: "Tatsächlicher Sende-Betrag (Aktion)",
       btnSend: "Senden",
-      adAria: "Werbefläche",
-      adTitle: "Werbefläche",
-      adSub: "Reservierter Platz — Neutrale Partnerschaft / Anzeige",
       howWeEstimateLabel: "Wie berechnen wir diese Schätzung?",
       noCommercialTie: "Xaalya hat keinerlei kommerzielle Beziehungen oder Partnerschaften mit den aufgeführten Transferanbietern."
     },
@@ -383,9 +368,6 @@
       colReceive: "Importo stimato ricevuto",
       colAction: "Importo Reale da inviare (Azione)",
       btnSend: "Invia",
-      adAria: "Spazio pubblicitario",
-      adTitle: "Spazio pub",
-      adSub: "Spazio riservato — Partnership / annuncio neutrale",
       howWeEstimateLabel: "Come calcoliamo questa stima?",
       noCommercialTie: "Xaalya non ha alcun legame commerciale o di partnership con nessuno degli operatori di trasferimento elencati."
     },
@@ -401,9 +383,6 @@
       colReceive: "المبلغ المقدّر استلامه",
       colAction: "المبلغ الفعلي للإرسال (إجراء)",
       btnSend: "إرسال",
-      adAria: "مساحة إعلانية",
-      adTitle: "مساحة إعلانية",
-      adSub: "مساحة محجوزة — شراكة أو إعلان محايد",
       howWeEstimateLabel: "كيف نحسب هذا التقدير؟",
       noCommercialTie: "لا تربط Xaalya أي علاقة تجارية أو شراكة بأي من مزوّدي خدمات التحويل المدرجين."
     },
@@ -419,9 +398,6 @@
       colReceive: "预计收款金额",
       colAction: "实际汇款金额（操作）",
       btnSend: "汇款",
-      adAria: "广告位",
-      adTitle: "广告位",
-      adSub: "预留位置 — 中立合作 / 公告",
       howWeEstimateLabel: "我们如何计算此估算？",
       noCommercialTie: "Xaalya 与所列任何汇款机构均无商业关系或合作伙伴关系。"
     },
@@ -437,9 +413,6 @@
       colReceive: "Kiasi kinachokadiriwa kupokelewa",
       colAction: "Kiasi Halisi cha Kutuma (Hatua)",
       btnSend: "Tuma",
-      adAria: "Nafasi ya tangazo",
-      adTitle: "Tangazo",
-      adSub: "Nafasi iliyohifadhiwa — Ushirikiano / tangazo huru",
       howWeEstimateLabel: "Tunakadiriaje kiasi hiki?",
       noCommercialTie: "Xaalya haina uhusiano wa kibiashara wala ubia na mtoa huduma yeyote wa uhamisho aliyeorodheshwa."
     },
@@ -455,9 +428,6 @@
       colReceive: "የሚደርስ መጠን ግምት",
       colAction: "የሚላክ ትክክለኛ መጠን (እርምጃ)",
       btnSend: "ላክ",
-      adAria: "የማስታወቂያ ቦታ",
-      adTitle: "ማስታወቂያ",
-      adSub: "የተያዘ ቦታ — ገለልተኛ አጋርነት / ማስታወቂያ",
       howWeEstimateLabel: "ይህን ግምት እንዴት እናሰላለን?",
       noCommercialTie: "Xaalya ከተዘረዘሩት የገንዘብ አስተላላፊ አገልግሎት ሰጪዎች ጋር ምንም ዓይነት የንግድ ወይም የሽርክና ግንኙነት የለውም።"
     },
@@ -473,9 +443,6 @@
       colReceive: "Iye tí a fojú bù pé yóò dé",
       colAction: "Iye Gidi láti Firánṣẹ́ (Ìgbésẹ̀)",
       btnSend: "Fi ránṣẹ́",
-      adAria: "Ààyè ìpolówó",
-      adTitle: "Ìpolówó",
-      adSub: "Ààyè tí a yà sọ́tọ̀ — Ìbáṣepọ̀ / ìkéde",
       howWeEstimateLabel: "Báwo la ṣe ń ṣírò ìṣirò yìí?",
       noCommercialTie: "Xaalya kò ní àjọṣe ìṣòwò tàbí ìbákẹ́gbẹ́ pẹ̀lú èyíkéyìí nínú àwọn olùpèsè ìfiránṣẹ́ tí a tò."
     },
@@ -491,9 +458,6 @@
       colReceive: "Adadin da aka ƙiyasta za a karɓa",
       colAction: "Ainihin Kuɗin da za a tura (Mataki)",
       btnSend: "Tura",
-      adAria: "Wurin talla",
-      adTitle: "Wurin talla",
-      adSub: "Wuri na musamman — Haɗin gwiwa / sanarwa",
       howWeEstimateLabel: "Yaya muke ƙididdige wannan kimantawa?",
       noCommercialTie: "Xaalya ba ta da wata alaƙar kasuwanci ko haɗin gwiwa da kowane mai ba da sabis na tura kuɗi da aka jera."
     },
@@ -509,9 +473,6 @@
       colReceive: "Imali elinganiselwe ezotholwa",
       colAction: "Inani Langempela Lokuthumela (Isenzo)",
       btnSend: "Thumela",
-      adAria: "Isikhala sesikhangiso",
-      adTitle: "Isikhangiso",
-      adSub: "Isikhala esigciniwe — Ubambiswano / isimemezelo",
       howWeEstimateLabel: "Silubala kanjani lolu qagelo?",
       noCommercialTie: "I-Xaalya ayinabudlelwano bezohwebo noma ubudlelwano nanoma yimuphi umhlinzeki wokudlulisa imali obaluliwe."
     },
@@ -527,9 +488,6 @@
       colReceive: "Mari inofungidzirwa kugamuchirwa",
       colAction: "Huwandu Chaihwo Hwekutumira (Chiito)",
       btnSend: "Tumira",
-      adAria: "Nzvimbo yekushambadza",
-      adTitle: "Shambadziro",
-      adSub: "Nzvimbo yakachengeterwa — Kudyidzana / chiziviso",
       howWeEstimateLabel: "Tinoverenga sei fungidziro iyi?",
       noCommercialTie: "Xaalya haina hukama hwekutengeserana kana kudyidzana nechero chero chipi chezvikamu zvekutumira mari zvakanyorwa."
     },
@@ -545,9 +503,6 @@
       colReceive: "Mbongo oyo ekoki kokoma",
       colAction: "Motango ya Solo ya Kotinda (Mosala)",
       btnSend: "Tinda",
-      adAria: "Esika ya piblisite",
-      adTitle: "Piblisite",
-      adSub: "Esika ebombami — Boyokani / liyebisi",
       howWeEstimateLabel: "Ndenge nini tosalaka calcul oyo?",
       noCommercialTie: "Xaalya ezali na boyokani ya mombongo to ya boyokani te na ba opérateurs nyonso ya botindi oyo batángi."
     },
@@ -563,9 +518,6 @@
       colReceive: "Xaalis bi ñu yaakaar mu jot",
       colAction: "Xaalis Bu Wóor Bu Ñuy Yónnee (Jëf)",
       btnSend: "Yónnee",
-      adAria: "Bérabub yégle",
-      adTitle: "Yégle",
-      adSub: "Bérab bu ñu téye — Lëkkaloo / yégle",
       howWeEstimateLabel: "Naka lanuy limale natt bii?",
       noCommercialTie: "Xaalya amul benn lëkkaloo walla ànd ak benn opérateur bu ñu lim ci wàllu yónnee xaalis."
     }
