@@ -515,7 +515,7 @@
       : null;
 
     let refRate = Number(liveRefRate);
-    if (!Number.isFinite(refRate) || refRate <= 0) {
+    if (!Number.isFinite(refRate) || refRate <= 1) {
       if (typeof getReferenceRate === "function") {
         refRate = Number(getReferenceRate({ source: srcCode, target: tgtCode, ratesData }));
       }
