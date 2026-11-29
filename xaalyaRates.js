@@ -198,9 +198,6 @@
           <p class="text-xs text-emerald-400 pt-1">
             ${getRatesI18n().verifyNotice} <a href="transparence.html#calcul-estimation" class="underline hover:text-emerald-300 font-medium">[Comment calculons-nous cette estimation ?]</a>
           </p>
-          <p class="text-[11px] text-slate-400 pt-0.5">
-            Xaalya n'a aucun lien commercial ou de partenariat avec aucun des opérateurs de transfert listés.
-          </p>
         
         <div id="xaalya-top-operators" class="bg-slate-900/70 border border-slate-800 rounded-2xl p-3 sm:p-5 space-y-3">
           <div class="flex items-center justify-between gap-2">
