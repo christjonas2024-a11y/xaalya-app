@@ -646,12 +646,12 @@ document.addEventListener('DOMContentLoaded', async () => {
   }
   const langSauvee = localStorage.getItem('xaalya-lang') || langueDetectee;
   
-  document.getElementById('language-select').value = langSauvee;
+  const _langSelect = document.getElementById('language-select'); if (_langSelect) _langSelect.value = langSauvee;
   setLanguage(langSauvee, false);
 
-  document.getElementById('sourceCurrency').addEventListener('change', () => { updateHeroTitle(); renderResults(); });
-  document.getElementById('targetCurrency').addEventListener('change', () => { renderResults(); });
-  document.getElementById('sendAmount').addEventListener('input', () => { updateHeroTitle(); renderResults(); });
+  document.getElementById('sourceCurrency')?.addEventListener('change', () => { updateHeroTitle(); renderResults(); });
+  document.getElementById('targetCurrency')?.addEventListener('change', () => { renderResults(); });
+  document.getElementById('sendAmount')?.addEventListener('input', () => { updateHeroTitle(); renderResults(); });
   const themeToggle = document.getElementById('theme-toggle');
   const themeIcon = document.getElementById('theme-icon');
   if (themeToggle) {
