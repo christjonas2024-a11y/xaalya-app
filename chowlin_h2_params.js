@@ -46,7 +46,7 @@
       "EUR/NGN": {
         ref_rate: 1560.0,
         operators: {
-          lemfi: { alpha_src: 5.0, alpha_dest: 7850.0, beta: 1570.0, spread_vs_ref_pct: 0.641, mape_pct: 0.0 },
+          lemfi: { alpha_src: 5.0, alpha_dest: 7850.0, "beta": 1570.0, spread_vs_ref_pct: 0.641, mape_pct: 0.0 },
           nala: { alpha_src: 0.0, alpha_dest: 0.0, beta: 1558.480331, spread_vs_ref_pct: -0.0974, mape_pct: 0.000179 },
           taptapsend: { alpha_src: 0.0, alpha_dest: 0.0, beta: 1570.0, spread_vs_ref_pct: 0.641, mape_pct: 0.0 },
           sendwave: { alpha_src: 0.0, alpha_dest: 0.0, beta: 1539.387621, spread_vs_ref_pct: -1.3213, mape_pct: 0.042469 },
@@ -76,7 +76,7 @@
       "GBP/KES": {
         ref_rate: 169.5,
         operators: {
-          lemfi: { alpha_src: 5.0, alpha_dest: 845.0, beta: 169.0, spread_vs_ref_pct: -0.295, mape_pct: 0.0 },
+          lemfi: { alpha_src: 5.0, alpha_dest: 845.0, beta: 169.0, spread_vs_ref_pct: -0.295, "mape_pct": 0.0 },
           nala: { alpha_src: 0.0, alpha_dest: 0.0, beta: 169.956528, spread_vs_ref_pct: 0.2693, mape_pct: 0.000881 },
           taptapsend: { alpha_src: 0.0, alpha_dest: 0.0, beta: 170.0, spread_vs_ref_pct: 0.295, mape_pct: 0.0 },
           sendwave: { alpha_src: 0.0, alpha_dest: 0.0, beta: 169.310079, spread_vs_ref_pct: -0.112, mape_pct: 0.000041 },
