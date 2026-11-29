@@ -177,6 +177,21 @@
   function formatMoney(val, currency) {
     return `${Number(val).toLocaleString("fr-FR", { minimumFractionDigits: 1, maximumFractionDigits: 2 })} ${currency}`;
   }
+
+  function ensureDiasporaProsBelowTopCorridors() {
+    if (document.getElementById("xaalya-diaspora-pros")) return;
+    const candidates = Array.from(document.querySelectorAll("section, div, h1, h2, h3, h4"));
+    const match = candidates.find((el) => /Top Corridors/i.test(el.textContent || ""));
+    if (!match) return;
+    const sectionEl = match.tagName === "SECTION" ? match : match.closest("section") || match;
+    const wrapper = document.createElement("div");
+    wrapper.innerHTML = "<aside id=\"xaalya-diaspora-pros\" aria-label=\"Les professionnels de confiance de la diaspora\" class=\"mt-6 bg-slate-900/60 border border-slate-800 rounded-2xl p-5 text-center space-y-1.5\">\n  <h2 class=\"text-base sm:text-lg font-bold text-white\">Les professionnels de confiance de la diaspora</h2>\n  <p class=\"text-xs sm:text-sm text-slate-300\">Le Réseau Xaalya — Annuaire des partenaires et services pour vos projets au pays.</p>\n  <p class=\"text-[11px] text-slate-500 pt-1\">Emplacement réservé — Partenariat / annonce neutre.</p>\n</aside>";
+    const node = wrapper.firstElementChild;
+    if (node && sectionEl && sectionEl.parentNode) {
+      sectionEl.insertAdjacentElement("afterend", node);
+    }
+  }
+
   function renderOrderedSections(container, payload) {
     const { source, target, refRate, stamp, estimates, isNewDailyStamp } = payload;
     const list = Array.isArray(estimates) ? estimates : [];
@@ -259,13 +274,9 @@
             Xaalya n'a aucun lien commercial ou de partenariat avec aucun des opérateurs de transfert listés.
           </div>
         </div>
-
-        <aside id="xaalya-ad-space" aria-label="${getRatesI18n().adAria}" class="bg-slate-900/50 border border-slate-800/80 rounded-2xl p-4 text-center">
-          <div class="text-[11px] uppercase tracking-widest text-slate-500">${getRatesI18n().adTitle}</div>
-          <div class="text-xs text-slate-400 mt-1">${getRatesI18n().adSub}</div>
-        </aside>
       </div>
     `;
+    ensureDiasporaProsBelowTopCorridors();
   }
 
   
