@@ -5,6 +5,8 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 APP_DIR="$(cd "$SCRIPT_DIR/.." && pwd)"
 OUT_DIR="$APP_DIR/exports"
 WORKER_URL="${WORKER_URL:-https://xaalya-store-telemetry.xaalya.workers.dev/stats}"
+FROM_VAL="${FROM:-}"
+TO_VAL="${TO:-}"
 
 mkdir -p "$OUT_DIR"
 
@@ -13,23 +15,37 @@ if [ -z "${STATS_TOKEN:-}" ]; then
   return 1 2>/dev/null || exit 1
 fi
 
+REQUEST_URL="$(node -e '
+  const baseUrl = process.argv[1];
+  const fromVal = process.argv[2];
+  const toVal = process.argv[3];
+  const url = new URL(baseUrl);
+  url.searchParams.set("format", "json");
+  if (fromVal && fromVal.trim() !== "") {
+    url.searchParams.set("from", fromVal.trim());
+  }
+  if (toVal && toVal.trim() !== "") {
+    url.searchParams.set("to", toVal.trim());
+  }
+  process.stdout.write(url.toString());
+' "$WORKER_URL" "$FROM_VAL" "$TO_VAL")"
+
 TMP_RAW="$(mktemp)"
 cleanup() {
   rm -f "$TMP_RAW"
 }
 trap cleanup EXIT
 
-if ! curl -fsS -H "Authorization: Bearer $STATS_TOKEN" "$WORKER_URL?format=json" -o "$TMP_RAW"; then
-  echo "Erreur : échec de la requête vers $WORKER_URL" >&2
+if ! curl -fsS -H "Authorization: Bearer $STATS_TOKEN" "$REQUEST_URL" -o "$TMP_RAW"; then
+  echo "Erreur : échec de la requête vers $REQUEST_URL" >&2
   return 1 2>/dev/null || exit 1
 fi
 
 if [ ! -s "$TMP_RAW" ]; then
-  echo "Erreur : réponse vide reçue de $WORKER_URL" >&2
+  echo "Erreur : réponse vide reçue de $REQUEST_URL" >&2
   return 1 2>/dev/null || exit 1
 fi
 
-# Valide le JSON sans faire planter ni quitter le shell parent
 if ! node -e '
   const fs = require("fs");
   const raw = fs.readFileSync(process.argv[1], "utf8");
@@ -38,7 +54,7 @@ if ! node -e '
     process.exit(1);
   }
 ' "$TMP_RAW"; then
-  echo "Erreur : la réponse de /stats n'est pas un JSON valide contenant rows[]." >&2
+  echo "Erreur : la réponse de /stats n'\''est pas un JSON valide contenant rows[]." >&2
   head -c 200 "$TMP_RAW" >&2
   echo "" >&2
   return 1 2>/dev/null || exit 1
@@ -75,6 +91,7 @@ for entry in "${PAIRS[@]}"; do
       const payload = JSON.stringify({
         corridor,
         generatedAt: data.generatedAt || null,
+        filters: data.filters || null,
         totalClicks: rows.reduce((acc, r) => acc + Number(r.clicks || 0), 0),
         rows
       }, null, 2) + "\n";
