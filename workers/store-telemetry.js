@@ -1,68 +1,100 @@
+const JSON_HEADERS = {
+  "content-type": "application/json; charset=utf-8",
+  "access-control-allow-origin": "*",
+  "access-control-allow-methods": "GET, POST, OPTIONS",
+  "access-control-allow-headers": "content-type, authorization, x-stats-token",
+};
+
+function jsonResponse(data, status = 200) {
+  return new Response(JSON.stringify(data), {
+    status,
+    headers: JSON_HEADERS,
+  });
+}
+
+function isAuthorized(request, env) {
+  if (!env.STATS_TOKEN) return false;
+  const authHeader = request.headers.get("authorization") || "";
+  const bearer = authHeader.startsWith("Bearer ") ? authHeader.slice(7).trim() : "";
+  const customHeader = (request.headers.get("x-stats-token") || "").trim();
+  const url = new URL(request.url);
+  const queryToken = (url.searchParams.get("token") || "").trim();
+  return [bearer, customHeader, queryToken].includes(env.STATS_TOKEN);
+}
+
 export default {
   async fetch(request, env) {
-    const allowedOrigins = ["https://xaalya.com", "https://www.xaalya.com"];
-    const origin = request.headers.get("Origin") || "";
-    const corsOrigin = allowedOrigins.includes(origin) || origin.endsWith(".pages.dev")
-      ? origin
-      : "https://xaalya.com";
-
-    const corsHeaders = {
-      "Access-Control-Allow-Origin": corsOrigin,
-      "Access-Control-Allow-Methods": "POST, OPTIONS",
-      "Access-Control-Allow-Headers": "Content-Type",
-      "Vary": "Origin"
-    };
-
     if (request.method === "OPTIONS") {
-      return new Response(null, { status: 204, headers: corsHeaders });
+      return new Response(null, { status: 204, headers: JSON_HEADERS });
     }
 
-    if (request.method !== "POST") {
-      return new Response(JSON.stringify({ ok: false, error: "Method not allowed" }), {
-        status: 405,
-        headers: { ...corsHeaders, "Content-Type": "application/json" }
+    const url = new URL(request.url);
+
+    if (request.method === "GET" && url.pathname === "/stats") {
+      if (!isAuthorized(request, env)) {
+        return jsonResponse({ error: "Unauthorized" }, 401);
+      }
+
+      if (!env.STORE_SIGNALS) {
+        return jsonResponse({ error: "Missing STORE_SIGNALS KV binding" }, 500);
+      }
+
+      const from = url.searchParams.get("from") || "";
+      const to = url.searchParams.get("to") || "";
+      const corridor = url.searchParams.get("corridor") || "";
+
+      const listed = await env.STORE_SIGNALS.list({ prefix: "signal:" });
+      const items = [];
+
+      for (const keyObj of listed.keys) {
+        const raw = await env.STORE_SIGNALS.get(keyObj.name);
+        if (!raw) continue;
+        try {
+          const parsed = JSON.parse(raw);
+          const day = String(parsed.day || parsed.date || parsed.timestamp || "").slice(0, 10);
+          if (from && day && day < from) continue;
+          if (to && day && day > to) continue;
+          if (corridor && parsed.corridor !== corridor) continue;
+          items.push(parsed);
+        } catch {
+          items.push({ key: keyObj.name, raw });
+        }
+      }
+
+      return jsonResponse({
+        ok: true,
+        count: items.length,
+        filters: { from, to, corridor },
+        items,
       });
     }
 
-    try {
-      const body = await request.json();
-      if (!body || typeof body.itemId !== "string" || !body.category) {
-        return new Response(JSON.stringify({ ok: false, error: "Invalid payload" }), {
-          status: 400,
-          headers: { ...corsHeaders, "Content-Type": "application/json" }
-        });
+    if (request.method === "POST") {
+      if (!env.STORE_SIGNALS) {
+        return jsonResponse({ error: "Missing STORE_SIGNALS KV binding" }, 500);
       }
 
+      let payload = {};
+      try {
+        payload = await request.json();
+      } catch {
+        return jsonResponse({ error: "Invalid JSON body" }, 400);
+      }
+
+      const nowIso = new Date().toISOString();
+      const day = String(payload.day || nowIso.slice(0, 10)).slice(0, 10);
+      const id = `${Date.now()}-${crypto.randomUUID().slice(0, 8)}`;
       const record = {
-        itemId: String(body.itemId).slice(0, 80),
-        category: String(body.category).slice(0, 60),
-        subVertical: body.subVertical ? String(body.subVertical).slice(0, 60) : null,
-        actorType: body.actorType ? String(body.actorType).slice(0, 80) : null,
-        corridor: String(body.corridor || "ALL").toUpperCase().slice(0, 20),
-        simulatedAmount: Number.isFinite(Number(body.simulatedAmount)) ? Number(body.simulatedAmount) : null,
-        country: request.cf?.country || "UNKNOWN",
-        timestamp: body.timestamp || new Date().toISOString()
+        id,
+        receivedAt: nowIso,
+        day,
+        ...payload,
       };
 
-      // Stockage KV si le binding STORE_SIGNALS est configuré
-      if (env && env.STORE_SIGNALS) {
-        const key = `click:${record.timestamp}:${crypto.randomUUID()}`;
-        await env.STORE_SIGNALS.put(key, JSON.stringify(record), {
-          expirationTtl: 60 * 60 * 24 * 180 // Conservation 180 jours
-        });
-      } else {
-        console.log("XAALYA_STORE_CLICK", JSON.stringify(record));
-      }
-
-      return new Response(JSON.stringify({ ok: true }), {
-        status: 202,
-        headers: { ...corsHeaders, "Content-Type": "application/json" }
-      });
-    } catch (_) {
-      return new Response(JSON.stringify({ ok: false, error: "Malformed JSON" }), {
-        status: 400,
-        headers: { ...corsHeaders, "Content-Type": "application/json" }
-      });
+      await env.STORE_SIGNALS.put(`signal:${day}:${id}`, JSON.stringify(record));
+      return jsonResponse({ ok: true, id, day }, 201);
     }
-  }
+
+    return jsonResponse({ error: "Not found" }, 404);
+  },
 };
