@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Xaalya Store — Solutions Diaspora &amp; Redirections Vérifiées</title>
+  <meta name="description" content="Accédez aux solutions utiles de la diaspora : Besoins courants, Banque & Assurance, Immobilier au pays, Compagnies aériennes et Agences de voyage." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="./xaalyaStore.js"></script>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col antialiased">
+
+  <!-- En-tête -->
+  <header class="border-b border-slate-800 bg-slate-900/90 backdrop-blur sticky top-0 z-30">
+    <div class="max-w-6xl mx-auto px-4 py-4 flex flex-wrap items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <a href="./index.html" class="text-xl font-bold tracking-tight text-emerald-400">Xaalya</a>
+        <span class="text-xs uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-emerald-500/10 text-emerald-300 border border-emerald-500/30">
+          Store Diaspora
+        </span>
+      </div>
+      <nav class="flex items-center gap-4 text-sm">
+        <a href="./index.html" class="text-slate-300 hover:text-white transition">Comparateur de transfert</a>
+        <a href="./store.html" class="text-emerald-400 font-medium">Xaalya Store</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero & Transparence -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 py-8">
+    <section class="mb-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div>
+          <h1 class="text-2xl sm:text-3xl font-bold text-white">
+            Les solutions concrètes pour vos projets et vos proches au pays
+          </h1>
+          <p class="mt-2 text-slate-400 max-w-2xl text-sm sm:text-base">
+            Bons affectés non convertibles en cash, santé famille, connectivité, banque/assurance, immobilier et voyage.
+            Xaalya agit uniquement comme vitrine indépendante et vous redirige directement vers l'acteur concerné.
+          </p>
+        </div>
+        <div class="text-xs text-slate-400 bg-slate-900 border border-slate-800 rounded-lg px-3.5 py-2.5">
+          <span class="text-emerald-400 font-semibold">Modèle 100 % neutre :</span> aucun encaissement sur Xaalya, redirection directe.
+        </div>
+      </div>
+    </section>
+
+    <!-- Barre de filtres : Catégorie / Couloir / Recherche -->
+    <section class="bg-slate-900 border border-slate-800 rounded-xl p-4 mb-6 space-y-4">
+      <!-- Onglets Catégories -->
+      <div id="category-tabs" class="flex flex-wrap gap-2" role="tablist" aria-label="Catégories Xaalya Store"></div>
+
+      <!-- Sélecteur de Couloir + Recherche -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2 border-t border-slate-800/80">
+        <div>
+          <label for="corridor-select" class="block text-xs font-medium text-slate-400 mb-1">Couloir actif</label>
+          <select id="corridor-select" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm text-slate-100 focus:outline-none focus:border-emerald-500">
+            <option value="ALL">Tous les couloirs</option>
+            <option value="EUR/XOF">EUR / XOF (UEMOA)</option>
+            <option value="EUR/XAF">EUR / XAF (CEMAC)</option>
+            <option value="EUR/MAD">EUR / MAD (Maroc)</option>
+            <option value="USD/NGN">USD / NGN (Nigeria)</option>
+            <option value="USD/XOF">USD / XOF</option>
+            <option value="USD/KES">USD / KES (Kenya)</option>
+            <option value="GBP/NGN">GBP / NGN</option>
+            <option value="GBP/GHS">GBP / GHS (Ghana)</option>
+            <option value="GBP/KES">GBP / KES</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="amount-input" class="block text-xs font-medium text-slate-400 mb-1">Montant de référence (optionnel)</label>
+          <input
+            id="amount-input"
+            type="number"
+            min="0"
+            step="10"
+            placeholder="Ex. 250"
+            class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm text-slate-100 focus:outline-none focus:border-emerald-500"
+          />
+        </div>
+
+        <div>
+          <label for="search-input" class="block text-xs font-medium text-slate-400 mb-1">Rechercher un besoin ou acteur</label>
+          <input
+            id="search-input"
+            type="search"
+            placeholder="Pharmacie, eSIM, banque, billet..."
+            class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm text-slate-100 focus:outline-none focus:border-emerald-500"
+          />
+        </div>
+      </div>
+    </section>
+
+    <!-- Compteur résultats & Mesure de demande Niveau 1 -->
+    <div class="flex flex-wrap items-center justify-between gap-2 mb-4 text-xs text-slate-400">
+      <p id="results-count">Chargement des solutions...</p>
+      <p id="demand-counter" class="text-slate-500"></p>
+    </div>
+
+    <!-- Grille des offres -->
+    <section id="store-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></section>
+  </main>
+
+  <!-- Pied de page -->
+  <footer class="border-t border-slate-800 bg-slate-900/60 mt-12">
+    <div class="max-w-6xl mx-auto px-4 py-6 text-xs text-slate-400 flex flex-col sm:flex-row justify-between gap-3">
+      <p>
+        Xaalya est un comparateur indépendant. Les liens présents dans Xaalya Store redirigent vers les plateformes officielles des acteurs référencés.
+      </p>
+      <p class="text-slate-500">Aucun fonds transitant par Xaalya.</p>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const store = window.XaalyaStore;
+      if (!store) return;
+
+      const tabsEl = document.getElementById("category-tabs");
+      const corridorSelect = document.getElementById("corridor-select");
+      const amountInput = document.getElementById("amount-input");
+      const searchInput = document.getElementById("search-input");
+      const gridEl = document.getElementById("store-grid");
+      const countEl = document.getElementById("results-count");
+      const demandCounterEl = document.getElementById("demand-counter");
+
+      let activeCategory = "all";
+
+      // Lecture éventuelle des paramètres URL (?category=...&corridor=...&amount=...)
+      const params = new URLSearchParams(window.location.search);
+      if (params.get("category")) activeCategory = params.get("category");
+      if (params.get("corridor")) {
+        const c = params.get("corridor").toUpperCase();
+        if (![...corridorSelect.options].some((o) => o.value === c)) {
+          const opt = document.createElement("option");
+          opt.value = c;
+          opt.textContent = c;
+          corridorSelect.appendChild(opt);
+        }
+        corridorSelect.value = c;
+      }
+      if (params.get("amount")) {
+        amountInput.value = params.get("amount");
+      }
+
+      function updateDemandCounter() {
+        try {
+          const raw = JSON.parse(localStorage.getItem("xaalya_store_demand_signals") || "[]");
+          demandCounterEl.textContent = raw.length > 0
+            ? `Signaux d'intention enregistrés (session locale) : ${raw.length}`
+            : "";
+        } catch (_) {}
+      }
+
+      function renderTabs() {
+        const categories = store.getCategories();
+        tabsEl.innerHTML = categories
+          .map((cat) => {
+            const isActive = cat.id === activeCategory;
+            const cls = isActive
+              ? "bg-emerald-500 text-slate-950 font-semibold border-emerald-400"
+              : "bg-slate-950 text-slate-300 border-slate-700 hover:border-slate-500";
+            return `<button type="button" data-cat="${cat.id}" class="px-3.5 py-1.5 rounded-lg text-xs sm:text-sm border transition ${cls}">${cat.label}</button>`;
+          })
+          .join("");
+
+        tabsEl.querySelectorAll("button[data-cat]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            activeCategory = btn.getAttribute("data-cat");
+            renderTabs();
+            renderCards();
+          });
+        });
+      }
+
+      function escapeHtml(str) {
+        return String(str || "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      function renderCards() {
+        const corridor = corridorSelect.value;
+        const query = searchInput.value;
+        const simulatedAmount = amountInput.value ? Number(amountInput.value) : null;
+
+        store.setFilter({ category: activeCategory, corridor, query });
+        const items = store.getFilteredItems({ simulatedAmount });
+
+        countEl.textContent = `${items.length} solution${items.length > 1 ? "s" : ""} disponible${items.length > 1 ? "s" : ""}`;
+
+        if (items.length === 0) {
+          gridEl.innerHTML = `
+            <div class="col-span-full bg-slate-900 border border-slate-800 rounded-xl p-8 text-center text-slate-400">
+              Aucune solution ne correspond à ce filtre. Essayez « Tous les couloirs » ou une autre catégorie.
+            </div>
+          `;
+          return;
+        }
+
+        gridEl.innerHTML = items
+          .map((item) => {
+            const corridorsLabel = item.corridors.includes("ALL")
+              ? "Tous couloirs"
+              : item.corridors.join(" · ");
+
+            const antiCashBadge = item.cashOutAllowed === false
+              ? `<span class="inline-block text-[11px] px-2 py-0.5 rounded bg-amber-500/10 text-amber-300 border border-amber-500/30">Non convertible en cash</span>`
+              : "";
+
+            return `
+              <article class="bg-slate-900 border border-slate-800 hover:border-emerald-500/50 rounded-xl p-5 flex flex-col justify-between transition">
+                <div>
+                  <div class="flex items-center justify-between gap-2 mb-3">
+                    <span class="text-[11px] font-medium px-2.5 py-0.5 rounded-full bg-emerald-500/10 text-emerald-300 border border-emerald-500/30">
+                      ${escapeHtml(item.badge || item.actorType)}
+                    </span>
+                    ${antiCashBadge}
+                  </div>
+
+                  <h2 class="text-lg font-semibold text-white mb-1.5">${escapeHtml(item.title)}</h2>
+                  <p class="text-xs text-slate-400 mb-3">${escapeHtml(item.actorType)}</p>
+
+                  <p class="text-sm text-slate-300 mb-3">${escapeHtml(item.description)}</p>
+
+                  <div class="bg-slate-950/80 border border-slate-800/80 rounded-lg p-3 mb-4 text-xs text-slate-300">
+                    <span class="text-emerald-400 font-medium">Problème résolu :</span>
+                    ${escapeHtml(item.painPoint)}
+                  </div>
+                </div>
+
+                <div class="pt-3 border-t border-slate-800/80 space-y-3">
+                  <div class="flex items-center justify-between text-xs text-slate-400">
+                    <span>Couloirs : <strong class="text-slate-200">${escapeHtml(corridorsLabel)}</strong></span>
+                  </div>
+
+                  <a
+                    href="${escapeHtml(item.resolvedUrl)}"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    data-item-id="${escapeHtml(item.id)}"
+                    class="store-outbound-link block w-full text-center bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-semibold text-sm py-2.5 px-4 rounded-lg transition"
+                  >
+                    Accéder à la solution &rarr;
+                  </a>
+                </div>
+              </article>
+            `;
+          })
+          .join("");
+
+        gridEl.querySelectorAll("a.store-outbound-link").forEach((link) => {
+          link.addEventListener("click", () => {
+            const itemId = link.getAttribute("data-item-id");
+            const amt = amountInput.value ? Number(amountInput.value) : null;
+            store.trackDemandSignal(itemId, {
+              corridor: corridorSelect.value,
+              simulatedAmount: amt
+            });
+            updateDemandCounter();
+          });
+        });
+      }
+
+      corridorSelect.addEventListener("change", renderCards);
+      amountInput.addEventListener("input", renderCards);
+      searchInput.addEventListener("input", renderCards);
+
+      renderTabs();
+      renderCards();
+      updateDemandCounter();
+    })();
+  </script>
+</body>
+</html>
