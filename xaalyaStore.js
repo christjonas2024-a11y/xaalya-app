@@ -267,3 +267,34 @@
     module.exports = XaalyaStore;
   }
 })(typeof globalThis !== "undefined" ? globalThis : window);
+
+(function (global) {
+  const TELEMETRY_ENDPOINT = "https://xaalya-store-telemetry.xaalya.workers.dev";
+
+  function sendSignalToWorker(detail) {
+    if (!detail || !TELEMETRY_ENDPOINT) return;
+    const payload = JSON.stringify(detail);
+
+    try {
+      if (typeof navigator !== "undefined" && typeof navigator.sendBeacon === "function") {
+        const blob = new Blob([payload], { type: "application/json" });
+        if (navigator.sendBeacon(TELEMETRY_ENDPOINT, blob)) return;
+      }
+      if (typeof fetch === "function") {
+        fetch(TELEMETRY_ENDPOINT, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: payload,
+          keepalive: true,
+          mode: "cors"
+        }).catch(() => {});
+      }
+    } catch (_) {}
+  }
+
+  if (typeof global.addEventListener === "function") {
+    global.addEventListener("xaalya:store_click", function (e) {
+      sendSignalToWorker(e && e.detail);
+    });
+  }
+})(typeof globalThis !== "undefined" ? globalThis : window);
