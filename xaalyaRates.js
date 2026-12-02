@@ -636,3 +636,23 @@
   }
   window.XaalyaModel = { run: runXaalyaModel, profiles: OPERATOR_PROFILES, bindCorridors: bindTopCorridors };
 })();
+
+function attachChowLinEstimates(offers, { source, target, amount, liveRefRate = null, ratesData = null } = {}) {
+  if (!Array.isArray(offers)) return offers;
+  return offers.map((offer) => {
+    if (!offer || typeof offer !== "object") return offer;
+    const label = offer.operateur || offer.operator || offer.name || offer.id || "";
+    const est = typeof getChowLinNeoTechEstimate === "function"
+      ? getChowLinNeoTechEstimate({
+          source,
+          target,
+          amount,
+          operatorName: label,
+          liveRefRate,
+          ratesData
+        })
+      : null;
+    return est ? Object.assign({}, offer, { chowlinEstimate: est }) : offer;
+  });
+}
+

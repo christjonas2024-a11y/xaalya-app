@@ -85,7 +85,7 @@ for entry in "${PAIRS[@]}"; do
     const data = JSON.parse(fs.readFileSync(process.argv[1], "utf8"));
     const corridor = process.argv[2];
     const fmt = process.argv[3];
-    const rows = data.rows.filter((r) => String(r.corridor || "").toUpperCase() === corridor);
+    const rows = data.rows.filter((r) => String(r.corridor || "").toUpperCase().replace(/-/g, "/") === corridor);
 
     if (fmt === "json") {
       const payload = JSON.stringify({

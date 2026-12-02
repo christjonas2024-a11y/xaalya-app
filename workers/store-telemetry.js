@@ -44,7 +44,7 @@ export default {
       const corridor = url.searchParams.get("corridor") || "";
 
       const listed = await env.STORE_SIGNALS.list({ prefix: "signal:" });
-      const items = [];
+      const rows = [];
 
       for (const keyObj of listed.keys) {
         const raw = await env.STORE_SIGNALS.get(keyObj.name);
@@ -55,17 +55,18 @@ export default {
           if (from && day && day < from) continue;
           if (to && day && day > to) continue;
           if (corridor && parsed.corridor !== corridor) continue;
-          items.push(parsed);
+          rows.push(parsed);
         } catch {
-          items.push({ key: keyObj.name, raw });
+          rows.push({ key: keyObj.name, raw });
         }
       }
 
       return jsonResponse({
         ok: true,
-        count: items.length,
+        count: rows.length,
         filters: { from, to, corridor },
-        items,
+        rows,
+        items: rows,
       });
     }
 
