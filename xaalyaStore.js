@@ -21,7 +21,7 @@
       monetizationStage: "level_1_demand_capture",
       placement: "store_only",
       cashOutAllowed: false,
-      targetUrl: "https://xaalya.com/#besoins-sante-pharmacie",
+      targetUrl: "https://www.kimbocare.com/",
       badge: "Soins & Pharmacie",
       description: "Accès aux packs soins, santé et couverture familiale auprès d'acteurs dédiés à la diaspora."
     },
