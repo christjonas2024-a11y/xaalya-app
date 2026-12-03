@@ -14,7 +14,7 @@
       title: "Santé & Pharmacie Famille",
       category: "besoins_courants",
       subVertical: "sante_pharmacie",
-      actorType: "Partenaires Santé (KimboCare, Susu, Baloon)",
+      actorType: "Partenaires Santé (KimboCare, Susu, COMESO, Manje Health, DiaspoCare)",
       painPoint: "Flécher l'aide médicale vers les soins et pharmacies sans risque de détournement",
       corridors: ["EUR/XOF", "EUR/XAF", "USD/NGN", "GBP/KES", "GBP/GHS", "EUR/NGN"],
       ticketIndicatif: "CPA / Partage revenus",
@@ -22,6 +22,13 @@
       placement: "store_only",
       cashOutAllowed: false,
       targetUrl: "https://www.kimbocare.com/",
+        partners: [
+          { id: "kimbocare", name: "KimboCare", url: "https://www.kimbocare.com/" },
+          { id: "susu", name: "Susu", url: "https://www.susu.com/" },
+          { id: "comeso", name: "COMESO", url: "https://xaalya.com/#partenaire-comeso" },
+          { id: "manje-health", name: "Manje Health", url: "https://xaalya.com/#partenaire-manje-health" },
+          { id: "diaspocare", name: "DiaspoCare", url: "https://xaalya.com/#partenaire-diaspocare" }
+        ],
       badge: "Soins & Pharmacie",
       description: "Accès aux packs soins, santé et couverture familiale auprès d'acteurs dédiés à la diaspora."
     },
