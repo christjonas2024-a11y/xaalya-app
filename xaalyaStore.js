@@ -25,9 +25,9 @@
         partners: [
           { id: "kimbocare", name: "KimboCare", url: "https://www.kimbocare.com/" },
           { id: "susu", name: "Susu", url: "https://www.susu.com/" },
-          { id: "comeso", name: "COMESO", url: "https://xaalya.com/#partenaire-comeso" },
-          { id: "manje-health", name: "Manje Health", url: "https://xaalya.com/#partenaire-manje-health" },
-          { id: "diaspocare", name: "DiaspoCare", url: "https://xaalya.com/#partenaire-diaspocare" }
+          { id: "comeso", name: "COMESO", url: "https://mycomeso.com/" },
+          { id: "manje-health", name: "Manje Health", url: "https://www.manjehealth.com" },
+          { id: "diaspocare", name: "DiaspoCare", url: "https://diaspocare.com" }
         ],
       badge: "Soins & Pharmacie",
       description: "Accès aux packs soins, santé et couverture familiale auprès d'acteurs dédiés à la diaspora."
