@@ -24,7 +24,7 @@
       targetUrl: "https://www.kimbocare.com/",
         partners: [
           { id: "kimbocare", name: "KimboCare", url: "https://www.kimbocare.com/" },
-          { id: "susu", name: "Susu", url: "https://www.susu.com/" },
+          { id: "susu", name: "Susu", url: "https://www.susu.fr" },
           { id: "comeso", name: "COMESO", url: "https://mycomeso.com/" },
           { id: "manje-health", name: "Manje Health", url: "https://www.manjehealth.com" },
           { id: "diaspocare", name: "DiaspoCare", url: "https://diaspocare.com" }
