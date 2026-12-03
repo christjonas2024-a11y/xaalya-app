@@ -238,15 +238,33 @@
                     <span>Couloirs : <strong class="text-slate-200">${escapeHtml(corridorsLabel)}</strong></span>
                   </div>
 
-                  <a
-                    href="${escapeHtml(item.resolvedUrl)}"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    data-item-id="${escapeHtml(item.id)}"
-                    class="store-outbound-link block w-full text-center bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-semibold text-sm py-2.5 px-4 rounded-lg transition"
-                  >
-                    Accéder à la solution &rarr;
-                  </a>
+                  ${Array.isArray(item.resolvedPartners) && item.resolvedPartners.length > 0
+                      ? `<div class="space-y-1.5">
+                          <div class="text-[11px] text-slate-400">Choisir un partenaire santé :</div>
+                          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">${item.resolvedPartners.map((partner) => `
+                            <a
+                              href="${escapeHtml(partner.resolvedUrl)}"
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              data-item-id="${escapeHtml(item.id)}"
+                              data-partner-id="${escapeHtml(partner.id)}"
+                              data-partner-name="${escapeHtml(partner.name)}"
+                              class="store-outbound-link block text-center bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-semibold text-xs py-2 px-3 rounded-lg transition"
+                            >
+                              ${escapeHtml(partner.name)} &rarr;
+                            </a>
+                          `).join("")}</div>
+                        </div>`
+                      : `<a
+                          href="${escapeHtml(item.resolvedUrl)}"
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          data-item-id="${escapeHtml(item.id)}"
+                          class="store-outbound-link block w-full text-center bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-semibold text-sm py-2.5 px-4 rounded-lg transition"
+                        >
+                          Accéder à la solution &rarr;
+                        </a>`
+                    }
                 </div>
               </article>
             `;

@@ -149,6 +149,32 @@
     query: ""
   };
 
+  function buildPartnerRedirectUrl(item, partner, { corridor = state.corridor, simulatedAmount = null } = {}) {
+    const baseUrl = partner && partner.url ? partner.url : item && item.targetUrl;
+    if (!baseUrl) return "https://xaalya.com/";
+    try {
+      const url = new URL(baseUrl);
+      url.searchParams.set("utm_source", "xaalya");
+      url.searchParams.set("utm_medium", "xaalya_store");
+      url.searchParams.set("utm_campaign", item.category);
+      url.searchParams.set("utm_content", partner && partner.id ? (item.id + ":" + partner.id) : item.id);
+      if (item.subVertical) {
+        url.searchParams.set("sub_vertical", item.subVertical);
+      }
+      if (corridor && corridor !== "ALL" && corridor.includes("/")) {
+        const [src, tgt] = corridor.split("/");
+        url.searchParams.set("source", src);
+        url.searchParams.set("target", tgt);
+      }
+      const amt = Number(simulatedAmount);
+      if (Number.isFinite(amt) && amt > 0) {
+        url.searchParams.set("ref_amount", String(amt));
+      }
+      return url.toString();
+    } catch (_) {
+      return baseUrl;
+    }
+  }
   function buildRedirectUrl(item, { corridor = state.corridor, simulatedAmount = null } = {}) {
     if (!item || !item.targetUrl) return "https://xaalya.com/";
     try {
@@ -175,11 +201,17 @@
     }
   }
 
-  function trackDemandSignal(itemId, { corridor = state.corridor, simulatedAmount = null } = {}) {
-    const item = state.items.find((i) => i.id === itemId);
-    if (!item) return null;
+  function trackDemandSignal(itemId, { corridor = state.corridor, simulatedAmount = null, partnerId = null, partnerName = null } = {}) {
+      const item = state.items.find((i) => i.id === itemId);
+      if (!item) return null;
 
-    const event = {
+      const matchedPartner = Array.isArray(item.partners)
+        ? item.partners.find((pt) => pt.id === partnerId || pt.name === partnerName)
+        : null;
+
+      const event = {
+        partnerId: partnerId || (matchedPartner ? matchedPartner.id : null),
+        partnerName: partnerName || (matchedPartner ? matchedPartner.name : null),
       itemId: item.id,
       category: item.category,
       subVertical: item.subVertical || null,
@@ -226,7 +258,14 @@
       })
       .map((item) =>
         Object.assign({}, item, {
-          resolvedUrl: buildRedirectUrl(item, { corridor: corr, simulatedAmount })
+          resolvedUrl: buildRedirectUrl(item, { corridor: corr, simulatedAmount }),
+            resolvedPartners: Array.isArray(item.partners)
+              ? item.partners.map((partner) =>
+                  Object.assign({}, partner, {
+                    resolvedUrl: buildPartnerRedirectUrl(item, partner, { corridor: corr, simulatedAmount })
+                  })
+                )
+              : []
         })
       );
   }
