@@ -5,7 +5,8 @@
     { id: "banque_assurance", label: "Banque & Assurance" },
     { id: "immobilier", label: "Immobilier au pays" },
     { id: "compagnies_aeriennes", label: "Compagnies aériennes" },
-    { id: "agences_voyage", label: "Agences de voyage" }
+    { id: "agences_voyage", label: "Agences de voyage" },
+    { id: "education_financiere", label: "Éducation financière & Développement personnel" }
   ];
 
   const DEFAULT_CATALOG = [
@@ -139,6 +140,46 @@
       badge: "Agences Spécialisées",
       targetUrl: "https://xaalya.com/#agences-voyage",
       description: "Agences spécialisées sur les lignes diaspora avec paiement échelonné et assistance bagages."
+    },
+    {
+      id: "education-financiere-produits-numeriques",
+      title: "Éducation financière & Développement personnel",
+      category: "education_financiere",
+      subVertical: "produits_numeriques",
+      actorType: "Produits numériques Xaalya (E-books, Modèles & Mini-formations)",
+      painPoint: "Structurer ses investissements, préparer son retour et optimiser ses transferts depuis la diaspora",
+      corridors: ["ALL"],
+      ticketIndicatif: "Produits numériques",
+      monetizationStage: "level_1_demand_capture",
+      placement: "store_only",
+      badge: "Produits Numériques",
+      targetUrl: "https://xaalya.com/#education-financiere",
+      description: "Ressources pratiques et formations courtes conçues pour sécuriser vos projets financiers entre la diaspora et le pays d'origine.",
+      digitalProducts: [
+        {
+          group: "E-books et guides pratiques",
+          items: [
+            "Comment investir au Sénégal depuis la France",
+            "Le guide du retour au pays",
+            "Créer son business dans la diaspora"
+          ]
+        },
+        {
+          group: "Modèles de documents",
+          items: [
+            "Business plan",
+            "Modèles de lettres pour la banque",
+            "Plan de trésorerie pour un projet au pays"
+          ]
+        },
+        {
+          group: "Mini-formations ou webinaires",
+          items: [
+            "Comprendre les taux de change en 30 minutes",
+            "Optimiser ses transferts d'argent sur l'année"
+          ]
+        }
+      ]
     }
   ];
 
