@@ -42,6 +42,7 @@ export default {
       const from = url.searchParams.get("from") || "";
       const to = url.searchParams.get("to") || "";
       const corridor = url.searchParams.get("corridor") || "";
+        const partnerId = (url.searchParams.get("partnerId") || "").trim();
 
       const listed = await env.STORE_SIGNALS.list({ prefix: "signal:" });
       const rows = [];
@@ -55,6 +56,7 @@ export default {
           if (from && day && day < from) continue;
           if (to && day && day > to) continue;
           if (corridor && parsed.corridor !== corridor) continue;
+            if (partnerId && parsed.partnerId !== partnerId) continue;
           rows.push(parsed);
         } catch {
           rows.push({ key: keyObj.name, raw });
@@ -85,12 +87,23 @@ export default {
       const nowIso = new Date().toISOString();
       const day = String(payload.day || nowIso.slice(0, 10)).slice(0, 10);
       const id = `${Date.now()}-${crypto.randomUUID().slice(0, 8)}`;
-      const record = {
-        id,
-        receivedAt: nowIso,
-        day,
-        ...payload,
-      };
+      const cleanPartnerId =
+          typeof payload.partnerId === "string" && payload.partnerId.trim()
+            ? payload.partnerId.trim().slice(0, 80)
+            : null;
+        const cleanPartnerName =
+          typeof payload.partnerName === "string" && payload.partnerName.trim()
+            ? payload.partnerName.trim().slice(0, 120)
+            : null;
+
+        const record = {
+          id,
+          receivedAt: nowIso,
+          day,
+          ...payload,
+          partnerId: cleanPartnerId,
+          partnerName: cleanPartnerName,
+        };
 
       await env.STORE_SIGNALS.put(`signal:${day}:${id}`, JSON.stringify(record));
       return jsonResponse({ ok: true, id, day }, 201);
