@@ -249,7 +249,9 @@ body.light-mode #btnToggleVoice {
           <option value="yo">🇳🇬 Èdè Yorùbá</option>
           <option value="ha">🇳🇬 Hausa</option>
           <option value="wo">🇸🇳 Wolof</option>
-        </select>
+        
+  <option value="bm">🇲🇱 Bambara (Mali)</option>
+</select>
       </div>
       <button id="theme-toggle" class="theme-toggle-btn" title="Toggle display mode"><span id="theme-icon">🌙</span></button>
     </div>
@@ -603,7 +605,37 @@ const TRANSLATIONS = {
   am: { badgeTitle: "ነፃ እና ስብዕና አወዳዳሪ", logoSlogan: "በቀላሉ ያወዳድሩ", navAbout: "ስለ እኛ", navModel: "የእኛ ሞዴል", navFaq: "ጥያቄዎች", navSecurity: "ደህንነት", heroTitleTpl: "ወደ አፍሪካ {amount}{symbol} እየላኩ ነው። ስንት ይደርሳል?", heroSub: "294 የገንዘብ መስመሮች።", labelSource: "የመላኪያ ገንዘብ:", labelTarget: "የመቀበያ ገንዘብ:", labelAmount: "መጠን:", statusConnected: "የተለወጠ", resultsTitle: "ማወዳደሪያ", resultsRank: "በተሻለ ተመን", thRank: "ደረጃ", thOperator: "አገልግሎት ሰጪ", thRate: "ተመን", thFee: "ክፍያ", thReceived: "መጠን", thDelivery: "ጊዜ", thAction: "ተግባር", btnSend: "ላክ ➔", freeFee: "ነፃ", instantDelay: "ወዲያውኑ", bestRateBadge: "ርካሹ", footerCopy: "© 2026 Xaalya.", closeBtn: "✕ ዝጋ", audioSuffix: "በጣም ርካሹ" },
   yo: { badgeTitle: "OBAWANDI OLOFE", logoSlogan: "Fiwe ati firanse", navAbout: "Nipa wa", navModel: "Awoṣe Wa", navFaq: "Awọn ibeere", navSecurity: "Aabo", heroTitleTpl: "O n firanse {amount}{symbol} si Africa. Elo?", heroSub: "Awọn ọna inawo 294.", labelSource: "Owo ti o firanse:", labelTarget: "Owo ti o gba:", labelAmount: "Iye:", statusConnected: "Yipada", resultsTitle: "Afiwe", resultsRank: "Ti wa ni ipo", thRank: "Ipo", thOperator: "Oniṣẹ", thRate: "Oṣuwọn", thFee: "Owo", thReceived: "Iye", thDelivery: "Akoko", thAction: "Igbese", btnSend: "Firanṣẹ ➔", freeFee: "Ọfẹ", instantDelay: "Lẹsẹkẹsẹ", bestRateBadge: "Olowo julọ", footerCopy: "© 2026 Xaalya.", closeBtn: "✕ PA", audioSuffix: "ni o din owo julọ" },
   ha: { badgeTitle: "MAI KWATANCEN KYAUTA", logoSlogan: "Kwatanta & Aika", navAbout: "Game da mu", navModel: "Tsarinmu", navFaq: "Tambayoyi", navSecurity: "Tsaro", heroTitleTpl: "Kana aika {amount}{symbol} zuwa Afrika. Nawa ne?", heroSub: "Hanyoyin kudi 294.", labelSource: "Kudin aikawa:", labelTarget: "Kudin karba:", labelAmount: "Adadin:", statusConnected: "An canza", resultsTitle: "Kwatancen", resultsRank: "An jera", thRank: "Matsayi", thOperator: "Kamfani", thRate: "Kudin Musanya", thFee: "Kudin Aikawa", thReceived: "Adadin", thDelivery: "Lokaci", thAction: "Aiki", btnSend: "Aika ➔", freeFee: "Kyauta", instantDelay: "Nan take", bestRateBadge: "Mafi Arha", footerCopy: "© 2026 Xaalya.", closeBtn: "✕ RUFE", audioSuffix: "shi ne mafi sauki" },
-  wo: { badgeTitle: "COMPARATEUR GRATUIT & INDÉPENDANT", logoSlogan: "Comparez & Transférez", navAbout: "Ci xaalya", navModel: "Sunu Modele", navFaq: "Laaj", navSecurity: "Kaaraange", heroTitleTpl: "Dga yónnee {amount}{symbol} ci Afrik. Ñata mooy?", heroSub: "294 yooni xalis.", labelSource: "Xalis bu yónnee:", labelTarget: "Xalis bu jot:", labelAmount: "Lùn:", statusConnected: "Nattal", resultsTitle: "Nattukaay", resultsRank: "Kañ ci ki gën a yomb", thRank: "Palaas", thOperator: "Liggéeykat", thRate: "Njégat Wéccu", thFee: "Faytu Yónnee", thReceived: "Lùn Jot", thDelivery: "Waxtu", thAction: "Jëf", btnSend: "Yónnee ➔", freeFee: "Amul fay", instantDelay: "Sogal", bestRateBadge: "Ki gën a yomb", footerCopy: "© 2026 Xaalya.", closeBtn: "✕ TEJ", audioSuffix: "móo gën a yomb" }
+  wo: { badgeTitle: "COMPARATEUR GRATUIT & INDÉPENDANT", logoSlogan: "Comparez & Transférez", navAbout: "Ci xaalya", navModel: "Sunu Modele", navFaq: "Laaj", navSecurity: "Kaaraange", heroTitleTpl: "Dga yónnee {amount}{symbol} ci Afrik. Ñata mooy?", heroSub: "294 yooni xalis.", labelSource: "Xalis bu yónnee:", labelTarget: "Xalis bu jot:", labelAmount: "Lùn:", statusConnected: "Nattal", resultsTitle: "Nattukaay", resultsRank: "Kañ ci ki gën a yomb", thRank: "Palaas", thOperator: "Liggéeykat", thRate: "Njégat Wéccu", thFee: "Faytu Yónnee", thReceived: "Lùn Jot", thDelivery: "Waxtu", thAction: "Jëf", btnSend: "Yónnee ➔", freeFee: "Amul fay", instantDelay: "Sogal", bestRateBadge: "Ki gën a yomb", footerCopy: "© 2026 Xaalya.", closeBtn: "✕ TEJ", audioSuffix: "móo gën a yomb" },
+  bm: {
+    badgeTitle: "JATELILAN GANSAN NI HƐRƐMA",
+    logoSlogan: "Suma & ka ci Mali la",
+    navAbout: "Anw kɔkan",
+    navModel: "Anw ka cogo",
+    navFaq: "Ɲininkaliw",
+    navSecurity: "Lakana",
+    heroTitleTpl: "I bɛ {amount}{symbol} ci Afrika. Joli bɛ se?",
+    heroSub: "Sira 294 bɛ ladon tuma bɛɛ. Jatelilan gansan ni tilennen.",
+    labelSource: "Wari bɛ bɔ min:",
+    labelTarget: "Wari bɛ taa min:",
+    labelAmount: "Hakɛ:",
+    statusConnected: "Yɛlɛmana ni duniɲa sariya ye",
+    resultsTitle: "Ɲɔgɔn-ma-suma",
+    resultsRank: "Labɛnna ka kɛɲɛ ni wari tilennen ye",
+    thRank: "Yɔrɔ",
+    thOperator: "Baarakɛla",
+    thRate: "Yɛlɛma sariya",
+    thFee: "Sara",
+    thReceived: "Wari min bɛ se",
+    thDelivery: "Waati",
+    thAction: "Kɛli",
+    btnSend: "Ci ➔",
+    freeFee: "Gansan",
+    instantDelay: "O yɔrɔnin bɛɛ",
+    bestRateBadge: "Nɔgɔmanba",
+    footerCopy: "© 2026 Xaalya.",
+    closeBtn: "✕ TUGU",
+    audioSuffix: "nɔgɔmanba"
+  }
 };
 
 // FONCTION DE TRADUCTION CORRIGÉE & FUSIONNÉE
