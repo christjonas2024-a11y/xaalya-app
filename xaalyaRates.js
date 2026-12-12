@@ -594,7 +594,12 @@ function getRatesI18n() {
 
     const lastUpdatedEl = document.getElementById("lastUpdatedInfo");
     if (lastUpdatedEl && isNewDailyStamp) {
-      lastUpdatedEl.textContent = midnightStamp;
+      const selLang = document.getElementById("language-select");
+      const rawLang = (selLang && selLang.value) || localStorage.getItem("xaalya-lang") || document.documentElement.lang || "en";
+      const langCode = String(rawLang).toLowerCase().slice(0, 2);
+      const majDict = {"fr":"Actualisé le :","en":"Updated on:","zu":"Kubuyekezwe ngomhla:","ln":"Etiamisami na mokolo ya:","sn":"Yavandudzwa musi wa:","de":"Aktualisiert am:","ar":"محدّث بتاريخ:","pt":"Atualizado em:","es":"Actualizado el:","zh":"更新日期：","it":"Aggiornato il:","sw":"Imesasishwa tarehe:","am":"የተሻሻለበት ቀን፡","yo":"A ṣe àtúnṣe rẹ̀ ní:","ha":"An sabunta a ranar:","wo":"Yeesal nañu ko ci:","bm":"A kɛra kura ye:"};
+      const datePart = String(midnightStamp || "").split(" ")[0] || new Date().toLocaleDateString("en-GB");
+      lastUpdatedEl.textContent = (majDict[langCode] || majDict.en) + " " + datePart;
     }
     const simNetEl = document.getElementById("sim-net-display");
     if (simNetEl) simNetEl.textContent = formatMoney(best.netCentral, target);
