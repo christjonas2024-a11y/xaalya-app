@@ -238,7 +238,7 @@
           ${getRatesI18n().refRateLabel} <span class="font-mono text-slate-300">1 ${source} = ${Number(refRate).toLocaleString(getRatesI18n().locale, { maximumFractionDigits: 4 })} ${target}</span>
         </div>
         <p class="text-xs text-emerald-400 pt-1">
-          ${getRatesI18n().verifyNotice} <a href="transparence.html#calcul-estimation" class="underline hover:text-emerald-300 font-medium">[Comment calculons-nous cette estimation ?]</a>
+          ${getRatesI18n().verifyNotice} <a href="transparence.html#calcul-estimation" class="underline hover:text-emerald-300 font-medium">${getRatesI18n().howWeEstimateLabel}</a>
         </p>
       </div>
     `;
@@ -271,7 +271,7 @@
             </table>
           </div>
           <div id="xaalya-top-operators-footer" class="pt-3 mt-2 border-t border-slate-800 text-xs text-slate-300 text-center">
-            Xaalya n'a aucun lien commercial ou de partenariat avec aucun des opérateurs de transfert listés.
+            ${getRatesI18n().noCommercialTie}
           </div>
         </div>
       </div>
