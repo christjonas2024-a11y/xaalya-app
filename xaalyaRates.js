@@ -520,10 +520,25 @@
       btnSend: "Yónnee",
       howWeEstimateLabel: "Naka lanuy limale natt bii?",
       noCommercialTie: "Xaalya amul benn lëkkaloo walla ànd ak benn opérateur bu ñu lim ci wàllu yónnee xaalis."
+    },
+    bm: {
+      locale: "fr-FR",
+      netTitle: "Xaalya hakɛ sɛbɛnnen",
+      refRateLabel: "Sɛbɛnni sɔrɔli :",
+      verifyNotice: "Wari-tindila lajɛ walasa ka hakɛ yɛrɛyɛrɛ dɔn ka sɔrɔ ka a ci.",
+      topOpsTitle: "Wari-tindila ɲumanw minnu tɛ sponsor kɛ",
+      colOperator: "Wari-tindila",
+      colRange: "Hakɛ sɛbɛnnen min bɛ sɔrɔ",
+      colCost: "Sɔrɔli hakɛ cɛmancɛ",
+      colReceive: "Wari min bɛna sɔrɔ",
+      colAction: "Wari yɛrɛyɛrɛ ka ci (Kɛwale)",
+      btnSend: "Ci",
+      howWeEstimateLabel: "An bɛ hakɛ in jateminɛ cogo di?",
+      noCommercialTie: "Xaalya tɛ jagokɛɲɛ walima jɛɲɔgɔnya kɛ ni wari-tindila si ye minnu tɔgɔ sɛbɛnna yan."
     }
   };
 
-  function getRatesI18n() {
+function getRatesI18n() {
     const sel = document.getElementById("language-select");
     const raw = (sel && sel.value) || localStorage.getItem("xaalya-lang") || document.documentElement.lang || "en";
     const code = String(raw).toLowerCase().slice(0, 2);
