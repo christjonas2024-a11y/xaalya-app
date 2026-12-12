@@ -729,6 +729,7 @@ function setLanguage(lang, save) {
   document.documentElement.setAttribute('lang', lang);
   if (lang === 'ar') { document.body.setAttribute('dir', 'rtl'); } else { document.body.setAttribute('dir', 'ltr'); }
   if (save) { try { localStorage.setItem('xaalya-lang', lang); } catch(e) {} }
+  if (typeof window.xaalyaRefreshRatesI18n === "function") { try { window.xaalyaRefreshRatesI18n(); } catch (e) {} }
   
   updateHeroTitle();
   renderResults();

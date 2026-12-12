@@ -193,6 +193,7 @@
   }
 
   function renderOrderedSections(container, payload) {
+    window.__XAALYA_LAST_RENDER_ARGS__ = { container, payload };
     const { source, target, refRate, stamp, estimates, isNewDailyStamp } = payload;
     const list = Array.isArray(estimates) ? estimates : [];
     const bestNonNeutral = list.find((e) => !e.profile.neutralBenchmark) || list[0];
@@ -671,3 +672,10 @@ function attachChowLinEstimates(offers, { source, target, amount, liveRefRate = 
   });
 }
 
+
+window.xaalyaRefreshRatesI18n = function xaalyaRefreshRatesI18n() {
+  const last = window.__XAALYA_LAST_RENDER_ARGS__;
+  if (last && last.container && last.payload && typeof renderOrderedSections === "function") {
+    renderOrderedSections(last.container, last.payload);
+  }
+};
