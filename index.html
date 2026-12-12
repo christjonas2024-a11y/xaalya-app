@@ -772,7 +772,7 @@ function setLanguage(lang, save) {
   
   const info = document.getElementById('lastUpdatedInfo');
   if (info) {
-    const messagesMaj = { fr: 'Actualisé le : ', en: 'Updated on: ' };
+    const messagesMaj = {"fr":"Actualisé le : ","en":"Updated on: ","zu":"Kubuyekezwe ngomhla: ","ln":"Etiamisami na mokolo ya: ","sn":"Yavandudzwa musi wa: ","de":"Aktualisiert am: ","ar":"محدّث بتاريخ: ","pt":"Atualizado em: ","es":"Actualizado el: ","zh":"更新日期：","it":"Aggiornato il: ","sw":"Imesasishwa tarehe: ","am":"የተሻሻለበት ቀን፡ ","yo":"A ṣe àtúnṣe rẹ̀ ní: ","ha":"An sabunta a ranar: ","wo":"Yeesal nañu ko ci: ","bm":"A kɛra kura ye: "};
     info.textContent = (messagesMaj[lang] || messagesMaj['en']) + new Date().toLocaleDateString('en-GB');
   }
 }
@@ -829,7 +829,7 @@ async function chargerTaux() {
     tauxDeChange = data.eur || {};
     const info = document.getElementById('lastUpdatedInfo');
     if (info) {
-      const messagesMaj = { fr: 'Actualisé le : ', en: 'Updated on: ' };
+      const messagesMaj = {"fr":"Actualisé le : ","en":"Updated on: ","zu":"Kubuyekezwe ngomhla: ","ln":"Etiamisami na mokolo ya: ","sn":"Yavandudzwa musi wa: ","de":"Aktualisiert am: ","ar":"محدّث بتاريخ: ","pt":"Atualizado em: ","es":"Actualizado el: ","zh":"更新日期：","it":"Aggiornato il: ","sw":"Imesasishwa tarehe: ","am":"የተሻሻለበት ቀን፡ ","yo":"A ṣe àtúnṣe rẹ̀ ní: ","ha":"An sabunta a ranar: ","wo":"Yeesal nañu ko ci: ","bm":"A kɛra kura ye: "};
       info.textContent = (messagesMaj[currentLang] || messagesMaj['en']) + new Date().toLocaleDateString('en-GB');
     }
   } catch (error) {
