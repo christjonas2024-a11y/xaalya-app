@@ -1138,5 +1138,23 @@ document.addEventListener('DOMContentLoaded', async () => {
 <script src="xaalyaData.js"></script>
   <script src="xaalyaRates.js"></script>
 <script src="app.js"></script>
+<script>
+function xaalyaEnsureCurrenciesReady() {
+  try {
+    if (typeof remplirDevises === "function") {
+      const s = document.getElementById("sourceCurrency");
+      const t = document.getElementById("targetCurrency");
+      if ((s && s.options.length === 0) || (t && t.options.length === 0)) {
+        remplirDevises();
+      }
+    }
+    if (typeof chargerTaux === "function" && (!window.tauxDeChange || Object.keys(window.tauxDeChange).length === 0)) {
+      chargerTaux();
+    }
+  } catch (e) {}
+}
+window.addEventListener("DOMContentLoaded", xaalyaEnsureCurrenciesReady);
+setTimeout(xaalyaEnsureCurrenciesReady, 150);
+</script>
 </body>
 </html>
