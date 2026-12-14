@@ -1156,5 +1156,111 @@ function xaalyaEnsureCurrenciesReady() {
 window.addEventListener("DOMContentLoaded", xaalyaEnsureCurrenciesReady);
 setTimeout(xaalyaEnsureCurrenciesReady, 150);
 </script>
+
+<script id="xaalya-currency-svg-flags">
+(function () {
+  const CURRENCY_META = {"EUR":{"flag":"EU","label":"EUR"},"USD":{"flag":"US","label":"USD"},"GBP":{"flag":"GB","label":"GBP"},"CAD":{"flag":"CA","label":"CAD"},"CHF":{"flag":"CH","label":"CHF"},"CNY":{"flag":"CN","label":"CNY"},"AED":{"flag":"AE","label":"AED"},"XOF":{"flag":"SN","label":"XOF"},"XAF":{"flag":"CM","label":"XAF"},"NGN":{"flag":"NG","label":"NGN"},"GHS":{"flag":"GH","label":"GHS"},"KES":{"flag":"KE","label":"KES"},"MAD":{"flag":"MA","label":"MAD"},"DZD":{"flag":"DZ","label":"DZD"},"TND":{"flag":"TN","label":"TND"},"ZAR":{"flag":"ZA","label":"ZAR"},"LYD":{"flag":"LY","label":"LYD"},"EGP":{"flag":"EG","label":"EGP"},"TZS":{"flag":"TZ","label":"TZS"},"UGX":{"flag":"UG","label":"UGX"},"RWF":{"flag":"RW","label":"RWF"},"BIF":{"flag":"BI","label":"BIF"},"ETB":{"flag":"ET","label":"ETB"},"SOS":{"flag":"SO","label":"SOS"},"DJF":{"flag":"DJ","label":"DJF"},"ERN":{"flag":"ER","label":"ERN"},"SSP":{"flag":"SS","label":"SSP"},"SDG":{"flag":"SD","label":"SDG"},"NAD":{"flag":"NA","label":"NAD"},"BWP":{"flag":"BW","label":"BWP"},"ZMW":{"flag":"ZM","label":"ZMW"},"MWK":{"flag":"MW","label":"MWK"},"MZN":{"flag":"MZ","label":"MZN"},"ZWG":{"flag":"ZW","label":"ZWG"},"LSL":{"flag":"LS","label":"LSL"},"SZL":{"flag":"SZ","label":"SZL"},"AOA":{"flag":"AO","label":"AOA"},"GMD":{"flag":"GM","label":"GMD"},"GNF":{"flag":"GN","label":"GNF"},"LRD":{"flag":"LR","label":"LRD"},"SLE":{"flag":"SL","label":"SLE"},"CVE":{"flag":"CV","label":"CVE"},"MRU":{"flag":"MR","label":"MRU"},"MGA":{"flag":"MG","label":"MGA"},"MUR":{"flag":"MU","label":"MUR"},"SCR":{"flag":"SC","label":"SCR"},"KMF":{"flag":"KM","label":"KMF"}};
+
+  function renderCurrencyFlagSvg(code) {
+    const meta = CURRENCY_META[code] || { flag: "", label: code };
+    const f = meta.flag;
+    const s = 'class="inline-block w-5 h-3.5 rounded-[2px] shrink-0 shadow-xs"';
+    switch (f) {
+      case "EU": return `<svg ${s} viewBox="0 0 24 16"><rect width="24" height="16" fill="#003399"/><circle cx="12" cy="8" r="4.5" fill="none" stroke="#FFCC00" stroke-width="1.2" stroke-dasharray="0.9 1.45"/></svg>`;
+      case "US": return `<svg ${s} viewBox="0 0 24 16"><rect width="24" height="16" fill="#B22234"/><path d="M0,2.3 H24 M0,5.5 H24 M0,8.7 H24 M0,11.9 H24 M0,15.1 H24" stroke="#FFFFFF" stroke-width="1.3"/><rect width="10.5" height="8.6" fill="#3C3B6E"/></svg>`;
+      case "GB": return `<svg ${s} viewBox="0 0 24 16"><rect width="24" height="16" fill="#012169"/><path d="M0,0 L24,16 M24,0 L0,16" stroke="#FFFFFF" stroke-width="3"/><path d="M0,0 L24,16 M24,0 L0,16" stroke="#C8102E" stroke-width="1.5"/><path d="M12,0 V16 M0,8 H24" stroke="#FFFFFF" stroke-width="5"/><path d="M12,0 V16 M0,8 H24" stroke="#C8102E" stroke-width="3"/></svg>`;
+      case "CA": return `<svg ${s} viewBox="0 0 24 16"><rect width="6" height="16" fill="#FF0000"/><rect x="6" width="12" height="16" fill="#FFFFFF"/><rect x="18" width="6" height="16" fill="#FF0000"/><circle cx="12" cy="8" r="2.6" fill="#FF0000"/></svg>`;
+      case "CH": return `<svg ${s} viewBox="0 0 24 16"><rect width="24" height="16" fill="#D52B1E"/><rect x="10.2" y="3.5" width="3.6" height="9" fill="#FFFFFF"/><rect x="7.5" y="6.2" width="9" height="3.6" fill="#FFFFFF"/></svg>`;
+      case "CN": return `<svg ${s} viewBox="0 0 24 16"><rect width="24" height="16" fill="#DE2910"/><polygon points="5.5,4.2 6.2,6.3 8.4,6.3 6.6,7.6 7.3,9.7 5.5,8.4 3.7,9.7 4.4,7.6 2.6,6.3 4.8,6.3" fill="#FFDE00"/></svg>`;
+      case "AE": return `<svg ${s} viewBox="0 0 24 16"><rect width="24" height="5.34" fill="#00732F"/><rect y="5.34" width="24" height="5.33" fill="#FFFFFF"/><rect y="10.67" width="24" height="5.33" fill="#000000"/><rect width="6.5" height="16" fill="#FF0000"/></svg>`;
+      case "SN":
+      case "CM":
+      case "GN": return `<svg ${s} viewBox="0 0 24 16"><rect width="8" height="16" fill="#00853F"/><rect x="8" width="8" height="16" fill="#FDEF42"/><rect x="16" width="8" height="16" fill="#E31B23"/><polygon points="12,5.6 12.7,7.7 14.9,7.7 13.1,9 13.8,11.1 12,9.8 10.2,11.1 10.9,9 9.1,7.7 11.3,7.7" fill="${f === "SN" ? "#00853F" : f === "CM" ? "#FDEF42" : "none"}"/></svg>`;
+      case "NG": return `<svg ${s} viewBox="0 0 24 16"><rect width="8" height="16" fill="#008751"/><rect x="8" width="8" height="16" fill="#FFFFFF"/><rect x="16" width="8" height="16" fill="#008751"/></svg>`;
+      case "GH": return `<svg ${s} viewBox="0 0 24 16"><rect width="24" height="5.34" fill="#CE1126"/><rect y="5.34" width="24" height="5.33" fill="#FCD116"/><rect y="10.67" width="24" height="5.33" fill="#006B3F"/><polygon points="12,5.5 12.7,7.5 14.8,7.5 13.1,8.8 13.7,10.8 12,9.5 10.3,10.8 10.9,8.8 9.2,7.5 11.3,7.5" fill="#000000"/></svg>`;
+      case "KE": return `<svg ${s} viewBox="0 0 24 16"><rect width="24" height="4.8" fill="#000000"/><rect y="4.8" width="24" height="1.2" fill="#FFFFFF"/><rect y="6" width="24" height="4" fill="#BB0000"/><rect y="10" width="24" height="1.2" fill="#FFFFFF"/><rect y="11.2" width="24" height="4.8" fill="#006600"/><ellipse cx="12" cy="8" rx="2.1" ry="3.6" fill="#BB0000" stroke="#FFFFFF" stroke-width="0.7"/></svg>`;
+      case "MA": return `<svg ${s} viewBox="0 0 24 16"><rect width="24" height="16" fill="#C1272D"/><polygon points="12,4.5 13.8,10.2 9,6.7 15,6.7 10.2,10.2" fill="none" stroke="#006233" stroke-width="1.1"/></svg>`;
+      case "DZ": return `<svg ${s} viewBox="0 0 24 16"><rect width="12" height="16" fill="#006233"/><rect x="12" width="12" height="16" fill="#FFFFFF"/><circle cx="13" cy="8" r="3.5" fill="none" stroke="#D21034" stroke-width="1.1"/></svg>`;
+      case "TN": return `<svg ${s} viewBox="0 0 24 16"><rect width="24" height="16" fill="#E70013"/><circle cx="12" cy="8" r="4.2" fill="#FFFFFF"/><circle cx="12.5" cy="8" r="3" fill="#E70013"/><circle cx="13.2" cy="8" r="2.3" fill="#FFFFFF"/></svg>`;
+      case "ZA": return `<svg ${s} viewBox="0 0 24 16"><rect width="24" height="5.34" fill="#E03C31"/><rect y="5.34" width="24" height="5.33" fill="#FFFFFF"/><rect y="10.67" width="24" height="5.33" fill="#007749"/><polygon points="0,0 11,8 0,16" fill="#001489"/></svg>`;
+      case "LY": return `<svg ${s} viewBox="0 0 24 16"><rect width="24" height="4" fill="#E70013"/><rect y="4" width="24" height="8" fill="#000000"/><rect y="12" width="24" height="4" fill="#239E46"/><circle cx="12.5" cy="8" r="2.1" fill="#FFFFFF"/></svg>`;
+      case "EG": return `<svg ${s} viewBox="0 0 24 16"><rect width="24" height="5.34" fill="#CE1126"/><rect y="5.34" width="24" height="5.33" fill="#FFFFFF"/><rect y="10.67" width="24" height="5.33" fill="#000000"/><circle cx="12" cy="8" r="1.6" fill="#C09300"/></svg>`;
+      case "TZ": return `<svg ${s} viewBox="0 0 24 16"><rect width="24" height="16" fill="#1EB53A"/><polygon points="0,16 24,0 24,16" fill="#00A3DD"/><line x1="0" y1="16" x2="24" y2="0" stroke="#FCD116" stroke-width="4.2"/><line x1="0" y1="16" x2="24" y2="0" stroke="#000000" stroke-width="2.4"/></svg>`;
+      case "UG": return `<svg ${s} viewBox="0 0 24 16"><rect width="24" height="2.67" fill="#000000"/><rect y="2.67" width="24" height="2.67" fill="#FCDC04"/><rect y="5.34" width="24" height="2.66" fill="#D90000"/><rect y="8" width="24" height="2.67" fill="#000000"/><rect y="10.67" width="24" height="2.67" fill="#FCDC04"/><rect y="13.34" width="24" height="2.66" fill="#D90000"/><circle cx="12" cy="8" r="3" fill="#FFFFFF"/></svg>`;
+      case "RW": return `<svg ${s} viewBox="0 0 24 16"><rect width="24" height="8" fill="#00A1DE"/><rect y="8" width="24" height="4" fill="#FAD201"/><rect y="12" width="24" height="4" fill="#20603D"/><circle cx="18.5" cy="4.2" r="1.7" fill="#E5BE01"/></svg>`;
+      case "BI": return `<svg ${s} viewBox="0 0 24 16"><rect width="24" height="16" fill="#1EB53A"/><polygon points="0,0 12,8 0,16" fill="#CE1126"/><polygon points="24,0 12,8 24,16" fill="#CE1126"/><circle cx="12" cy="8" r="3.4" fill="#FFFFFF"/></svg>`;
+      case "ET": return `<svg ${s} viewBox="0 0 24 16"><rect width="24" height="5.34" fill="#078930"/><rect y="5.34" width="24" height="5.33" fill="#FCDD09"/><rect y="10.67" width="24" height="5.33" fill="#DA121A"/><circle cx="12" cy="8" r="3.3" fill="#0F47AF"/></svg>`;
+      case "SO": return `<svg ${s} viewBox="0 0 24 16"><rect width="24" height="16" fill="#4189DD"/><polygon points="12,4.3 12.9,7.1 15.8,7.1 13.4,8.8 14.3,11.6 12,9.9 9.7,11.6 10.6,8.8 8.2,7.1 11.1,7.1" fill="#FFFFFF"/></svg>`;
+      case "DJ": return `<svg ${s} viewBox="0 0 24 16"><rect width="24" height="8" fill="#6AB2E7"/><rect y="8" width="24" height="8" fill="#12AD2B"/><polygon points="0,0 11,8 0,16" fill="#FFFFFF"/><polygon points="4.5,6.1 5,7.5 6.5,7.5 5.3,8.4 5.8,9.8 4.5,8.9 3.2,9.8 3.7,8.4 2.5,7.5 4,7.5" fill="#D7141A"/></svg>`;
+      case "ER": return `<svg ${s} viewBox="0 0 24 16"><polygon points="0,0 24,0 24,8 0,16" fill="#4189DD"/><polygon points="0,16 24,8 24,16" fill="#12AD2B"/><polygon points="0,0 24,8 0,16" fill="#EA0437"/><circle cx="7.5" cy="8" r="2.7" fill="none" stroke="#FCDD09" stroke-width="1"/></svg>`;
+      case "SS": return `<svg ${s} viewBox="0 0 24 16"><rect width="24" height="4.8" fill="#078930"/><rect y="4.8" width="24" height="1.2" fill="#FFFFFF"/><rect y="6" width="24" height="4" fill="#DA121A"/><rect y="10" width="24" height="1.2" fill="#FFFFFF"/><rect y="11.2" width="24" height="4.8" fill="#0F47AF"/><polygon points="0,0 10.5,8 0,16" fill="#078930"/></svg>`;
+      case "SD": return `<svg ${s} viewBox="0 0 24 16"><rect width="24" height="5.34" fill="#D21034"/><rect y="5.34" width="24" height="5.33" fill="#FFFFFF"/><rect y="10.67" width="24" height="5.33" fill="#000000"/><polygon points="0,0 8.5,8 0,16" fill="#007229"/></svg>`;
+      case "NA": return `<svg ${s} viewBox="0 0 24 16"><polygon points="0,12 18,0 24,0 24,4 6,16 0,16" fill="#003580"/><polygon points="0,0 18,0 0,12" fill="#009543"/><polygon points="24,4 24,16 6,16" fill="#D21034"/><circle cx="5.2" cy="4.4" r="2.1" fill="#FFCE00"/></svg>`;
+      case "BW": return `<svg ${s} viewBox="0 0 24 16"><rect width="24" height="5.5" fill="#6DA9D2"/><rect y="5.5" width="24" height="1" fill="#FFFFFF"/><rect y="6.5" width="24" height="3" fill="#000000"/><rect y="9.5" width="24" height="1" fill="#FFFFFF"/><rect y="10.5" width="24" height="5.5" fill="#6DA9D2"/></svg>`;
+      case "ZM": return `<svg ${s} viewBox="0 0 24 16"><rect width="24" height="16" fill="#198A00"/><rect x="13" y="7" width="11" height="9" fill="#EF7D00"/><rect x="16.5" y="7" width="2.5" height="9" fill="#000000"/><rect x="19" y="7" width="2.5" height="9" fill="#DE2010"/><rect x="21.5" y="7" width="2.5" height="9" fill="#EF7D00"/></svg>`;
+      case "MW": return `<svg ${s} viewBox="0 0 24 16"><rect width="24" height="5.34" fill="#000000"/><rect y="5.34" width="24" height="5.33" fill="#CE1126"/><rect y="10.67" width="24" height="5.33" fill="#339E35"/><circle cx="12" cy="5.6" r="2.7" fill="#CE1126"/></svg>`;
+      case "MZ": return `<svg ${s} viewBox="0 0 24 16"><rect width="24" height="4.8" fill="#009A49"/><rect y="4.8" width="24" height="1.2" fill="#FFFFFF"/><rect y="6" width="24" height="4" fill="#000000"/><rect y="10" width="24" height="1.2" fill="#FFFFFF"/><rect y="11.2" width="24" height="4.8" fill="#FCE100"/><polygon points="0,0 10.5,8 0,16" fill="#D21034"/></svg>`;
+      case "ZW": return `<svg ${s} viewBox="0 0 24 16"><rect width="24" height="2.3" fill="#006400"/><rect y="2.3" width="24" height="2.3" fill="#FFD200"/><rect y="4.6" width="24" height="2.3" fill="#D40000"/><rect y="6.9" width="24" height="2.2" fill="#000000"/><rect y="9.1" width="24" height="2.3" fill="#D40000"/><rect y="11.4" width="24" height="2.3" fill="#FFD200"/><rect y="13.7" width="24" height="2.3" fill="#006400"/><polygon points="0,0 9.5,8 0,16" fill="#FFFFFF"/></svg>`;
+      case "LS": return `<svg ${s} viewBox="0 0 24 16"><rect width="24" height="4.8" fill="#00209F"/><rect y="4.8" width="24" height="6.4" fill="#FFFFFF"/><rect y="11.2" width="24" height="4.8" fill="#009543"/><circle cx="12" cy="8" r="2.2" fill="#000000"/></svg>`;
+      case "SZ": return `<svg ${s} viewBox="0 0 24 16"><rect width="24" height="3.2" fill="#3E5EB9"/><rect y="3.2" width="24" height="1.2" fill="#FCDD09"/><rect y="4.4" width="24" height="7.2" fill="#B11623"/><rect y="11.6" width="24" height="1.2" fill="#FCDD09"/><rect y="12.8" width="24" height="3.2" fill="#3E5EB9"/><ellipse cx="12" cy="8" rx="4.2" ry="2.2" fill="#FFFFFF"/></svg>`;
+      case "AO": return `<svg ${s} viewBox="0 0 24 16"><rect width="24" height="8" fill="#CC092F"/><rect y="8" width="24" height="8" fill="#000000"/><circle cx="12" cy="8" r="2.7" fill="none" stroke="#FFCB00" stroke-width="1.1"/></svg>`;
+      case "GM": return `<svg ${s} viewBox="0 0 24 16"><rect width="24" height="5.2" fill="#CE1126"/><rect y="5.2" width="24" height="1.2" fill="#FFFFFF"/><rect y="6.4" width="24" height="3.2" fill="#0C1C8C"/><rect y="9.6" width="24" height="1.2" fill="#FFFFFF"/><rect y="10.8" width="24" height="5.2" fill="#3A7728"/></svg>`;
+      case "LR": return `<svg ${s} viewBox="0 0 24 16"><rect width="24" height="16" fill="#BF0A30"/><path d="M0,2.9 H24 M0,5.8 H24 M0,8.7 H24 M0,11.6 H24 M0,14.5 H24" stroke="#FFFFFF" stroke-width="1.45"/><rect width="8.5" height="8.6" fill="#002868"/></svg>`;
+      case "SL": return `<svg ${s} viewBox="0 0 24 16"><rect width="24" height="5.34" fill="#1EB53A"/><rect y="5.34" width="24" height="5.33" fill="#FFFFFF"/><rect y="10.67" width="24" height="5.33" fill="#0072C6"/></svg>`;
+      case "CV": return `<svg ${s} viewBox="0 0 24 16"><rect width="24" height="8.5" fill="#003893"/><rect y="8.5" width="24" height="1.5" fill="#FFFFFF"/><rect y="10" width="24" height="1.5" fill="#CF2027"/><rect y="11.5" width="24" height="1.5" fill="#FFFFFF"/><rect y="13" width="24" height="3" fill="#003893"/><circle cx="9.5" cy="9.2" r="3.4" fill="none" stroke="#F7D116" stroke-width="1.1"/></svg>`;
+      case "MR": return `<svg ${s} viewBox="0 0 24 16"><rect width="24" height="3.2" fill="#D01C1F"/><rect y="3.2" width="24" height="9.6" fill="#006233"/><rect y="12.8" width="24" height="3.2" fill="#D01C1F"/><circle cx="12" cy="7.5" r="3.1" fill="#FFC400"/></svg>`;
+      case "MG": return `<svg ${s} viewBox="0 0 24 16"><rect width="8" height="16" fill="#FFFFFF"/><rect x="8" width="16" height="8" fill="#FC3D32"/><rect x="8" y="8" width="16" height="8" fill="#007E3A"/></svg>`;
+      case "MU": return `<svg ${s} viewBox="0 0 24 16"><rect width="24" height="4" fill="#EA2839"/><rect y="4" width="24" height="4" fill="#1A206D"/><rect y="8" width="24" height="4" fill="#FFD500"/><rect y="12" width="24" height="4" fill="#00A551"/></svg>`;
+      case "SC": return `<svg ${s} viewBox="0 0 24 16"><rect width="24" height="16" fill="#003F87"/><polygon points="0,16 8,0 16,0" fill="#FCD856"/><polygon points="0,16 24,4 24,10" fill="#D62828"/><polygon points="0,16 24,10 24,16" fill="#007A3D"/><polygon points="0,16 24,16 24,16" fill="#FFFFFF"/></svg>`;
+      case "KM": return `<svg ${s} viewBox="0 0 24 16"><rect width="24" height="4" fill="#FFC61E"/><rect y="4" width="24" height="4" fill="#FFFFFF"/><rect y="8" width="24" height="4" fill="#CE1126"/><rect y="12" width="24" height="4" fill="#3A75C4"/><polygon points="0,0 11,8 0,16" fill="#3D8E33"/></svg>`;
+      default: return `<span class="text-[10px] font-bold px-1 py-0.5 rounded bg-slate-800 text-slate-200">${code}</span>`;
+    }
+  }
+
+  function ensureBadgeForSelect(selectId) {
+    const sel = document.getElementById(selectId);
+    if (!sel || !sel.parentNode) return;
+    let badge = document.getElementById(selectId + "-svg-flag");
+    if (!badge) {
+      badge = document.createElement("div");
+      badge.id = selectId + "-svg-flag";
+      badge.className = "mt-1.5 inline-flex items-center gap-2 text-xs text-slate-300";
+      sel.insertAdjacentElement("afterend", badge);
+    }
+    const code = String(sel.value || "").toUpperCase();
+    const meta = CURRENCY_META[code];
+    if (code && meta) {
+      badge.innerHTML = renderCurrencyFlagSvg(code) + '<span>' + code + '</span>';
+    } else {
+      badge.innerHTML = "";
+    }
+  }
+
+  function syncCurrencyFlags() {
+    ensureBadgeForSelect("sourceCurrency");
+    ensureBadgeForSelect("targetCurrency");
+  }
+
+  ["sourceCurrency", "targetCurrency"].forEach((id) => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.addEventListener("change", syncCurrencyFlags);
+    const obs = new MutationObserver(syncCurrencyFlags);
+    obs.observe(el, { childList: true });
+  });
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", () => {
+      syncCurrencyFlags();
+      setTimeout(syncCurrencyFlags, 200);
+    });
+  } else {
+    syncCurrencyFlags();
+    setTimeout(syncCurrencyFlags, 200);
+  }
+  window.xaalyaSyncCurrencyFlags = syncCurrencyFlags;
+})();
+</script>
+
 </body>
 </html>
