@@ -60,11 +60,18 @@ function listenResultNow() {
 }
 
 function listenEstimateNow() {
-  if (!('speechSynthesis' in window)) return;
+  if (!('speechSynthesis' in window)) {
+    console.warn("speechSynthesis non supporté sur ce navigateur.");
+    return;
+  }
 
-  const netEl = document.getElementById('sim-net-display');
-  const rawDisplay = (netEl ? netEl.textContent : '').replace(/\s+/g, ' ').trim();
-  if (!rawDisplay || rawDisplay === '-') return;
+  const netMainEl = document.getElementById('xaalya-net-main');
+  const fallbackEl = document.getElementById('sim-net-display');
+  const rawAmountText = ((netMainEl && netMainEl.textContent) || (fallbackEl && fallbackEl.textContent) || '')
+    .replace(/\s+/g, ' ')
+    .trim();
+
+  if (!rawAmountText || rawAmountText === '-') return;
 
   const lang = (document.getElementById('language-select')?.value || localStorage.getItem('xaalya-lang') || document.documentElement.lang || 'fr')
     .toLowerCase()
@@ -78,38 +85,56 @@ function listenEstimateNow() {
   };
   const speechLocale = langCodeMap[lang] || 'fr-FR';
 
-  const match = rawDisplay.match(/^([\d\s.,\u00A0\u202F]+)\s*([A-Z]{3})?$/);
-  let spokenAmount = rawDisplay;
-  if (match) {
-    const numPart = match[1].replace(/[\s\u00A0\u202F]/g, '');
-    const ccyPart = match[2] ? ' ' + match[2] : '';
-    const normalized = numPart.includes(',') && !numPart.includes('.')
-      ? numPart.replace(',', '.')
-      : numPart.replace(/,(?=\d{3}(\D|$))/g, '');
-    const parsedNum = parseFloat(normalized);
-    if (!Number.isNaN(parsedNum)) {
-      const formattedNum = parsedNum.toLocaleString(speechLocale, { maximumFractionDigits: 2 });
-      spokenAmount = `${formattedNum}${ccyPart}`;
+  const parsedParts = rawAmountText.match(/([\d\s.,\u00A0\u202F]+)\s*([A-Z]{3})?/);
+  let spokenAmount = rawAmountText;
+  if (parsedParts) {
+    const numStr = parsedParts[1].replace(/[\s\u00A0\u202F]/g, '');
+    const ccyStr = parsedParts[2] ? ' ' + parsedParts[2] : '';
+    const normalizedNum = numStr.includes(',') && !numStr.includes('.')
+      ? numStr.replace(',', '.')
+      : numStr.replace(/,(?=\d{3}(\D|$))/g, '');
+    const val = parseFloat(normalizedNum);
+    if (!Number.isNaN(val)) {
+      spokenAmount = `${val.toLocaleString(speechLocale, { maximumFractionDigits: 2 })}${ccyStr}`;
     }
   }
 
-  let message = '';
-  if (lang === 'en') {
-    message = `Xaalya net estimate ${spokenAmount}. This is what your loved one can receive. Before sending, compare. Xaalya, the independent comparator.`;
-  } else {
-    message = `Estimation nette Xaalya ${spokenAmount}. Voilà ce que la personne que vous aimez peut recevoir. Avant d’envoyer, comparez. Xaalya, le comparateur indépendant.`;
-  }
+  const message = lang === 'en'
+    ? `Xaalya net estimate — ${spokenAmount} — This is what your loved one can receive. Before sending, compare. Xaalya, the independent comparator.`
+    : `Estimation nette Xaalya — ${spokenAmount} — Voilà ce que la personne que vous aimez peut recevoir. Avant d’envoyer, comparez. Xaalya, le comparateur indépendant.`;
 
-  window.speechSynthesis.cancel();
+  try {
+    window.speechSynthesis.cancel();
+    if (window.speechSynthesis.paused) {
+      window.speechSynthesis.resume();
+    }
+  } catch (_) {}
+
   const utterance = new SpeechSynthesisUtterance(message);
   utterance.lang = speechLocale;
   utterance.rate = 0.95;
 
-  const btnLabel = document.getElementById('listenEstimateLabel');
+  try {
+    const voices = window.speechSynthesis.getVoices() || [];
+    const prefix = speechLocale.split('-')[0].toLowerCase();
+    const matchedVoice = voices.find((v) => (v.lang || '').toLowerCase() === speechLocale.toLowerCase())
+      || voices.find((v) => (v.lang || '').toLowerCase().startsWith(prefix))
+      || voices.find((v) => (v.lang || '').toLowerCase().startsWith('fr'))
+      || voices[0];
+    if (matchedVoice) {
+      utterance.voice = matchedVoice;
+      utterance.lang = matchedVoice.lang;
+    }
+  } catch (_) {}
+
+  const btnLabel = document.getElementById('xaalya-net-audio-label') || document.getElementById('listenEstimateLabel');
   const originalText = btnLabel ? btnLabel.textContent : '';
   if (btnLabel) btnLabel.textContent = lang === 'en' ? 'Speaking...' : 'Lecture en cours...';
   utterance.onend = () => { if (btnLabel && originalText) btnLabel.textContent = originalText; };
-  utterance.onerror = () => { if (btnLabel && originalText) btnLabel.textContent = originalText; };
+  utterance.onerror = (ev) => {
+    console.warn("Erreur lecture audio:", ev);
+    if (btnLabel && originalText) btnLabel.textContent = originalText;
+  };
 
   window.speechSynthesis.speak(utterance);
 }
