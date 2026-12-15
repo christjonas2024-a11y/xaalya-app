@@ -7,45 +7,11 @@
 <script src="https://cdn.tailwindcss.com"></script>
 <meta id="meta-description" name="description" content="Xaalya is a 100% free comparator, fully independent from fintechs and money transfer operators. Compare real-time exchange rates and fees for transfers to Africa. Zero trace architecture.">
 <meta name="robots" content="index, follow">
-<link rel="canonical" id="canonical-link" href="https://xaalya.com/">
 <link rel="icon" type="image/webp" href="assets/logo.webp">
 <link rel="apple-touch-icon" href="assets/logo-optimized.png">
 <link rel="stylesheet" href="./dist/output.css">
 <script>
 tailwind.config = { darkMode: 'class', theme: { extend: { colors: { brand: { 400: '#34d399', 500: '#10b981', 600: '#059669' } } } } }
-</script>
-<script type="application/ld+json" id="xaalya-corridor-jsonld">
-{
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "WebApplication",
-      "@id": "https://xaalya.com/#webapp",
-      "name": "Xaalya",
-      "url": "https://xaalya.com/",
-      "applicationCategory": "FinanceApplication",
-      "operatingSystem": "Web",
-      "description": "Independent money transfer and exchange rate comparator for remittance corridors to Africa, with zero commercial scraping."
-    },
-    {
-      "@type": "ItemList",
-      "@id": "https://xaalya.com/#tier1-corridors",
-      "name": "Xaalya Tier 1 Remittance Corridors",
-      "itemListElement": [
-        { "@type": "ListItem", "position": 1, "name": "EUR to XOF Transfer Corridor", "url": "https://xaalya.com/?from=EUR&to=XOF" },
-        { "@type": "ListItem", "position": 2, "name": "EUR to XAF Transfer Corridor", "url": "https://xaalya.com/?from=EUR&to=XAF" },
-        { "@type": "ListItem", "position": 3, "name": "EUR to NGN Transfer Corridor", "url": "https://xaalya.com/?from=EUR&to=NGN" },
-        { "@type": "ListItem", "position": 4, "name": "GBP to NGN Transfer Corridor", "url": "https://xaalya.com/?from=GBP&to=NGN" },
-        { "@type": "ListItem", "position": 5, "name": "EUR to MAD Transfer Corridor", "url": "https://xaalya.com/?from=EUR&to=MAD" },
-        { "@type": "ListItem", "position": 6, "name": "USD to GHS Transfer Corridor", "url": "https://xaalya.com/?from=USD&to=GHS" },
-        { "@type": "ListItem", "position": 7, "name": "EUR to KES Transfer Corridor", "url": "https://xaalya.com/?from=EUR&to=KES" },
-        { "@type": "ListItem", "position": 8, "name": "USD to KES Transfer Corridor", "url": "https://xaalya.com/?from=USD&to=KES" },
-        { "@type": "ListItem", "position": 9, "name": "USD to NGN Transfer Corridor", "url": "https://xaalya.com/?from=USD&to=NGN" },
-        { "@type": "ListItem", "position": 10, "name": "USD to XOF Transfer Corridor", "url": "https://xaalya.com/?from=USD&to=XOF" }
-      ]
-    }
-  ]
-}
 </script>
 </head>
 <style>
@@ -405,112 +371,112 @@ body.light-mode #btnToggleVoice {
 
     <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3">
   <!-- Corridor 1: EUR -> XOF -->
-  <a href="?from=EUR&to=XOF" data-corridor="EUR:XOF" onclick="return handleCorridorLink(event, 'EUR', 'XOF')" class="bg-slate-900/80 hover:bg-slate-800 border border-slate-800 hover:border-emerald-500/50 p-3 rounded-xl text-left transition group" title="Transfer EUR to XOF - Money transfer, real estate & banking in Senegal & Ivory Coast from France & Europe">
+  <button onclick="selectCorridor('EUR', 'XOF')" class="bg-slate-900/80 hover:bg-slate-800 border border-slate-800 hover:border-emerald-500/50 p-3 rounded-xl text-left transition group" title="Transfer EUR to XOF - Money transfer, real estate & banking in Senegal & Ivory Coast from France & Europe">
     <div class="flex items-center justify-between mb-1">
       <span class="text-sm font-bold text-white group-hover:text-emerald-400 transition">EUR ➔ XOF</span>
       <span class="text-xs"><span class="inline-flex items-center gap-1"><svg class="inline-block w-4 h-3 rounded-[2px] align-[-1px] shrink-0 shadow-xs" viewBox="0 0 24 16" aria-label="EU"><rect width="24" height="16" fill="#003399"/><circle cx="12" cy="8" r="4.5" fill="none" stroke="#FFCC00" stroke-width="1.2" stroke-dasharray="0.9 1.45"/></svg> <span class="text-slate-500">➔</span> <svg class="inline-block w-4 h-3 rounded-[2px] align-[-1px] shrink-0 shadow-xs" viewBox="0 0 24 16" aria-label="SN"><rect width="8" height="16" fill="#00853F"/><rect x="8" width="8" height="16" fill="#FDEF42"/><rect x="16" width="8" height="16" fill="#E31B23"/><polygon points="12,5.6 12.7,7.7 14.9,7.7 13.1,9 13.8,11.1 12,9.8 10.2,11.1 10.9,9 9.1,7.7 11.3,7.7" fill="#00853F"/></svg> <svg class="inline-block w-4 h-3 rounded-[2px] align-[-1px] shrink-0 shadow-xs" viewBox="0 0 24 16" aria-label="CI"><rect width="8" height="16" fill="#F77F00"/><rect x="8" width="8" height="16" fill="#FFFFFF"/><rect x="16" width="8" height="16" fill="#009E60"/></svg></span></span>
     </div>
     <p class="text-[11px] text-slate-400 leading-tight" data-i18n="corridorEurXof">France / Europe to West Africa</p>
-  </a>
+  </button>
 
   <!-- Corridor 2: EUR -> NGN -->
-  <a href="?from=EUR&to=NGN" data-corridor="EUR:NGN" onclick="return handleCorridorLink(event, 'EUR', 'NGN')" class="bg-slate-900/80 hover:bg-slate-800 border border-slate-800 hover:border-emerald-500/50 p-3 rounded-xl text-left transition group" title="Transfer EUR to NGN - Money transfer & property investments in Nigeria from France & Europe">
+  <button onclick="selectCorridor('EUR', 'NGN')" class="bg-slate-900/80 hover:bg-slate-800 border border-slate-800 hover:border-emerald-500/50 p-3 rounded-xl text-left transition group" title="Transfer EUR to NGN - Money transfer & property investments in Nigeria from France & Europe">
     <div class="flex items-center justify-between mb-1">
       <span class="text-sm font-bold text-white group-hover:text-emerald-400 transition">EUR ➔ NGN</span>
       <span class="text-xs"><span class="inline-flex items-center gap-1"><svg class="inline-block w-4 h-3 rounded-[2px] align-[-1px] shrink-0 shadow-xs" viewBox="0 0 24 16" aria-label="EU"><rect width="24" height="16" fill="#003399"/><circle cx="12" cy="8" r="4.5" fill="none" stroke="#FFCC00" stroke-width="1.2" stroke-dasharray="0.9 1.45"/></svg> <span class="text-slate-500">➔</span> <svg class="inline-block w-4 h-3 rounded-[2px] align-[-1px] shrink-0 shadow-xs" viewBox="0 0 24 16" aria-label="NG"><rect width="8" height="16" fill="#008751"/><rect x="8" width="8" height="16" fill="#FFFFFF"/><rect x="16" width="8" height="16" fill="#008751"/></svg></span></span>
     </div>
     <p class="text-[11px] text-slate-400 leading-tight" data-i18n="corridorEurNgn">France / Europe to Nigeria</p>
-  </a>
+  </button>
 
   <!-- Corridor 3: GBP -> NGN -->
-  <a href="?from=GBP&to=NGN" data-corridor="GBP:NGN" onclick="return handleCorridorLink(event, 'GBP', 'NGN')" class="bg-slate-900/80 hover:bg-slate-800 border border-slate-800 hover:border-emerald-500/50 p-3 rounded-xl text-left transition group" title="Transfer GBP to NGN - UK diaspora remittance & banking to Nigeria">
+  <button onclick="selectCorridor('GBP', 'NGN')" class="bg-slate-900/80 hover:bg-slate-800 border border-slate-800 hover:border-emerald-500/50 p-3 rounded-xl text-left transition group" title="Transfer GBP to NGN - UK diaspora remittance & banking to Nigeria">
     <div class="flex items-center justify-between mb-1">
       <span class="text-sm font-bold text-white group-hover:text-emerald-400 transition">GBP ➔ NGN</span>
       <span class="text-xs"><span class="inline-flex items-center gap-1"><svg class="inline-block w-4 h-3 rounded-[2px] align-[-1px] shrink-0 shadow-xs" viewBox="0 0 24 16" aria-label="GB"><rect width="24" height="16" fill="#012169"/><path d="M0,0 L24,16 M24,0 L0,16" stroke="#FFFFFF" stroke-width="3"/><path d="M0,0 L24,16 M24,0 L0,16" stroke="#C8102E" stroke-width="1.5"/><path d="M12,0 V16 M0,8 H24" stroke="#FFFFFF" stroke-width="5"/><path d="M12,0 V16 M0,8 H24" stroke="#C8102E" stroke-width="3"/></svg> <span class="text-slate-500">➔</span> <svg class="inline-block w-4 h-3 rounded-[2px] align-[-1px] shrink-0 shadow-xs" viewBox="0 0 24 16" aria-label="NG"><rect width="8" height="16" fill="#008751"/><rect x="8" width="8" height="16" fill="#FFFFFF"/><rect x="16" width="8" height="16" fill="#008751"/></svg></span></span>
     </div>
     <p class="text-[11px] text-slate-400 leading-tight" data-i18n="corridorGbpNgn">UK to Nigeria</p>
-  </a>
+  </button>
 
   <!-- Corridor 4: EUR -> XAF -->
-  <a href="?from=EUR&to=XAF" data-corridor="EUR:XAF" onclick="return handleCorridorLink(event, 'EUR', 'XAF')" class="bg-slate-900/80 hover:bg-slate-800 border border-slate-800 hover:border-emerald-500/50 p-3 rounded-xl text-left transition group" title="Transfer EUR to XAF - Mortgages & land purchase in Cameroon & Gabon from France & Europe">
+  <button onclick="selectCorridor('EUR', 'XAF')" class="bg-slate-900/80 hover:bg-slate-800 border border-slate-800 hover:border-emerald-500/50 p-3 rounded-xl text-left transition group" title="Transfer EUR to XAF - Mortgages & land purchase in Cameroon & Gabon from France & Europe">
     <div class="flex items-center justify-between mb-1">
       <span class="text-sm font-bold text-white group-hover:text-emerald-400 transition">EUR ➔ XAF</span>
       <span class="text-xs"><span class="inline-flex items-center gap-1"><svg class="inline-block w-4 h-3 rounded-[2px] align-[-1px] shrink-0 shadow-xs" viewBox="0 0 24 16" aria-label="EU"><rect width="24" height="16" fill="#003399"/><circle cx="12" cy="8" r="4.5" fill="none" stroke="#FFCC00" stroke-width="1.2" stroke-dasharray="0.9 1.45"/></svg> <span class="text-slate-500">➔</span> <svg class="inline-block w-4 h-3 rounded-[2px] align-[-1px] shrink-0 shadow-xs" viewBox="0 0 24 16" aria-label="CM"><rect width="8" height="16" fill="#00853F"/><rect x="8" width="8" height="16" fill="#FDEF42"/><rect x="16" width="8" height="16" fill="#E31B23"/><polygon points="12,5.6 12.7,7.7 14.9,7.7 13.1,9 13.8,11.1 12,9.8 10.2,11.1 10.9,9 9.1,7.7 11.3,7.7" fill="#FDEF42"/></svg> <svg class="inline-block w-4 h-3 rounded-[2px] align-[-1px] shrink-0 shadow-xs" viewBox="0 0 24 16" aria-label="GA"><rect width="24" height="5.34" fill="#009E60"/><rect y="5.34" width="24" height="5.33" fill="#FCD116"/><rect y="10.67" width="24" height="5.33" fill="#3A75C4"/></svg></span></span>
     </div>
     <p class="text-[11px] text-slate-400 leading-tight" data-i18n="corridorEurXaf">France / Europe to Central Africa</p>
-  </a>
+  </button>
 
   <!-- Corridor 5: EUR -> MAD -->
-  <a href="?from=EUR&to=MAD" data-corridor="EUR:MAD" onclick="return handleCorridorLink(event, 'EUR', 'MAD')" class="bg-slate-900/80 hover:bg-slate-800 border border-slate-800 hover:border-emerald-500/50 p-3 rounded-xl text-left transition group" title="Transfer EUR to MAD - Cross-border banking & property investment in Morocco from France & Europe">
+  <button onclick="selectCorridor('EUR', 'MAD')" class="bg-slate-900/80 hover:bg-slate-800 border border-slate-800 hover:border-emerald-500/50 p-3 rounded-xl text-left transition group" title="Transfer EUR to MAD - Cross-border banking & property investment in Morocco from France & Europe">
     <div class="flex items-center justify-between mb-1">
       <span class="text-sm font-bold text-white group-hover:text-emerald-400 transition">EUR ➔ MAD</span>
       <span class="text-xs"><span class="inline-flex items-center gap-1"><svg class="inline-block w-4 h-3 rounded-[2px] align-[-1px] shrink-0 shadow-xs" viewBox="0 0 24 16" aria-label="EU"><rect width="24" height="16" fill="#003399"/><circle cx="12" cy="8" r="4.5" fill="none" stroke="#FFCC00" stroke-width="1.2" stroke-dasharray="0.9 1.45"/></svg> <span class="text-slate-500">➔</span> <svg class="inline-block w-4 h-3 rounded-[2px] align-[-1px] shrink-0 shadow-xs" viewBox="0 0 24 16" aria-label="MA"><rect width="24" height="16" fill="#C1272D"/><polygon points="12,4.5 13.8,10.2 9,6.7 15,6.7 10.2,10.2" fill="none" stroke="#006233" stroke-width="1.1"/></svg></span></span>
     </div>
     <p class="text-[11px] text-slate-400 leading-tight" data-i18n="corridorEurMad">France / Europe to Morocco</p>
-  </a>
+  </button>
 
   <!-- Corridor 6: USD -> GHS -->
-  <a href="?from=USD&to=GHS" data-corridor="USD:GHS" onclick="return handleCorridorLink(event, 'USD', 'GHS')" class="bg-slate-900/80 hover:bg-slate-800 border border-slate-800 hover:border-emerald-500/50 p-3 rounded-xl text-left transition group" title="Transfer USD to GHS - USA diaspora investments in Ghana real estate & banking">
+  <button onclick="selectCorridor('USD', 'GHS')" class="bg-slate-900/80 hover:bg-slate-800 border border-slate-800 hover:border-emerald-500/50 p-3 rounded-xl text-left transition group" title="Transfer USD to GHS - USA diaspora investments in Ghana real estate & banking">
     <div class="flex items-center justify-between mb-1">
       <span class="text-sm font-bold text-white group-hover:text-emerald-400 transition">USD ➔ GHS</span>
       <span class="text-xs"><span class="inline-flex items-center gap-1"><svg class="inline-block w-4 h-3 rounded-[2px] align-[-1px] shrink-0 shadow-xs" viewBox="0 0 24 16" aria-label="US"><rect width="24" height="16" fill="#B22234"/><path d="M0,2.3 H24 M0,5.5 H24 M0,8.7 H24 M0,11.9 H24 M0,15.1 H24" stroke="#FFFFFF" stroke-width="1.3"/><rect width="10.5" height="8.6" fill="#3C3B6E"/></svg> <span class="text-slate-500">➔</span> <svg class="inline-block w-4 h-3 rounded-[2px] align-[-1px] shrink-0 shadow-xs" viewBox="0 0 24 16" aria-label="GH"><rect width="24" height="5.34" fill="#CE1126"/><rect y="5.34" width="24" height="5.33" fill="#FCD116"/><rect y="10.67" width="24" height="5.33" fill="#006B3F"/><polygon points="12,5.5 12.7,7.5 14.8,7.5 13.1,8.8 13.7,10.8 12,9.5 10.3,10.8 10.9,8.8 9.2,7.5 11.3,7.5" fill="#000000"/></svg></span></span>
     </div>
     <p class="text-[11px] text-slate-400 leading-tight" data-i18n="corridorUsdGhs">USA to Ghana</p>
-  </a>
+  </button>
 
   <!-- Corridor 7: EUR -> KES -->
-  <a href="?from=EUR&to=KES" data-corridor="EUR:KES" onclick="return handleCorridorLink(event, 'EUR', 'KES')" class="bg-slate-900/80 hover:bg-slate-800 border border-slate-800 hover:border-emerald-500/50 p-3 rounded-xl text-left transition group" title="Transfer EUR to KES - France & Europe diaspora banking & property in Kenya">
+  <button onclick="selectCorridor('EUR', 'KES')" class="bg-slate-900/80 hover:bg-slate-800 border border-slate-800 hover:border-emerald-500/50 p-3 rounded-xl text-left transition group" title="Transfer EUR to KES - France & Europe diaspora banking & property in Kenya">
     <div class="flex items-center justify-between mb-1">
       <span class="text-sm font-bold text-white group-hover:text-emerald-400 transition">EUR ➔ KES</span>
       <span class="text-xs"><span class="inline-flex items-center gap-1"><svg class="inline-block w-4 h-3 rounded-[2px] align-[-1px] shrink-0 shadow-xs" viewBox="0 0 24 16" aria-label="EU"><rect width="24" height="16" fill="#003399"/><circle cx="12" cy="8" r="4.5" fill="none" stroke="#FFCC00" stroke-width="1.2" stroke-dasharray="0.9 1.45"/></svg> <span class="text-slate-500">➔</span> <svg class="inline-block w-4 h-3 rounded-[2px] align-[-1px] shrink-0 shadow-xs" viewBox="0 0 24 16" aria-label="KE"><rect width="24" height="4.8" fill="#000000"/><rect y="4.8" width="24" height="1.2" fill="#FFFFFF"/><rect y="6" width="24" height="4" fill="#BB0000"/><rect y="10" width="24" height="1.2" fill="#FFFFFF"/><rect y="11.2" width="24" height="4.8" fill="#006600"/><ellipse cx="12" cy="8" rx="2.1" ry="3.6" fill="#BB0000" stroke="#FFFFFF" stroke-width="0.7"/></svg></span></span>
     </div>
     <p class="text-[11px] text-slate-400 leading-tight" data-i18n="corridorEurKes">France / Europe to Kenya</p>
-  </a>
+  </button>
 
   <!-- Corridor 8: USD -> KES -->
-  <a href="?from=USD&to=KES" data-corridor="USD:KES" onclick="return handleCorridorLink(event, 'USD', 'KES')" class="bg-slate-900/80 hover:bg-slate-800 border border-slate-800 hover:border-emerald-500/50 p-3 rounded-xl text-left transition group" title="Transfer USD to KES - US diaspora money transfer & investment in Kenya">
+  <button onclick="selectCorridor('USD', 'KES')" class="bg-slate-900/80 hover:bg-slate-800 border border-slate-800 hover:border-emerald-500/50 p-3 rounded-xl text-left transition group" title="Transfer USD to KES - US diaspora money transfer & investment in Kenya">
     <div class="flex items-center justify-between mb-1">
       <span class="text-sm font-bold text-white group-hover:text-emerald-400 transition">USD ➔ KES</span>
       <span class="text-xs"><span class="inline-flex items-center gap-1"><svg class="inline-block w-4 h-3 rounded-[2px] align-[-1px] shrink-0 shadow-xs" viewBox="0 0 24 16" aria-label="US"><rect width="24" height="16" fill="#B22234"/><path d="M0,2.3 H24 M0,5.5 H24 M0,8.7 H24 M0,11.9 H24 M0,15.1 H24" stroke="#FFFFFF" stroke-width="1.3"/><rect width="10.5" height="8.6" fill="#3C3B6E"/></svg> <span class="text-slate-500">➔</span> <svg class="inline-block w-4 h-3 rounded-[2px] align-[-1px] shrink-0 shadow-xs" viewBox="0 0 24 16" aria-label="KE"><rect width="24" height="4.8" fill="#000000"/><rect y="4.8" width="24" height="1.2" fill="#FFFFFF"/><rect y="6" width="24" height="4" fill="#BB0000"/><rect y="10" width="24" height="1.2" fill="#FFFFFF"/><rect y="11.2" width="24" height="4.8" fill="#006600"/><ellipse cx="12" cy="8" rx="2.1" ry="3.6" fill="#BB0000" stroke="#FFFFFF" stroke-width="0.7"/></svg></span></span>
     </div>
     <p class="text-[11px] text-slate-400 leading-tight" data-i18n="corridorUsdKes">USA to Kenya</p>
-  </a>
+  </button>
 
   <!-- Corridor 9: USD -> NGN -->
-  <a href="?from=USD&to=NGN" data-corridor="USD:NGN" onclick="return handleCorridorLink(event, 'USD', 'NGN')" class="bg-slate-900/80 hover:bg-slate-800 border border-slate-800 hover:border-emerald-500/50 p-3 rounded-xl text-left transition group" title="Transfer USD to NGN - US diaspora high-yield real estate & banking in Lagos, Nigeria">
+  <button onclick="selectCorridor('USD', 'NGN')" class="bg-slate-900/80 hover:bg-slate-800 border border-slate-800 hover:border-emerald-500/50 p-3 rounded-xl text-left transition group" title="Transfer USD to NGN - US diaspora high-yield real estate & banking in Lagos, Nigeria">
     <div class="flex items-center justify-between mb-1">
       <span class="text-sm font-bold text-white group-hover:text-emerald-400 transition">USD ➔ NGN</span>
       <span class="text-xs"><span class="inline-flex items-center gap-1"><svg class="inline-block w-4 h-3 rounded-[2px] align-[-1px] shrink-0 shadow-xs" viewBox="0 0 24 16" aria-label="US"><rect width="24" height="16" fill="#B22234"/><path d="M0,2.3 H24 M0,5.5 H24 M0,8.7 H24 M0,11.9 H24 M0,15.1 H24" stroke="#FFFFFF" stroke-width="1.3"/><rect width="10.5" height="8.6" fill="#3C3B6E"/></svg> <span class="text-slate-500">➔</span> <svg class="inline-block w-4 h-3 rounded-[2px] align-[-1px] shrink-0 shadow-xs" viewBox="0 0 24 16" aria-label="NG"><rect width="8" height="16" fill="#008751"/><rect x="8" width="8" height="16" fill="#FFFFFF"/><rect x="16" width="8" height="16" fill="#008751"/></svg></span></span>
     </div>
     <p class="text-[11px] text-slate-400 leading-tight" data-i18n="corridorUsdNgn">USA to Nigeria</p>
-  </a>
+  </button>
 
   <!-- Corridor 10: USD -> XOF -->
-  <a href="?from=USD&to=XOF" data-corridor="USD:XOF" onclick="return handleCorridorLink(event, 'USD', 'XOF')" class="bg-slate-900/80 hover:bg-slate-800 border border-slate-800 hover:border-emerald-500/50 p-3 rounded-xl text-left transition group" title="Transfer USD to XOF - US diaspora luxury property financing in Abidjan & Dakar">
+  <button onclick="selectCorridor('USD', 'XOF')" class="bg-slate-900/80 hover:bg-slate-800 border border-slate-800 hover:border-emerald-500/50 p-3 rounded-xl text-left transition group" title="Transfer USD to XOF - US diaspora luxury property financing in Abidjan & Dakar">
     <div class="flex items-center justify-between mb-1">
       <span class="text-sm font-bold text-white group-hover:text-emerald-400 transition">USD ➔ XOF</span>
       <span class="text-xs"><span class="inline-flex items-center gap-1"><svg class="inline-block w-4 h-3 rounded-[2px] align-[-1px] shrink-0 shadow-xs" viewBox="0 0 24 16" aria-label="US"><rect width="24" height="16" fill="#B22234"/><path d="M0,2.3 H24 M0,5.5 H24 M0,8.7 H24 M0,11.9 H24 M0,15.1 H24" stroke="#FFFFFF" stroke-width="1.3"/><rect width="10.5" height="8.6" fill="#3C3B6E"/></svg> <span class="text-slate-500">➔</span> <svg class="inline-block w-4 h-3 rounded-[2px] align-[-1px] shrink-0 shadow-xs" viewBox="0 0 24 16" aria-label="SN"><rect width="8" height="16" fill="#00853F"/><rect x="8" width="8" height="16" fill="#FDEF42"/><rect x="16" width="8" height="16" fill="#E31B23"/><polygon points="12,5.6 12.7,7.7 14.9,7.7 13.1,9 13.8,11.1 12,9.8 10.2,11.1 10.9,9 9.1,7.7 11.3,7.7" fill="#00853F"/></svg> <svg class="inline-block w-4 h-3 rounded-[2px] align-[-1px] shrink-0 shadow-xs" viewBox="0 0 24 16" aria-label="CI"><rect width="8" height="16" fill="#F77F00"/><rect x="8" width="8" height="16" fill="#FFFFFF"/><rect x="16" width="8" height="16" fill="#009E60"/></svg></span></span>
     </div>
     <p class="text-[11px] text-slate-400 leading-tight" data-i18n="corridorUsdXof">USA to West Africa</p>
-  </a>
+  </button>
 
   <!-- Corridor 11: CAD -> XOF -->
-  <a href="?from=CAD&to=XOF" data-corridor="CAD:XOF" onclick="return handleCorridorLink(event, 'CAD', 'XOF')" class="bg-slate-900/80 hover:bg-slate-800 border border-slate-800 hover:border-emerald-500/50 p-3 rounded-xl text-left transition group" title="Transfer CAD to XOF - Canadian diaspora mortgages & savings in Francophone West Africa">
+  <button onclick="selectCorridor('CAD', 'XOF')" class="bg-slate-900/80 hover:bg-slate-800 border border-slate-800 hover:border-emerald-500/50 p-3 rounded-xl text-left transition group" title="Transfer CAD to XOF - Canadian diaspora mortgages & savings in Francophone West Africa">
     <div class="flex items-center justify-between mb-1">
       <span class="text-sm font-bold text-white group-hover:text-emerald-400 transition">CAD ➔ XOF</span>
       <span class="text-xs"><span class="inline-flex items-center gap-1"><svg class="inline-block w-4 h-3 rounded-[2px] align-[-1px] shrink-0 shadow-xs" viewBox="0 0 24 16" aria-label="CA"><rect width="6" height="16" fill="#FF0000"/><rect x="6" width="12" height="16" fill="#FFFFFF"/><rect x="18" width="6" height="16" fill="#FF0000"/><circle cx="12" cy="8" r="2.6" fill="#FF0000"/></svg> <span class="text-slate-500">➔</span> <svg class="inline-block w-4 h-3 rounded-[2px] align-[-1px] shrink-0 shadow-xs" viewBox="0 0 24 16" aria-label="SN"><rect width="8" height="16" fill="#00853F"/><rect x="8" width="8" height="16" fill="#FDEF42"/><rect x="16" width="8" height="16" fill="#E31B23"/><polygon points="12,5.6 12.7,7.7 14.9,7.7 13.1,9 13.8,11.1 12,9.8 10.2,11.1 10.9,9 9.1,7.7 11.3,7.7" fill="#00853F"/></svg> <svg class="inline-block w-4 h-3 rounded-[2px] align-[-1px] shrink-0 shadow-xs" viewBox="0 0 24 16" aria-label="CI"><rect width="8" height="16" fill="#F77F00"/><rect x="8" width="8" height="16" fill="#FFFFFF"/><rect x="16" width="8" height="16" fill="#009E60"/></svg></span></span>
     </div>
     <p class="text-[11px] text-slate-400 leading-tight" data-i18n="corridorCadXof">Canada to West Africa</p>
-  </a>
+  </button>
 
   <!-- Corridor 12: EUR -> TND -->
-  <a href="?from=EUR&to=TND" data-corridor="EUR:TND" onclick="return handleCorridorLink(event, 'EUR', 'TND')" class="bg-slate-900/80 hover:bg-slate-800 border border-slate-800 hover:border-emerald-500/50 p-3 rounded-xl text-left transition group" title="Transfer EUR to TND - Secondary residence & bank savings in Tunisia from France & Europe">
+  <button onclick="selectCorridor('EUR', 'TND')" class="bg-slate-900/80 hover:bg-slate-800 border border-slate-800 hover:border-emerald-500/50 p-3 rounded-xl text-left transition group" title="Transfer EUR to TND - Secondary residence & bank savings in Tunisia from France & Europe">
     <div class="flex items-center justify-between mb-1">
       <span class="text-sm font-bold text-white group-hover:text-emerald-400 transition">EUR ➔ TND</span>
       <span class="text-xs"><span class="inline-flex items-center gap-1"><svg class="inline-block w-4 h-3 rounded-[2px] align-[-1px] shrink-0 shadow-xs" viewBox="0 0 24 16" aria-label="EU"><rect width="24" height="16" fill="#003399"/><circle cx="12" cy="8" r="4.5" fill="none" stroke="#FFCC00" stroke-width="1.2" stroke-dasharray="0.9 1.45"/></svg> <span class="text-slate-500">➔</span> <svg class="inline-block w-4 h-3 rounded-[2px] align-[-1px] shrink-0 shadow-xs" viewBox="0 0 24 16" aria-label="TN"><rect width="24" height="16" fill="#E70013"/><circle cx="12" cy="8" r="4.3" fill="#FFFFFF"/><circle cx="12.5" cy="8" r="3.1" fill="#E70013"/><circle cx="13.2" cy="8" r="2.4" fill="#FFFFFF"/><polygon points="13.8,6.5 14.2,7.6 15.3,7.6 14.4,8.2 14.7,9.3 13.8,8.7 12.9,9.3 13.2,8.2 12.3,7.6 13.4,7.6" fill="#E70013"/></svg></span></span>
     </div>
     <p class="text-[11px] text-slate-400 leading-tight" data-i18n="corridorEurTnd">France / Europe to Tunisia</p>
-  </a>
+  </button>
 </div>
   </section>
 
@@ -843,50 +809,9 @@ function closeModal(id) {
   if (modal) { modal.classList.add('hidden'); document.body.style.overflow = ''; }
 }
 
-const TIER1_CORRIDORS = new Set([
-  "EUR:XOF", "EUR:XAF", "EUR:NGN", "GBP:NGN", "EUR:MAD",
-  "USD:GHS", "EUR:KES", "USD:KES", "USD:NGN", "USD:XOF"
-]);
-
-function updateCorridorSeo(source, target) {
-  const pairKey = `${source}:${target}`;
-  const canonicalUrl = `https://xaalya.com/?from=${encodeURIComponent(source)}&to=${encodeURIComponent(target)}`;
-  const canonEl = document.getElementById("canonical-link");
-  if (canonEl) {
-    canonEl.setAttribute("href", TIER1_CORRIDORS.has(pairKey) ? canonicalUrl : "https://xaalya.com/");
-  }
-
-  const titleEl = document.getElementById("page-title");
-  if (titleEl) {
-    titleEl.textContent = `Xaalya™ | ${source} to ${target} Transfer Comparator — Net Rate & Delivery Times`;
-  }
-
-  const descEl = document.getElementById("meta-description");
-  if (descEl) {
-    descEl.setAttribute(
-      "content",
-      `Compare ${source} to ${target} money transfers to Africa on Xaalya. Estimated net payout, reception modes (Mobile Money, Bank, Cash) and delivery speeds with zero commercial scraping.`
-    );
-  }
-}
-
-function handleCorridorLink(event, source, target) {
-  if (event && (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey)) {
-    return true;
-  }
-  if (event) event.preventDefault();
-  selectCorridor(source, target);
-  return false;
-}
 
 function selectCorridor(source, target) {
   updateCorridorSeo(source, target);
-  try {
-    const nextUrl = new URL(window.location.href);
-    nextUrl.searchParams.set("from", source);
-    nextUrl.searchParams.set("to", target);
-    window.history.replaceState({}, "", nextUrl.toString());
-  } catch (e) {}
   const srcSelect = document.getElementById('sourceCurrency');
   const tgtSelect = document.getElementById('targetCurrency');
   if (srcSelect && tgtSelect) {
@@ -1117,31 +1042,6 @@ function renderResults() {
 }
 
 
-function applyInitialCorridorFromUrl() {
-  try {
-    const params = new URLSearchParams(window.location.search);
-    const fromParam = (params.get("from") || "").trim().toUpperCase();
-    const toParam = (params.get("to") || "").trim().toUpperCase();
-    if (!fromParam || !toParam) return false;
-
-    const srcSelect = document.getElementById("sourceCurrency");
-    const tgtSelect = document.getElementById("targetCurrency");
-    if (!srcSelect || !tgtSelect) return false;
-
-    const hasSrc = Array.from(srcSelect.options).some((o) => o.value === fromParam);
-    const hasTgt = Array.from(tgtSelect.options).some((o) => o.value === toParam);
-    if (!hasSrc || !hasTgt) return false;
-
-    srcSelect.value = fromParam;
-    tgtSelect.value = toParam;
-    if (typeof updateCorridorSeo === "function") {
-      updateCorridorSeo(fromParam, toParam);
-    }
-    return true;
-  } catch (e) {
-    return false;
-  }
-}
 
 document.addEventListener('DOMContentLoaded', async () => {
   await chargerTaux();
@@ -1154,8 +1054,6 @@ document.addEventListener('DOMContentLoaded', async () => {
     if (typeof remplirDevises === 'function') {
       remplirDevises();
     }
-    applyInitialCorridorFromUrl();
-    
     if (typeof renderResults === 'function') {
       renderResults();
     }
