@@ -16,7 +16,9 @@
     { id: "ria", name: "Ria Money Transfer", category: "traditional", costOffset: 0.0025, neutralBenchmark: false, url: "https://www.riamoneytransfer.com/en-us/" }
   ];
 
-  const CORRIDOR_PRIORS = {
+  const OPERATOR_DELIVERY_PROFILES = {"nala":[{"mode":"Mobile Money","delai":"Instantané"},{"mode":"Banque","delai":"Instantané"},{"mode":"Espèces","delai":"Différé"}],"sendwave":[{"mode":"Mobile Money","delai":"Rapide/Différé"},{"mode":"Banque","delai":"Différé"},{"mode":"Espèces","delai":"Rapide/Différé"}],"taptap":[{"mode":"Mobile Money","delai":"Instantané"},{"mode":"Banque","delai":"Différé"},{"mode":"Espèces","delai":"Différé"}],"lemfi":[{"mode":"Mobile Money","delai":"Instantané/rapide"},{"mode":"Banque","delai":"Instantané/rapide"}],"paysend":[{"mode":"Banque","delai":"Différé"},{"mode":"Mobile Money","delai":"Rapide/Différé"}],"wise":[{"mode":"Banque","delai":"Rapide/Différé"}],"remitly":[{"mode":"Banque","delai":"Rapide/Différé"},{"mode":"Mobile Money","delai":"Instantané"},{"mode":"Espèces","delai":"Instantané"}],"worldremit":[{"mode":"Banque","delai":"Rapide/Différé"},{"mode":"Mobile Money","delai":"Instantané"},{"mode":"Espèces","delai":"Rapide"}],"wu":[{"mode":"Banque","delai":"Rapide/Différé"},{"mode":"Mobile Money","delai":"Rapide"},{"mode":"Espèces","delai":"Rapide"}],"mg":[{"mode":"Banque","delai":"Différé"},{"mode":"Mobile Money","delai":"Instantané"},{"mode":"Espèces","delai":"Rapide"}],"ria":[{"mode":"Banque","delai":"Rapide/Différé"},{"mode":"Mobile Money","delai":"Rapide"},{"mode":"Espèces","delai":"Rapide"}]};
+
+    const CORRIDOR_PRIORS = {
     "EUR->XOF": {
       baseCostByCat: { mobile: 0.004, digital: 0.0055, traditional: 0.032, bank_benchmark: 0.055 },
       spreadHalfWidth: { mobile: 0.002, digital: 0.003, traditional: 0.008, bank_benchmark: 0.012 }
@@ -192,7 +194,18 @@
     }
   }
 
-  function renderOrderedSections(container, payload) {
+  function getDeliveryByProfile(profile) {
+      const id = profile && profile.id ? String(profile.id).toLowerCase() : "";
+      if (OPERATOR_DELIVERY_PROFILES[id]) return OPERATOR_DELIVERY_PROFILES[id];
+      const name = profile && profile.name ? String(profile.name).toLowerCase() : "";
+      if (name.includes("western union")) return OPERATOR_DELIVERY_PROFILES.wu || [];
+      if (name.includes("moneygram")) return OPERATOR_DELIVERY_PROFILES.mg || [];
+      if (name.includes("ria")) return OPERATOR_DELIVERY_PROFILES.ria || [];
+      if (name.includes("taptap")) return OPERATOR_DELIVERY_PROFILES.taptap || [];
+      return [];
+    }
+
+    function renderOrderedSections(container, payload) {
     window.__XAALYA_LAST_RENDER_ARGS__ = { container, payload };
     const { source, target, refRate, stamp, estimates, isNewDailyStamp } = payload;
     const list = Array.isArray(estimates) ? estimates : [];
@@ -203,20 +216,30 @@
       : "—";
 
     const rowsHtml = list.length
-      ? list.map((item) => `
-          <tr class="${item.profile && item.profile.neutralBenchmark ? "bg-slate-950/50 text-slate-300" : "hover:bg-slate-950/60 text-white"}">
-            <td class="py-2.5 px-1.5 sm:px-3 font-semibold leading-tight">${item.profile ? item.profile.name : ""}</td>
-            <td class="py-2.5 px-1.5 sm:px-3 font-mono text-[10px] sm:text-xs text-slate-300 leading-tight">${formatMoney(item.netMin, target)} – ${formatMoney(item.netMax, target)}</td>
-            <td class="py-2.5 px-1.5 sm:px-3 font-mono text-[10px] sm:text-xs text-slate-300 whitespace-nowrap">${item.effectiveCostPct} %</td>
-            <td class="py-2.5 px-1.5 sm:px-3 font-bold text-emerald-400 whitespace-nowrap">${formatMoney(item.netCentral, target)}</td>
-            <td class="py-2.5 px-1.5 sm:px-3 text-right whitespace-nowrap">
-              <a href="${item.profile ? item.profile.url : "#"}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center px-2 sm:px-3 py-1 sm:py-1.5 rounded-lg text-[10px] sm:text-xs font-semibold bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-400 border border-emerald-500/30 transition">
-                ${getRatesI18n().btnSend}
-              </a>
-            </td>
-          </tr>
-        `).join("")
-      : `<tr><td colspan="5" class="py-4 text-center text-slate-400 text-xs">Aucun opérateur disponible pour ce corridor.</td></tr>`;
+        ? list.map((item) => {
+            const entries = getDeliveryByProfile(item.profile);
+            const modesCell = entries.length
+              ? entries.map((e) => `<div class="text-[11px] sm:text-xs text-slate-200 leading-snug">${e.mode}</div>`).join("")
+              : '<span class="text-xs text-slate-500">—</span>';
+            const delaisCell = entries.length
+              ? entries.map((e) => `<div class="text-[11px] sm:text-xs text-slate-300 leading-snug">${e.delai}</div>`).join("")
+              : '<span class="text-xs text-slate-500">—</span>';
+            return `
+            <tr class="${item.profile && item.profile.neutralBenchmark ? "bg-slate-950/50 text-slate-300" : "hover:bg-slate-950/60 text-white"}">
+              <td class="py-2.5 px-1.5 sm:px-3 font-semibold leading-tight">${item.profile ? item.profile.name : ""}</td>
+              <td class="py-2.5 px-1.5 sm:px-3 font-mono text-[10px] sm:text-xs text-slate-300 leading-tight">${formatMoney(item.netMin, target)} – ${formatMoney(item.netMax, target)}</td>
+              <td class="py-2.5 px-1.5 sm:px-3 font-mono text-[10px] sm:text-xs text-slate-300 whitespace-nowrap">${item.effectiveCostPct} %</td>
+              <td class="py-2.5 px-1.5 sm:px-3 font-bold text-emerald-400 whitespace-nowrap">${formatMoney(item.netCentral, target)}</td>
+              <td class="py-2.5 px-1.5 sm:px-3">${modesCell}</td>
+              <td class="py-2.5 px-1.5 sm:px-3">${delaisCell}</td>
+              <td class="py-2.5 px-1.5 sm:px-3 text-right whitespace-nowrap">
+                <a href="${item.profile ? item.profile.url : "#"}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center px-2 sm:px-3 py-1 sm:py-1.5 rounded-lg text-[10px] sm:text-xs font-semibold bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-400 border border-emerald-500/30 transition">
+                  ${getRatesI18n().btnSend}
+                </a>
+              </td>
+            </tr>`;
+          }).join("")
+        : `<tr><td colspan="7" class="py-4 text-center text-slate-400 text-xs">Aucun opérateur disponible pour ce corridor.</td></tr>`;
 
     // Bloc Résultat détaché dans son propre conteneur au-dessus de container
     let detachedHost = document.getElementById("xaalya-result-detached-host");
@@ -263,6 +286,8 @@
                   <th class="py-2 px-1.5 sm:px-3">${getRatesI18n().colRange}</th>
                   <th class="py-2 px-1.5 sm:px-3">${getRatesI18n().colCost}</th>
                   <th class="py-2 px-1.5 sm:px-3">${getRatesI18n().colReceive}</th>
+                  <th class="py-2 px-1.5 sm:px-3">${getRatesI18n().colReception || "Mode de réception"}</th>
+                  <th class="py-2 px-1.5 sm:px-3">${getRatesI18n().colDelivery || "Délai livraison"}</th>
                   <th class="py-2 px-1.5 sm:px-3 text-right">${getRatesI18n().colAction}</th>
                 </tr>
               </thead>
@@ -292,6 +317,8 @@
       colRange: "Intervalle net estimé",
       colCost: "Coût moyen estimé",
       colReceive: "Montant à recevoir estimé",
+        colReception: "Mode de réception",
+        colDelivery: "Délai livraison",
       colAction: "Montant Réel à envoyer (Action)",
       btnSend: "Envoyer",
       howWeEstimateLabel: "Comment calculons-nous cette estimation ?",
@@ -307,6 +334,8 @@
       colRange: "Estimated net range",
       colCost: "Estimated avg. cost",
       colReceive: "Estimated amount received",
+        colReception: "Reception mode",
+        colDelivery: "Delivery time",
       colAction: "Actual Amount to Send (Action)",
       btnSend: "Send",
       howWeEstimateLabel: "How do we calculate this estimate?",
