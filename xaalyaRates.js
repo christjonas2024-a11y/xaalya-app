@@ -16,193 +16,24 @@
     { id: "ria", name: "Ria Money Transfer", category: "traditional", costOffset: 0.0025, neutralBenchmark: false, url: "https://www.riamoneytransfer.com/en-us/" }
   ];
 
-  const OPERATOR_DELIVERY_PROFILES = {"nala":[{"mode":"Mobile Money","delai":"Instantané"},{"mode":"Banque","delai":"Instantané"},{"mode":"Espèces","delai":"Différé"}],"sendwave":[{"mode":"Mobile Money","delai":"Rapide/Différé"},{"mode":"Banque","delai":"Différé"},{"mode":"Espèces","delai":"Rapide/Différé"}],"taptap":[{"mode":"Mobile Money","delai":"Instantané"},{"mode":"Banque","delai":"Différé"},{"mode":"Espèces","delai":"Différé"}],"lemfi":[{"mode":"Mobile Money","delai":"Instantané/rapide"},{"mode":"Banque","delai":"Instantané/rapide"}],"paysend":[{"mode":"Banque","delai":"Différé"},{"mode":"Mobile Money","delai":"Rapide/Différé"}],"wise":[{"mode":"Banque","delai":"Rapide/Différé"}],"remitly":[{"mode":"Banque","delai":"Rapide/Différé"},{"mode":"Mobile Money","delai":"Instantané"},{"mode":"Espèces","delai":"Instantané"}],"worldremit":[{"mode":"Banque","delai":"Rapide/Différé"},{"mode":"Mobile Money","delai":"Instantané"},{"mode":"Espèces","delai":"Rapide"}],"wu":[{"mode":"Banque","delai":"Rapide/Différé"},{"mode":"Mobile Money","delai":"Rapide"},{"mode":"Espèces","delai":"Rapide"}],"mg":[{"mode":"Banque","delai":"Différé"},{"mode":"Mobile Money","delai":"Instantané"},{"mode":"Espèces","delai":"Rapide"}],"ria":[{"mode":"Banque","delai":"Rapide/Différé"},{"mode":"Mobile Money","delai":"Rapide"},{"mode":"Espèces","delai":"Rapide"}]};
+  const OPERATOR_DELIVERY_PROFILES = {"nala":[{"modeKey":"mMobile","delaiKey":"dInstant"},{"modeKey":"mBank","delaiKey":"dFastDelayed"}],"sendwave":[{"modeKey":"mMobile","delaiKey":"dInstant"},{"modeKey":"mBank","delaiKey":"dFastDelayed"}],"taptap":[{"modeKey":"mMobile","delaiKey":"dInstant"},{"modeKey":"mBank","delaiKey":"dFastDelayed"}],"lemfi":[{"modeKey":"mMobile","delaiKey":"dInstant"},{"modeKey":"mBank","delaiKey":"dFastDelayed"}],"paysend":[{"modeKey":"mMobile","delaiKey":"dInstant"},{"modeKey":"mBank","delaiKey":"dFastDelayed"}],"wise":[{"modeKey":"mBank","delaiKey":"dFastDelayed"}],"remitly":[{"modeKey":"mMobile","delaiKey":"dInstant"},{"modeKey":"mBank","delaiKey":"dFastDelayed"},{"modeKey":"mCash","delaiKey":"dFastDelayed"}],"worldremit":[{"modeKey":"mMobile","delaiKey":"dInstant"},{"modeKey":"mBank","delaiKey":"dFastDelayed"},{"modeKey":"mCash","delaiKey":"dFastDelayed"}],"wu":[{"modeKey":"mCash","delaiKey":"dInstant"},{"modeKey":"mMobile","delaiKey":"dInstant"},{"modeKey":"mBank","delaiKey":"dDelayed"}],"mg":[{"modeKey":"mCash","delaiKey":"dInstant"},{"modeKey":"mMobile","delaiKey":"dInstant"},{"modeKey":"mBank","delaiKey":"dDelayed"}],"ria":[{"modeKey":"mCash","delaiKey":"dInstant"},{"modeKey":"mMobile","delaiKey":"dInstant"},{"modeKey":"mBank","delaiKey":"dDelayed"}]};
 
-    const CORRIDOR_PRIORS = {
-    "EUR->XOF": {
-      baseCostByCat: { mobile: 0.004, digital: 0.0055, traditional: 0.032, bank_benchmark: 0.055 },
-      spreadHalfWidth: { mobile: 0.002, digital: 0.003, traditional: 0.008, bank_benchmark: 0.012 }
-    },
-    "EUR->XAF": {
-      baseCostByCat: { mobile: 0.0045, digital: 0.006, traditional: 0.033, bank_benchmark: 0.056 },
-      spreadHalfWidth: { mobile: 0.002, digital: 0.003, traditional: 0.008, bank_benchmark: 0.012 }
-    },
-    "GBP->XOF": {
-      baseCostByCat: { mobile: 0.007, digital: 0.009, traditional: 0.036, bank_benchmark: 0.058 },
-      spreadHalfWidth: { mobile: 0.003, digital: 0.004, traditional: 0.009, bank_benchmark: 0.013 }
-    },
-    "GBP->XAF": {
-      baseCostByCat: { mobile: 0.0075, digital: 0.0095, traditional: 0.037, bank_benchmark: 0.059 },
-      spreadHalfWidth: { mobile: 0.003, digital: 0.004, traditional: 0.009, bank_benchmark: 0.013 }
-    },
-    "USD->XOF": {
-      baseCostByCat: { mobile: 0.008, digital: 0.010, traditional: 0.038, bank_benchmark: 0.060 },
-      spreadHalfWidth: { mobile: 0.003, digital: 0.004, traditional: 0.009, bank_benchmark: 0.013 }
-    },
-    "USD->XAF": {
-      baseCostByCat: { mobile: 0.0085, digital: 0.0105, traditional: 0.039, bank_benchmark: 0.061 },
-      spreadHalfWidth: { mobile: 0.003, digital: 0.004, traditional: 0.009, bank_benchmark: 0.013 }
-    },
-    "CAD->XOF": {
-      baseCostByCat: { mobile: 0.009, digital: 0.011, traditional: 0.040, bank_benchmark: 0.062 },
-      spreadHalfWidth: { mobile: 0.003, digital: 0.0045, traditional: 0.010, bank_benchmark: 0.014 }
-    },
-    "EUR->NGN": {
-      baseCostByCat: { mobile: 0.009, digital: 0.011, traditional: 0.042, bank_benchmark: 0.068 },
-      spreadHalfWidth: { mobile: 0.004, digital: 0.005, traditional: 0.012, bank_benchmark: 0.016 }
-    },
-    "GBP->NGN": {
-      baseCostByCat: { mobile: 0.0085, digital: 0.0105, traditional: 0.041, bank_benchmark: 0.067 },
-      spreadHalfWidth: { mobile: 0.004, digital: 0.005, traditional: 0.012, bank_benchmark: 0.016 }
-    },
-    "USD->NGN": {
-      baseCostByCat: { mobile: 0.010, digital: 0.012, traditional: 0.044, bank_benchmark: 0.070 },
-      spreadHalfWidth: { mobile: 0.004, digital: 0.006, traditional: 0.013, bank_benchmark: 0.017 }
-    },
-    "EUR->KES": {
-      baseCostByCat: { mobile: 0.008, digital: 0.010, traditional: 0.039, bank_benchmark: 0.063 },
-      spreadHalfWidth: { mobile: 0.003, digital: 0.0045, traditional: 0.010, bank_benchmark: 0.014 }
-    },
-    "GBP->KES": {
-      baseCostByCat: { mobile: 0.008, digital: 0.010, traditional: 0.039, bank_benchmark: 0.063 },
-      spreadHalfWidth: { mobile: 0.003, digital: 0.0045, traditional: 0.010, bank_benchmark: 0.014 }
-    },
-    "USD->KES": {
-      baseCostByCat: { mobile: 0.0085, digital: 0.0105, traditional: 0.040, bank_benchmark: 0.064 },
-      spreadHalfWidth: { mobile: 0.003, digital: 0.005, traditional: 0.011, bank_benchmark: 0.015 }
-    },
-    "USD->GHS": {
-      baseCostByCat: { mobile: 0.010, digital: 0.0125, traditional: 0.043, bank_benchmark: 0.068 },
-      spreadHalfWidth: { mobile: 0.004, digital: 0.0055, traditional: 0.012, bank_benchmark: 0.016 }
-    },
-    "GBP->GHS": {
-      baseCostByCat: { mobile: 0.0095, digital: 0.012, traditional: 0.042, bank_benchmark: 0.067 },
-      spreadHalfWidth: { mobile: 0.004, digital: 0.0055, traditional: 0.012, bank_benchmark: 0.016 }
-    },
-    "EUR->GHS": {
-      baseCostByCat: { mobile: 0.010, digital: 0.0125, traditional: 0.043, bank_benchmark: 0.068 },
-      spreadHalfWidth: { mobile: 0.004, digital: 0.0055, traditional: 0.012, bank_benchmark: 0.016 }
-    },
-    "EUR->MAD": {
-      baseCostByCat: { mobile: 0.007, digital: 0.009, traditional: 0.036, bank_benchmark: 0.058 },
-      spreadHalfWidth: { mobile: 0.003, digital: 0.004, traditional: 0.009, bank_benchmark: 0.013 }
-    },
-    "EUR->TND": {
-      baseCostByCat: { mobile: 0.008, digital: 0.010, traditional: 0.038, bank_benchmark: 0.060 },
-      spreadHalfWidth: { mobile: 0.003, digital: 0.0045, traditional: 0.010, bank_benchmark: 0.014 }
-    }
-  };
-
-  function getDailyMidnightGmtStamp(dateObj = new Date()) {
-    const y = dateObj.getUTCFullYear();
-    const m = String(dateObj.getUTCMonth() + 1).padStart(2, "0");
-    const d = String(dateObj.getUTCDate()).padStart(2, "0");
-    return `${d}/${m}/${y} 00:00 GMT`;
-  }
-
-  function extractCurrencyCode(rawVal) {
-    if (!rawVal) return "";
-    const match = String(rawVal).toUpperCase().match(/\b[A-Z]{3}\b/);
-    return match ? match[0] : String(rawVal).trim().toUpperCase();
-  }
-
-  function computeCompositeRate(source, target, ratesData) {
-    if (!source || !target || source === target) return 1;
-    if (source === "EUR" && (target === "XOF" || target === "XAF")) {
-      return FIXED_CFA_PER_EUR;
-    }
-
-    const ratesObj = ratesData && typeof ratesData.rates === "object" ? ratesData.rates : null;
-    if (ratesObj) {
-      const baseCode = extractCurrencyCode(ratesData.base || "EUR") || "EUR";
-      const srcRate = source === baseCode ? 1 : Number(ratesObj[source]);
-      const tgtRate = target === baseCode ? 1 : Number(ratesObj[target]);
-
-      if (Number.isFinite(srcRate) && srcRate > 0 && Number.isFinite(tgtRate) && tgtRate > 0) {
-        return tgtRate / srcRate;
-      }
-    }
-
-    // Repli de sécurité uniquement si rates.json ne contient pas la devise
-    const fallbackTable = {
-      "EUR->NGN": 1481.5869,
-      "USD->NGN": 1348.2454,
-      "GBP->NGN": 1778.5089,
-      "USD->XOF": 596.9215,
-      "USD->XAF": 596.9215,
-      "GBP->XOF": 787.4161,
-      "GBP->XAF": 787.4161,
-      "CAD->XOF": 417.7006,
-      "EUR->MAD": 10.9974,
-      "EUR->KES": 143.128,
-      "GBP->KES": 171.812,
-      "USD->KES": 130.2466,
-      "EUR->GHS": 12.8845,
-      "GBP->GHS": 15.4666,
-      "USD->GHS": 11.7249,
-      "EUR->TND": 3.32
-    };
-    return fallbackTable[`${source}->${target}`] || 1;
-  }
-
-  function estimateChowLinNetForProfile(profile, amount, refRate, corridorKey, ratesData, daySeed) {
-    const prior = CORRIDOR_PRIORS[corridorKey] || {
-      baseCostByCat: { mobile: 0.02, digital: 0.028, traditional: 0.052, bank_benchmark: 0.07 },
-      spreadHalfWidth: { mobile: 0.006, digital: 0.008, traditional: 0.014, bank_benchmark: 0.018 }
-    };
-
-    const sizeFactor = Math.max(0.88, Math.min(1.06, Math.pow(300 / Math.max(1, amount), 0.15)));
-    const chowLinAdjustment = Number(ratesData?.chowLinDelta?.[corridorKey]?.[profile.id] || 0);
-    const seasonalityWave = Math.sin(((daySeed % 30) / 30) * Math.PI * 2) * 0.002;
-
-    const baseCost = prior.baseCostByCat[profile.category] ?? 0.035;
-    const profileOffset = Number(profile.costOffset || 0);
-    const netCostRatio = Math.max(
-      0.001,
-      Math.min(0.25, baseCost * sizeFactor + profileOffset + chowLinAdjustment + seasonalityWave)
-    );
-
-    const halfSpread = prior.spreadHalfWidth[profile.category] ?? 0.01;
-    const netCentral = amount * refRate * (1 - netCostRatio);
-    const netMin = amount * refRate * (1 - Math.min(0.30, netCostRatio + halfSpread));
-    const netMax = amount * refRate * (1 - Math.max(0.001, netCostRatio - halfSpread));
-
-    return {
-      profile,
-      netCentral,
-      netMin,
-      netMax,
-      effectiveCostPct: (netCostRatio * 100).toFixed(2).replace(".", ",")
-    };
-  }
-
-  function formatMoney(val, currency) {
-    return `${Number(val).toLocaleString("fr-FR", { minimumFractionDigits: 1, maximumFractionDigits: 2 })} ${currency}`;
-  }
-
-  function ensureDiasporaProsBelowTopCorridors() {
-    if (document.getElementById("xaalya-diaspora-pros")) return;
-    const candidates = Array.from(document.querySelectorAll("section, div, h1, h2, h3, h4"));
-    const match = candidates.find((el) => /Top Corridors/i.test(el.textContent || ""));
-    if (!match) return;
-    const sectionEl = match.tagName === "SECTION" ? match : match.closest("section") || match;
-    const wrapper = document.createElement("div");
-    wrapper.innerHTML = "\n</aside>";
-    const node = wrapper.firstElementChild;
-    if (node && sectionEl && sectionEl.parentNode) {
-      sectionEl.insertAdjacentElement("afterend", node);
-    }
-  }
-
-  function getDeliveryByProfile(profile) {
+    function getDeliveryByProfile(profile) {
+      const i18n = typeof getRatesI18n === "function" ? getRatesI18n() : {};
       const id = profile && profile.id ? String(profile.id).toLowerCase() : "";
-      if (OPERATOR_DELIVERY_PROFILES[id]) return OPERATOR_DELIVERY_PROFILES[id];
-      const name = profile && profile.name ? String(profile.name).toLowerCase() : "";
-      if (name.includes("western union")) return OPERATOR_DELIVERY_PROFILES.wu || [];
-      if (name.includes("moneygram")) return OPERATOR_DELIVERY_PROFILES.mg || [];
-      if (name.includes("ria")) return OPERATOR_DELIVERY_PROFILES.ria || [];
-      if (name.includes("taptap")) return OPERATOR_DELIVERY_PROFILES.taptap || [];
-      return [];
+      let key = OPERATOR_DELIVERY_PROFILES[id] ? id : "";
+      if (!key) {
+        const name = profile && profile.name ? String(profile.name).toLowerCase() : "";
+        if (name.includes("western union")) key = "wu";
+        else if (name.includes("moneygram")) key = "mg";
+        else if (name.includes("ria")) key = "ria";
+        else if (name.includes("taptap")) key = "taptap";
+      }
+      const rawList = key ? OPERATOR_DELIVERY_PROFILES[key] : [];
+      return rawList.map((entry) => ({
+        mode: i18n[entry.modeKey] || entry.modeKey,
+        delai: i18n[entry.delaiKey] || entry.delaiKey
+      }));
     }
 
     function renderOrderedSections(container, payload) {
@@ -286,6 +117,8 @@
                   <th class="py-2 px-1.5 sm:px-3">${getRatesI18n().colRange}</th>
                   <th class="py-2 px-1.5 sm:px-3">${getRatesI18n().colCost}</th>
                   <th class="py-2 px-1.5 sm:px-3">${getRatesI18n().colReceive}</th>
+              <th class="py-2.5 px-1.5 sm:px-3 text-left">${getRatesI18n().colReception}</th>
+              <th class="py-2.5 px-1.5 sm:px-3 text-left">${getRatesI18n().colDelivery}</th>
                   <th class="py-2 px-1.5 sm:px-3">${getRatesI18n().colReception || "Mode de réception"}</th>
                   <th class="py-2 px-1.5 sm:px-3">${getRatesI18n().colDelivery || "Délai livraison"}</th>
                   <th class="py-2 px-1.5 sm:px-3 text-right">${getRatesI18n().colAction}</th>
@@ -319,6 +152,12 @@
       colReceive: "Montant à recevoir estimé",
         colReception: "Mode de réception",
         colDelivery: "Délai livraison",
+        mMobile: "Mobile Money",
+        mBank: "Banque",
+        mCash: "Espèces",
+        dInstant: "Instantané",
+        dFastDelayed: "Rapide / Différé",
+        dDelayed: "Différé",
       colAction: "Montant Réel à envoyer (Action)",
       btnSend: "Envoyer",
       howWeEstimateLabel: "Comment calculons-nous cette estimation ?",
@@ -336,6 +175,12 @@
       colReceive: "Estimated amount received",
         colReception: "Reception mode",
         colDelivery: "Delivery time",
+        mMobile: "Mobile Money",
+        mBank: "Bank",
+        mCash: "Cash",
+        dInstant: "Instant",
+        dFastDelayed: "Fast / Delayed",
+        dDelayed: "Delayed",
       colAction: "Actual Amount to Send (Action)",
       btnSend: "Send",
       howWeEstimateLabel: "How do we calculate this estimate?",
@@ -353,6 +198,12 @@
       colReceive: "Importe estimado a recibir",
         colReception: "Modo de recepción",
         colDelivery: "Tiempo de entrega",
+        mMobile: "Dinero móvil",
+        mBank: "Banco",
+        mCash: "Efectivo",
+        dInstant: "Instantáneo",
+        dFastDelayed: "Rápido / Diferido",
+        dDelayed: "Diferido",
       colAction: "Monto Real a enviar (Acción)",
       btnSend: "Enviar",
       howWeEstimateLabel: "¿Cómo calculamos esta estimación?",
@@ -370,6 +221,12 @@
       colReceive: "Valor estimado a receber",
         colReception: "Modo de receção",
         colDelivery: "Prazo de entrega",
+        mMobile: "Dinheiro móvel",
+        mBank: "Banco",
+        mCash: "Numerário",
+        dInstant: "Instantâneo",
+        dFastDelayed: "Rápido / Diferido",
+        dDelayed: "Diferido",
       colAction: "Valor Real a enviar (Ação)",
       btnSend: "Enviar",
       howWeEstimateLabel: "Como calculamos esta estimativa?",
@@ -387,6 +244,12 @@
       colReceive: "Geschätzter Empfangsbetrag",
         colReception: "Empfangsart",
         colDelivery: "Lieferzeit",
+        mMobile: "Mobile Money",
+        mBank: "Bank",
+        mCash: "Bargeld",
+        dInstant: "Sofort",
+        dFastDelayed: "Schnell / Verzögert",
+        dDelayed: "Verzögert",
       colAction: "Tatsächlicher Sende-Betrag (Aktion)",
       btnSend: "Senden",
       howWeEstimateLabel: "Wie berechnen wir diese Schätzung?",
@@ -404,6 +267,12 @@
       colReceive: "Importo stimato ricevuto",
         colReception: "Modalità di ricezione",
         colDelivery: "Tempo di consegna",
+        mMobile: "Mobile Money",
+        mBank: "Banca",
+        mCash: "Contanti",
+        dInstant: "Istantaneo",
+        dFastDelayed: "Veloce / Differito",
+        dDelayed: "Differito",
       colAction: "Importo Reale da inviare (Azione)",
       btnSend: "Invia",
       howWeEstimateLabel: "Come calcoliamo questa stima?",
@@ -421,6 +290,12 @@
       colReceive: "المبلغ المقدّر استلامه",
         colReception: "طريقة الاستلام",
         colDelivery: "مدة التسليم",
+        mMobile: "محفظة إلكترونية",
+        mBank: "بنك",
+        mCash: "نقدي",
+        dInstant: "فوري",
+        dFastDelayed: "سريع / مؤجل",
+        dDelayed: "مؤجل",
       colAction: "المبلغ الفعلي للإرسال (إجراء)",
       btnSend: "إرسال",
       howWeEstimateLabel: "كيف نحسب هذا التقدير؟",
@@ -438,6 +313,12 @@
       colReceive: "预计收款金额",
         colReception: "收款方式",
         colDelivery: "到账时间",
+        mMobile: "移动钱包",
+        mBank: "银行",
+        mCash: "现金",
+        dInstant: "即时到账",
+        dFastDelayed: "较快 / 延迟",
+        dDelayed: "延迟到账",
       colAction: "实际汇款金额（操作）",
       btnSend: "汇款",
       howWeEstimateLabel: "我们如何计算此估算？",
@@ -455,6 +336,12 @@
       colReceive: "Kiasi kinachokadiriwa kupokelewa",
         colReception: "Njia ya kupokea",
         colDelivery: "Muda wa kufika",
+        mMobile: "Pesa ya simu",
+        mBank: "Benki",
+        mCash: "Taslimu",
+        dInstant: "Papohapo",
+        dFastDelayed: "Haraka / Baadaye",
+        dDelayed: "Baadaye",
       colAction: "Kiasi Halisi cha Kutuma (Hatua)",
       btnSend: "Tuma",
       howWeEstimateLabel: "Tunakadiriaje kiasi hiki?",
@@ -472,6 +359,12 @@
       colReceive: "የሚደርስ መጠን ግምት",
         colReception: "የመቀበያ መንገድ",
         colDelivery: "የመድረሻ ጊዜ",
+        mMobile: "ሞባይል ገንዘብ",
+        mBank: "ባንክ",
+        mCash: "ጥሬ ገንዘብ",
+        dInstant: "ወዲያውኑ",
+        dFastDelayed: "ፈጣን / የዘገየ",
+        dDelayed: "የዘገየ",
       colAction: "የሚላክ ትክክለኛ መጠን (እርምጃ)",
       btnSend: "ላክ",
       howWeEstimateLabel: "ይህን ግምት እንዴት እናሰላለን?",
@@ -489,6 +382,12 @@
       colReceive: "Iye tí a fojú bù pé yóò dé",
         colReception: "Ọ̀nà gbígbà",
         colDelivery: "Àkókò ìfijiṣẹ́",
+        mMobile: "Owó alágbèékà",
+        mBank: "Báǹkì",
+        mCash: "Owó ẹ̀yọ",
+        dInstant: "Lẹ́sẹ̀kẹsẹ̀",
+        dFastDelayed: "Kíákíá / Pẹ́ díẹ̀",
+        dDelayed: "Pẹ́ díẹ̀",
       colAction: "Iye Gidi láti Firánṣẹ́ (Ìgbésẹ̀)",
       btnSend: "Fi ránṣẹ́",
       howWeEstimateLabel: "Báwo la ṣe ń ṣírò ìṣirò yìí?",
@@ -506,6 +405,12 @@
       colReceive: "Adadin da aka ƙiyasta za a karɓa",
         colReception: "Hanyar karɓa",
         colDelivery: "Lokacin isarwa",
+        mMobile: "Kuɗin wayar hannu",
+        mBank: "Banki",
+        mCash: "Tsabar kuɗi",
+        dInstant: "Nan take",
+        dFastDelayed: "Da sauri / Daga baya",
+        dDelayed: "Daga baya",
       colAction: "Ainihin Kuɗin da za a tura (Mataki)",
       btnSend: "Tura",
       howWeEstimateLabel: "Yaya muke ƙididdige wannan kimantawa?",
@@ -523,6 +428,12 @@
       colReceive: "Imali elinganiselwe ezotholwa",
         colReception: "Indlela yokwamukela",
         colDelivery: "Isikhathi sokuletha",
+        mMobile: "Imali yeselula",
+        mBank: "Ibhange",
+        mCash: "Ukheshi",
+        dInstant: "Masinyane",
+        dFastDelayed: "Ngokushesha / Kamuva",
+        dDelayed: "Kamuva",
       colAction: "Inani Langempela Lokuthumela (Isenzo)",
       btnSend: "Thumela",
       howWeEstimateLabel: "Silubala kanjani lolu qagelo?",
@@ -540,6 +451,12 @@
       colReceive: "Mari inofungidzirwa kugamuchirwa",
         colReception: "Nzira yekugamuchira",
         colDelivery: "Nguva yekusvika",
+        mMobile: "Mari yenharembozha",
+        mBank: "Bhanga",
+        mCash: "Mari chaiyo",
+        dInstant: "Pakarepo",
+        dFastDelayed: "Nekukurumidza / Zvichitevera",
+        dDelayed: "Zvichitevera",
       colAction: "Huwandu Chaihwo Hwekutumira (Chiito)",
       btnSend: "Tumira",
       howWeEstimateLabel: "Tinoverenga sei fungidziro iyi?",
@@ -557,6 +474,12 @@
       colReceive: "Mbongo oyo ekoki kokoma",
         colReception: "Lolenge ya kozwa",
         colDelivery: "Ngonga ya kokoma",
+        mMobile: "Mbongo ya telefone",
+        mBank: "Banki",
+        mCash: "Mbongo ya maboko",
+        dInstant: "Sikoyo",
+        dFastDelayed: "Noki / Na nsima",
+        dDelayed: "Na nsima",
       colAction: "Motango ya Solo ya Kotinda (Mosala)",
       btnSend: "Tinda",
       howWeEstimateLabel: "Ndenge nini tosalaka calcul oyo?",
@@ -574,6 +497,12 @@
       colReceive: "Xaalis bi ñu yaakaar mu jot",
         colReception: "Annu jot",
         colDelivery: "Waxtu yàgg",
+        mMobile: "Xaalisu telefon",
+        mBank: "Bànk",
+        mCash: "Xaalisu kayit",
+        dInstant: "Ci saa si",
+        dFastDelayed: "Gàaw / Ci gannaaw",
+        dDelayed: "Ci gannaaw",
       colAction: "Xaalis Bu Wóor Bu Ñuy Yónnee (Jëf)",
       btnSend: "Yónnee",
       howWeEstimateLabel: "Naka lanuy limale natt bii?",
@@ -591,6 +520,12 @@
       colReceive: "Wari min bɛna sɔrɔ",
         colReception: "Sɔrɔli cogo",
         colDelivery: "Sɛrɛli waati",
+        mMobile: "Telefɔni wari",
+        mBank: "Banki",
+        mCash: "Wari tɛgɛ la",
+        dInstant: "Sisan",
+        dFastDelayed: "Joona / Kɔfɛ",
+        dDelayed: "Kɔfɛ",
       colAction: "Wari yɛrɛyɛrɛ ka ci (Kɛwale)",
       btnSend: "Ci",
       howWeEstimateLabel: "An bɛ hakɛ in jateminɛ cogo di?",
