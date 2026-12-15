@@ -89,6 +89,12 @@
         <div id="xaalya-net-main" class="text-2xl sm:text-3xl font-black text-emerald-400 pt-1">
           ${netDisplay}
         </div>
+        <div class="pt-2">
+          <button type="button" id="xaalya-net-audio-btn" onclick="listenEstimateNow()" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-500/30 text-xs sm:text-sm font-semibold transition cursor-pointer" title="Écouter l'estimation nette">
+            <span aria-hidden="true">🔊</span>
+            <span id="xaalya-net-audio-label">${getRatesI18n().netTitle}</span>
+          </button>
+        </div>
         <div class="text-xs text-slate-400">
           ${getRatesI18n().refRateLabel} <span class="font-mono text-slate-300">1 ${source} = ${Number(refRate).toLocaleString(getRatesI18n().locale, { maximumFractionDigits: 4 })} ${target}</span>
         </div>
