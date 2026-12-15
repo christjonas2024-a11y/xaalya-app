@@ -78,11 +78,65 @@ function listenEstimateNow() {
     .slice(0, 2);
 
   const langCodeMap = {
-    fr: 'fr-FR', en: 'en-US', es: 'es-ES', pt: 'pt-PT', de: 'de-DE',
-    it: 'it-IT', ar: 'ar-SA', zh: 'zh-CN', sw: 'sw-KE', am: 'am-ET',
-    yo: 'yo-NG', ha: 'ha-NG', zu: 'zu-ZA', sn: 'sn-ZW', ln: 'ln-CD',
-    wo: 'wo-SN', bm: 'bm-ML'
+    fr: 'fr-FR',
+    en: 'en-US',
+    es: 'es-ES',
+    pt: 'pt-PT',
+    de: 'de-DE',
+    it: 'it-IT',
+    ar: 'ar-SA',
+    zh: 'zh-CN',
+    sw: 'sw-KE',
+    am: 'am-ET',
+    yo: 'yo-NG',
+    ha: 'ha-NG',
+    zu: 'zu-ZA',
+    sn: 'sn-ZW',
+    ln: 'ln-CD',
+    wo: 'wo-SN',
+    bm: 'bm-ML'
   };
+
+  const messagesByLang = {
+    fr: (amt) => `${amt}. Voilà ce que la personne que vous aimez peut recevoir. Xaalya, le comparateur indépendant.`,
+    en: (amt) => `${amt}. This is what your loved one can receive. Xaalya, the independent comparator.`,
+    es: (amt) => `${amt}. Esto es lo que puede recibir la persona que quieres. Xaalya, el comparador independiente.`,
+    pt: (amt) => `${amt}. Isto é o que a pessoa que você ama pode receber. Xaalya, o comparador independente.`,
+    de: (amt) => `${amt}. Das kann der Mensch, den Sie lieben, erhalten. Xaalya, der unabhängige Vergleichsdienst.`,
+    it: (amt) => `${amt}. Ecco cosa può ricevere la persona che ami. Xaalya, il comparatore indipendente.`,
+    ar: (amt) => `${amt}. هذا ما يمكن أن يتلقاه الشخص الذي تحبه. Xaalya، المقارن المستقل.`,
+    zh: (amt) => `${amt}。这就是您所爱之人可能收到的金额。Xaalya，独立比价平台。`,
+    sw: (amt) => `${amt}. Hiki ndicho anachoweza kupokea mtu unayempenda. Xaalya, kilinganishi huru.`,
+    am: (amt) => `${amt}. የሚወዱት ሰው ሊቀበል የሚችለው ይህ ነው። Xaalya፣ ገለልተኛ ማነፃፀሪያ።`,
+    yo: (amt) => `${amt}. Èyí ni ohun tí ẹni tí o fẹ́ràn lè gbà. Xaalya, afiwe òmìnira.`,
+    ha: (amt) => `${amt}. Wannan shi ne abin da wanda kuke ƙauna zai iya karɓa. Xaalya, mai kwatantawa mai zaman kansa.`,
+    zu: (amt) => `${amt}. Yilokhu okungatholwa ngumuntu omthandayo. Xaalya, isiqhathanisi esizimele.`,
+    sn: (amt) => `${amt}. Izvi ndizvo zvinogona kugamuchirwa nemunhu waunoda. Xaalya, muenzanisi akazvimirira.`,
+    ln: (amt) => `${amt}. Oyo nde oyo moto olingaka akoki kozwa. Xaalya, mokokanisi ya lipanda.`,
+    wo: (amt) => `${amt}. Loolu mooy li nit ki nga bëgg man a jot. Xaalya, jumtukaay bu temb.`,
+    bm: (amt) => `${amt}. Nin ye fɛn ye mɔgɔ min bɛ i fɛ a bɛ se ka sɔrɔ. Xaalya, danfara-ɲinɛla yɛrɛmahɔrɔn.`
+  };
+
+  const speakingLabelByLang = {
+    fr: 'Lecture en cours...',
+    en: 'Speaking...',
+    es: 'Reproduciendo...',
+    pt: 'A reproduzir...',
+    de: 'Wird vorgelesen...',
+    it: 'Lettura in corso...',
+    ar: 'جارٍ القراءة...',
+    zh: '正在朗读...',
+    sw: 'Inasoma...',
+    am: 'በማንበብ ላይ...',
+    yo: 'Ó ń kà...',
+    ha: 'Ana karantawa...',
+    zu: 'Kuyafundwa...',
+    sn: 'Kuri kuverengwa...',
+    ln: 'Ezali kotángama...',
+    wo: 'Mi ngi jàng...',
+    bm: 'A bɛ kalan...'
+  };
+
   const speechLocale = langCodeMap[lang] || 'fr-FR';
 
   const parsedParts = rawAmountText.match(/([\d\s.,\u00A0\u202F]+)\s*([A-Z]{3})?/);
@@ -99,9 +153,8 @@ function listenEstimateNow() {
     }
   }
 
-  const message = lang === 'en'
-    ? `Xaalya net estimate — ${spokenAmount} — This is what your loved one can receive. Before sending, compare. Xaalya, the independent comparator.`
-    : `Estimation nette Xaalya — ${spokenAmount} — Voilà ce que la personne que vous aimez peut recevoir. Avant d’envoyer, comparez. Xaalya, le comparateur indépendant.`;
+  const formatter = messagesByLang[lang] || messagesByLang.fr;
+  const message = formatter(spokenAmount);
 
   try {
     window.speechSynthesis.cancel();
@@ -129,7 +182,7 @@ function listenEstimateNow() {
 
   const btnLabel = document.getElementById('xaalya-net-audio-label') || document.getElementById('listenEstimateLabel');
   const originalText = btnLabel ? btnLabel.textContent : '';
-  if (btnLabel) btnLabel.textContent = lang === 'en' ? 'Speaking...' : 'Lecture en cours...';
+  if (btnLabel) btnLabel.textContent = speakingLabelByLang[lang] || speakingLabelByLang.fr;
   utterance.onend = () => { if (btnLabel && originalText) btnLabel.textContent = originalText; };
   utterance.onerror = (ev) => {
     console.warn("Erreur lecture audio:", ev);
