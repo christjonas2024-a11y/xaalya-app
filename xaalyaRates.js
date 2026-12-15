@@ -92,7 +92,7 @@
         <div class="pt-2">
           <button type="button" id="xaalya-net-audio-btn" onclick="listenEstimateNow()" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-500/30 text-xs sm:text-sm font-semibold transition cursor-pointer" title="Écouter l'estimation nette">
             <span aria-hidden="true">🔊</span>
-            <span id="xaalya-net-audio-label">${getRatesI18n().netTitle}</span>
+            <span id="xaalya-net-audio-label">${getRatesI18n().listenEstimateLabel || getRatesI18n().netTitle}</span>
           </button>
         </div>
         <div class="text-xs text-slate-400">
@@ -165,7 +165,8 @@
       colAction: "Montant Réel à envoyer (Action)",
       btnSend: "Envoyer",
       howWeEstimateLabel: "Comment calculons-nous cette estimation ?",
-      noCommercialTie: "Xaalya n'a aucun lien commercial ou de partenariat avec aucun des opérateurs de transfert listés."
+      listenEstimateLabel: "Écouter l'estimation nette",
+        noCommercialTie: "Xaalya n'a aucun lien commercial ou de partenariat avec aucun des opérateurs de transfert listés."
     },
     en: {
       locale: "en-GB",
@@ -188,7 +189,8 @@
       colAction: "Actual Amount to Send (Action)",
       btnSend: "Send",
       howWeEstimateLabel: "How do we calculate this estimate?",
-      noCommercialTie: "Xaalya has no commercial or partnership ties with any of the listed transfer operators."
+      listenEstimateLabel: "Listen to net estimate",
+        noCommercialTie: "Xaalya has no commercial or partnership ties with any of the listed transfer operators."
     },
     es: {
       locale: "es-ES",
@@ -211,7 +213,8 @@
       colAction: "Monto Real a enviar (Acción)",
       btnSend: "Enviar",
       howWeEstimateLabel: "¿Cómo calculamos esta estimación?",
-      noCommercialTie: "Xaalya no tiene vínculos comerciales ni de asociación con ninguno de los operadores de transferencia indicados."
+      listenEstimateLabel: "Escuchar estimación neta",
+        noCommercialTie: "Xaalya no tiene vínculos comerciales ni de asociación con ninguno de los operadores de transferencia indicados."
     },
     pt: {
       locale: "pt-PT",
@@ -234,7 +237,8 @@
       colAction: "Valor Real a enviar (Ação)",
       btnSend: "Enviar",
       howWeEstimateLabel: "Como calculamos esta estimativa?",
-      noCommercialTie: "A Xaalya não tem vínculos comerciais nem parcerias com nenhuma das operadoras de transferência listadas."
+      listenEstimateLabel: "Ouvir estimativa líquida",
+        noCommercialTie: "A Xaalya não tem vínculos comerciais nem parcerias com nenhuma das operadoras de transferência listadas."
     },
     de: {
       locale: "de-DE",
@@ -257,7 +261,8 @@
       colAction: "Tatsächlicher Sende-Betrag (Aktion)",
       btnSend: "Senden",
       howWeEstimateLabel: "Wie berechnen wir diese Schätzung?",
-      noCommercialTie: "Xaalya hat keinerlei kommerzielle Beziehungen oder Partnerschaften mit den aufgeführten Transferanbietern."
+      listenEstimateLabel: "Nettoschätzung anhören",
+        noCommercialTie: "Xaalya hat keinerlei kommerzielle Beziehungen oder Partnerschaften mit den aufgeführten Transferanbietern."
     },
     it: {
       locale: "it-IT",
@@ -280,7 +285,8 @@
       colAction: "Importo Reale da inviare (Azione)",
       btnSend: "Invia",
       howWeEstimateLabel: "Come calcoliamo questa stima?",
-      noCommercialTie: "Xaalya non ha alcun legame commerciale o di partnership con nessuno degli operatori di trasferimento elencati."
+      listenEstimateLabel: "Ascolta stima netta",
+        noCommercialTie: "Xaalya non ha alcun legame commerciale o di partnership con nessuno degli operatori di trasferimento elencati."
     },
     ar: {
       locale: "en-GB",
@@ -303,7 +309,8 @@
       colAction: "المبلغ الفعلي للإرسال (إجراء)",
       btnSend: "إرسال",
       howWeEstimateLabel: "كيف نحسب هذا التقدير؟",
-      noCommercialTie: "لا تربط Xaalya أي علاقة تجارية أو شراكة بأي من مزوّدي خدمات التحويل المدرجين."
+      listenEstimateLabel: "استمع للتقدير الصافي",
+        noCommercialTie: "لا تربط Xaalya أي علاقة تجارية أو شراكة بأي من مزوّدي خدمات التحويل المدرجين."
     },
     zh: {
       locale: "zh-CN",
@@ -326,7 +333,8 @@
       colAction: "实际汇款金额（操作）",
       btnSend: "汇款",
       howWeEstimateLabel: "我们如何计算此估算？",
-      noCommercialTie: "Xaalya 与所列任何汇款机构均无商业关系或合作伙伴关系。"
+      listenEstimateLabel: "收听净额估算",
+        noCommercialTie: "Xaalya 与所列任何汇款机构均无商业关系或合作伙伴关系。"
     },
     sw: {
       locale: "en-GB",
@@ -349,7 +357,8 @@
       colAction: "Kiasi Halisi cha Kutuma (Hatua)",
       btnSend: "Tuma",
       howWeEstimateLabel: "Tunakadiriaje kiasi hiki?",
-      noCommercialTie: "Xaalya haina uhusiano wa kibiashara wala ubia na mtoa huduma yeyote wa uhamisho aliyeorodheshwa."
+      listenEstimateLabel: "Sikiliza makadirio halisi",
+        noCommercialTie: "Xaalya haina uhusiano wa kibiashara wala ubia na mtoa huduma yeyote wa uhamisho aliyeorodheshwa."
     },
     am: {
       locale: "en-GB",
@@ -372,7 +381,8 @@
       colAction: "የሚላክ ትክክለኛ መጠን (እርምጃ)",
       btnSend: "ላክ",
       howWeEstimateLabel: "ይህን ግምት እንዴት እናሰላለን?",
-      noCommercialTie: "Xaalya ከተዘረዘሩት የገንዘብ አስተላላፊ አገልግሎት ሰጪዎች ጋር ምንም ዓይነት የንግድ ወይም የሽርክና ግንኙነት የለውም።"
+      listenEstimateLabel: "የተጣራ ግምት ያዳምጡ",
+        noCommercialTie: "Xaalya ከተዘረዘሩት የገንዘብ አስተላላፊ አገልግሎት ሰጪዎች ጋር ምንም ዓይነት የንግድ ወይም የሽርክና ግንኙነት የለውም።"
     },
     yo: {
       locale: "en-GB",
@@ -395,7 +405,8 @@
       colAction: "Iye Gidi láti Firánṣẹ́ (Ìgbésẹ̀)",
       btnSend: "Fi ránṣẹ́",
       howWeEstimateLabel: "Báwo la ṣe ń ṣírò ìṣirò yìí?",
-      noCommercialTie: "Xaalya kò ní àjọṣe ìṣòwò tàbí ìbákẹ́gbẹ́ pẹ̀lú èyíkéyìí nínú àwọn olùpèsè ìfiránṣẹ́ tí a tò."
+      listenEstimateLabel: "Gbọ́ ìṣírò àpapọ̀",
+        noCommercialTie: "Xaalya kò ní àjọṣe ìṣòwò tàbí ìbákẹ́gbẹ́ pẹ̀lú èyíkéyìí nínú àwọn olùpèsè ìfiránṣẹ́ tí a tò."
     },
     ha: {
       locale: "en-GB",
@@ -418,7 +429,8 @@
       colAction: "Ainihin Kuɗin da za a tura (Mataki)",
       btnSend: "Tura",
       howWeEstimateLabel: "Yaya muke ƙididdige wannan kimantawa?",
-      noCommercialTie: "Xaalya ba ta da wata alaƙar kasuwanci ko haɗin gwiwa da kowane mai ba da sabis na tura kuɗi da aka jera."
+      listenEstimateLabel: "Saurari ƙididdigar tsantsa",
+        noCommercialTie: "Xaalya ba ta da wata alaƙar kasuwanci ko haɗin gwiwa da kowane mai ba da sabis na tura kuɗi da aka jera."
     },
     zu: {
       locale: "en-GB",
@@ -441,7 +453,8 @@
       colAction: "Inani Langempela Lokuthumela (Isenzo)",
       btnSend: "Thumela",
       howWeEstimateLabel: "Silubala kanjani lolu qagelo?",
-      noCommercialTie: "I-Xaalya ayinabudlelwano bezohwebo noma ubudlelwano nanoma yimuphi umhlinzeki wokudlulisa imali obaluliwe."
+      listenEstimateLabel: "Lalela isilinganiso esiphelele",
+        noCommercialTie: "I-Xaalya ayinabudlelwano bezohwebo noma ubudlelwano nanoma yimuphi umhlinzeki wokudlulisa imali obaluliwe."
     },
     sn: {
       locale: "en-GB",
@@ -464,7 +477,8 @@
       colAction: "Huwandu Chaihwo Hwekutumira (Chiito)",
       btnSend: "Tumira",
       howWeEstimateLabel: "Tinoverenga sei fungidziro iyi?",
-      noCommercialTie: "Xaalya haina hukama hwekutengeserana kana kudyidzana nechero chero chipi chezvikamu zvekutumira mari zvakanyorwa."
+      listenEstimateLabel: "Teerera fungidziro yakachena",
+        noCommercialTie: "Xaalya haina hukama hwekutengeserana kana kudyidzana nechero chero chipi chezvikamu zvekutumira mari zvakanyorwa."
     },
     ln: {
       locale: "fr-FR",
@@ -487,7 +501,8 @@
       colAction: "Motango ya Solo ya Kotinda (Mosala)",
       btnSend: "Tinda",
       howWeEstimateLabel: "Ndenge nini tosalaka calcul oyo?",
-      noCommercialTie: "Xaalya ezali na boyokani ya mombongo to ya boyokani te na ba opérateurs nyonso ya botindi oyo batángi."
+      listenEstimateLabel: "Yoká bokaboli ya solo",
+        noCommercialTie: "Xaalya ezali na boyokani ya mombongo to ya boyokani te na ba opérateurs nyonso ya botindi oyo batángi."
     },
     wo: {
       locale: "fr-FR",
@@ -510,7 +525,8 @@
       colAction: "Xaalis Bu Wóor Bu Ñuy Yónnee (Jëf)",
       btnSend: "Yónnee",
       howWeEstimateLabel: "Naka lanuy limale natt bii?",
-      noCommercialTie: "Xaalya amul benn lëkkaloo walla ànd ak benn opérateur bu ñu lim ci wàllu yónnee xaalis."
+      listenEstimateLabel: "Déggal nattu bu leer",
+        noCommercialTie: "Xaalya amul benn lëkkaloo walla ànd ak benn opérateur bu ñu lim ci wàllu yónnee xaalis."
     },
     bm: {
       locale: "fr-FR",
@@ -533,7 +549,8 @@
       colAction: "Wari yɛrɛyɛrɛ ka ci (Kɛwale)",
       btnSend: "Ci",
       howWeEstimateLabel: "An bɛ hakɛ in jateminɛ cogo di?",
-      noCommercialTie: "Xaalya tɛ jagokɛɲɛ walima jɛɲɔgɔnya kɛ ni wari-tindila si ye minnu tɔgɔ sɛbɛnna yan."
+      listenEstimateLabel: "Hakɛ sɛbɛnnen lamɛn",
+        noCommercialTie: "Xaalya tɛ jagokɛɲɛ walima jɛɲɔgɔnya kɛ ni wari-tindila si ye minnu tɔgɔ sɛbɛnna yan."
     }
   };
 
@@ -765,3 +782,25 @@ window.xaalyaRefreshRatesI18n = function xaalyaRefreshRatesI18n() {
     renderOrderedSections(last.container, last.payload);
   }
 };
+
+function syncXaalyaAudioButtonLabel() {
+  const el = document.getElementById("xaalya-net-audio-label");
+  if (!el) return;
+  const i18n = typeof getRatesI18n === "function" ? getRatesI18n() : null;
+  if (i18n && i18n.listenEstimateLabel) {
+    el.textContent = i18n.listenEstimateLabel;
+  }
+}
+
+if (typeof window !== "undefined") {
+  window.addEventListener("change", (ev) => {
+    if (ev.target && ev.target.id === "language-select") {
+      syncXaalyaAudioButtonLabel();
+    }
+  });
+  window.addEventListener("storage", (ev) => {
+    if (ev.key === "xaalya-lang") {
+      syncXaalyaAudioButtonLabel();
+    }
+  });
+}
