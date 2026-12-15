@@ -58,3 +58,58 @@ function listenResultNow() {
 
   window.speechSynthesis.speak(utterance);
 }
+
+function listenEstimateNow() {
+  if (!('speechSynthesis' in window)) return;
+
+  const netEl = document.getElementById('sim-net-display');
+  const rawDisplay = (netEl ? netEl.textContent : '').replace(/\s+/g, ' ').trim();
+  if (!rawDisplay || rawDisplay === '-') return;
+
+  const lang = (document.getElementById('language-select')?.value || localStorage.getItem('xaalya-lang') || document.documentElement.lang || 'fr')
+    .toLowerCase()
+    .slice(0, 2);
+
+  const langCodeMap = {
+    fr: 'fr-FR', en: 'en-US', es: 'es-ES', pt: 'pt-PT', de: 'de-DE',
+    it: 'it-IT', ar: 'ar-SA', zh: 'zh-CN', sw: 'sw-KE', am: 'am-ET',
+    yo: 'yo-NG', ha: 'ha-NG', zu: 'zu-ZA', sn: 'sn-ZW', ln: 'ln-CD',
+    wo: 'wo-SN', bm: 'bm-ML'
+  };
+  const speechLocale = langCodeMap[lang] || 'fr-FR';
+
+  const match = rawDisplay.match(/^([\d\s.,\u00A0\u202F]+)\s*([A-Z]{3})?$/);
+  let spokenAmount = rawDisplay;
+  if (match) {
+    const numPart = match[1].replace(/[\s\u00A0\u202F]/g, '');
+    const ccyPart = match[2] ? ' ' + match[2] : '';
+    const normalized = numPart.includes(',') && !numPart.includes('.')
+      ? numPart.replace(',', '.')
+      : numPart.replace(/,(?=\d{3}(\D|$))/g, '');
+    const parsedNum = parseFloat(normalized);
+    if (!Number.isNaN(parsedNum)) {
+      const formattedNum = parsedNum.toLocaleString(speechLocale, { maximumFractionDigits: 2 });
+      spokenAmount = `${formattedNum}${ccyPart}`;
+    }
+  }
+
+  let message = '';
+  if (lang === 'en') {
+    message = `Xaalya net estimate ${spokenAmount}. This is what your loved one can receive. Before sending, compare. Xaalya, the independent comparator.`;
+  } else {
+    message = `Estimation nette Xaalya ${spokenAmount}. Voilà ce que la personne que vous aimez peut recevoir. Avant d’envoyer, comparez. Xaalya, le comparateur indépendant.`;
+  }
+
+  window.speechSynthesis.cancel();
+  const utterance = new SpeechSynthesisUtterance(message);
+  utterance.lang = speechLocale;
+  utterance.rate = 0.95;
+
+  const btnLabel = document.getElementById('listenEstimateLabel');
+  const originalText = btnLabel ? btnLabel.textContent : '';
+  if (btnLabel) btnLabel.textContent = lang === 'en' ? 'Speaking...' : 'Lecture en cours...';
+  utterance.onend = () => { if (btnLabel && originalText) btnLabel.textContent = originalText; };
+  utterance.onerror = () => { if (btnLabel && originalText) btnLabel.textContent = originalText; };
+
+  window.speechSynthesis.speak(utterance);
+}
