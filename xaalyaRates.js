@@ -117,6 +117,8 @@
                   <th class="py-2 px-1.5 sm:px-3">${getRatesI18n().colRange}</th>
                   <th class="py-2 px-1.5 sm:px-3">${getRatesI18n().colCost}</th>
                   <th class="py-2 px-1.5 sm:px-3">${getRatesI18n().colReceive}</th>
+                  <th class="py-2 px-1.5 sm:px-3">${getRatesI18n().colReception}</th>
+                  <th class="py-2 px-1.5 sm:px-3">${getRatesI18n().colDelivery}</th>
                   <th class="py-2 px-1.5 sm:px-3 text-right">${getRatesI18n().colAction}</th>
                 </tr>
               </thead>
@@ -153,7 +155,7 @@
         mCash: "Espèces",
         dInstant: "Instantané",
         dFastDelayed: "Rapide / Différé",
-        dDelayed: "Différé"
+        dDelayed: "Différé",
         colReception: "Mode de réception",
         colDelivery: "Délai livraison",
         mMobile: "Mobile Money",
@@ -184,7 +186,7 @@
         mCash: "Cash",
         dInstant: "Instant",
         dFastDelayed: "Fast / Delayed",
-        dDelayed: "Delayed"
+        dDelayed: "Delayed",
         colReception: "Reception mode",
         colDelivery: "Delivery time",
         mMobile: "Mobile Money",
@@ -215,7 +217,7 @@
         mCash: "Efectivo",
         dInstant: "Instantáneo",
         dFastDelayed: "Rápido / Diferido",
-        dDelayed: "Diferido"
+        dDelayed: "Diferido",
         colReception: "Modo de recepción",
         colDelivery: "Tiempo de entrega",
         mMobile: "Dinero móvil",
@@ -246,7 +248,7 @@
         mCash: "Numerário",
         dInstant: "Instantâneo",
         dFastDelayed: "Rápido / Diferido",
-        dDelayed: "Diferido"
+        dDelayed: "Diferido",
         colReception: "Modo de receção",
         colDelivery: "Prazo de entrega",
         mMobile: "Dinheiro móvel",
@@ -277,7 +279,7 @@
         mCash: "Bargeld",
         dInstant: "Sofort",
         dFastDelayed: "Schnell / Verzögert",
-        dDelayed: "Verzögert"
+        dDelayed: "Verzögert",
         colReception: "Empfangsart",
         colDelivery: "Lieferzeit",
         mMobile: "Mobile Money",
@@ -308,7 +310,7 @@
         mCash: "Contanti",
         dInstant: "Istantaneo",
         dFastDelayed: "Veloce / Differito",
-        dDelayed: "Differito"
+        dDelayed: "Differito",
         colReception: "Modalità di ricezione",
         colDelivery: "Tempo di consegna",
         mMobile: "Mobile Money",
@@ -339,7 +341,7 @@
         mCash: "نقدي",
         dInstant: "فوري",
         dFastDelayed: "سريع / مؤجل",
-        dDelayed: "مؤجل"
+        dDelayed: "مؤجل",
         colReception: "طريقة الاستلام",
         colDelivery: "مدة التسليم",
         mMobile: "محفظة إلكترونية",
@@ -370,7 +372,7 @@
         mCash: "现金",
         dInstant: "即时到账",
         dFastDelayed: "较快 / 延迟",
-        dDelayed: "延迟到账"
+        dDelayed: "延迟到账",
         colReception: "收款方式",
         colDelivery: "到账时间",
         mMobile: "移动钱包",
@@ -401,7 +403,7 @@
         mCash: "Taslimu",
         dInstant: "Papohapo",
         dFastDelayed: "Haraka / Baadaye",
-        dDelayed: "Baadaye"
+        dDelayed: "Baadaye",
         colReception: "Njia ya kupokea",
         colDelivery: "Muda wa kufika",
         mMobile: "Pesa ya simu",
@@ -432,7 +434,7 @@
         mCash: "ጥሬ ገንዘብ",
         dInstant: "ወዲያውኑ",
         dFastDelayed: "ፈጣን / የዘገየ",
-        dDelayed: "የዘገየ"
+        dDelayed: "የዘገየ",
         colReception: "የመቀበያ መንገድ",
         colDelivery: "የመድረሻ ጊዜ",
         mMobile: "ሞባይል ገንዘብ",
@@ -463,7 +465,7 @@
         mCash: "Owó ẹ̀yọ",
         dInstant: "Lẹ́sẹ̀kẹsẹ̀",
         dFastDelayed: "Kíákíá / Pẹ́ díẹ̀",
-        dDelayed: "Pẹ́ díẹ̀"
+        dDelayed: "Pẹ́ díẹ̀",
         colReception: "Ọ̀nà gbígbà",
         colDelivery: "Àkókò ìfijiṣẹ́",
         mMobile: "Owó alágbèékà",
@@ -494,7 +496,7 @@
         mCash: "Tsabar kuɗi",
         dInstant: "Nan take",
         dFastDelayed: "Da sauri / Daga baya",
-        dDelayed: "Daga baya"
+        dDelayed: "Daga baya",
         colReception: "Hanyar karɓa",
         colDelivery: "Lokacin isarwa",
         mMobile: "Kuɗin wayar hannu",
@@ -525,7 +527,7 @@
         mCash: "Ukheshi",
         dInstant: "Masinyane",
         dFastDelayed: "Ngokushesha / Kamuva",
-        dDelayed: "Kamuva"
+        dDelayed: "Kamuva",
         colReception: "Indlela yokwamukela",
         colDelivery: "Isikhathi sokuletha",
         mMobile: "Imali yeselula",
@@ -556,7 +558,7 @@
         mCash: "Mari chaiyo",
         dInstant: "Pakarepo",
         dFastDelayed: "Nekukurumidza / Zvichitevera",
-        dDelayed: "Zvichitevera"
+        dDelayed: "Zvichitevera",
         colReception: "Nzira yekugamuchira",
         colDelivery: "Nguva yekusvika",
         mMobile: "Mari yenharembozha",
@@ -587,7 +589,7 @@
         mCash: "Mbongo ya maboko",
         dInstant: "Sikoyo",
         dFastDelayed: "Noki / Na nsima",
-        dDelayed: "Na nsima"
+        dDelayed: "Na nsima",
         colReception: "Lolenge ya kozwa",
         colDelivery: "Ngonga ya kokoma",
         mMobile: "Mbongo ya telefone",
@@ -618,7 +620,7 @@
         mCash: "Xaalisu kayit",
         dInstant: "Ci saa si",
         dFastDelayed: "Gàaw / Ci gannaaw",
-        dDelayed: "Ci gannaaw"
+        dDelayed: "Ci gannaaw",
         colReception: "Annu jot",
         colDelivery: "Waxtu yàgg",
         mMobile: "Xaalisu telefon",
@@ -649,7 +651,7 @@
         mCash: "Wari tɛgɛ la",
         dInstant: "Sisan",
         dFastDelayed: "Joona / Kɔfɛ",
-        dDelayed: "Kɔfɛ"
+        dDelayed: "Kɔfɛ",
         colReception: "Sɔrɔli cogo",
         colDelivery: "Sɛrɛli waati",
         mMobile: "Telefɔni wari",
