@@ -533,6 +533,15 @@
     }
   };
 
+function extractCurrencyCode(val) {
+  if (typeof window !== "undefined" && typeof window.extractCurrencyCode === "function" && window.extractCurrencyCode !== extractCurrencyCode) {
+    return window.extractCurrencyCode(val);
+  }
+  const s = String(val || "").trim().toUpperCase();
+  const match = s.match(/\b([A-Z]{3})\b/);
+  return match ? match[1] : s.slice(0, 3);
+}
+
 function getRatesI18n() {
     const sel = document.getElementById("language-select");
     const raw = (sel && sel.value) || localStorage.getItem("xaalya-lang") || document.documentElement.lang || "en";
