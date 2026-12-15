@@ -156,14 +156,6 @@
         dInstant: "Instantané",
         dFastDelayed: "Rapide / Différé",
         dDelayed: "Différé",
-        colReception: "Mode de réception",
-        colDelivery: "Délai livraison",
-        mMobile: "Mobile Money",
-        mBank: "Banque",
-        mCash: "Espèces",
-        dInstant: "Instantané",
-        dFastDelayed: "Rapide / Différé",
-        dDelayed: "Différé",
       colAction: "Montant Réel à envoyer (Action)",
       btnSend: "Envoyer",
       howWeEstimateLabel: "Comment calculons-nous cette estimation ?",
@@ -179,14 +171,6 @@
       colRange: "Estimated net range",
       colCost: "Estimated avg. cost",
       colReceive: "Estimated amount received",
-        colReception: "Reception mode",
-        colDelivery: "Delivery time",
-        mMobile: "Mobile Money",
-        mBank: "Bank",
-        mCash: "Cash",
-        dInstant: "Instant",
-        dFastDelayed: "Fast / Delayed",
-        dDelayed: "Delayed",
         colReception: "Reception mode",
         colDelivery: "Delivery time",
         mMobile: "Mobile Money",
@@ -218,14 +202,6 @@
         dInstant: "Instantáneo",
         dFastDelayed: "Rápido / Diferido",
         dDelayed: "Diferido",
-        colReception: "Modo de recepción",
-        colDelivery: "Tiempo de entrega",
-        mMobile: "Dinero móvil",
-        mBank: "Banco",
-        mCash: "Efectivo",
-        dInstant: "Instantáneo",
-        dFastDelayed: "Rápido / Diferido",
-        dDelayed: "Diferido",
       colAction: "Monto Real a enviar (Acción)",
       btnSend: "Enviar",
       howWeEstimateLabel: "¿Cómo calculamos esta estimación?",
@@ -241,14 +217,6 @@
       colRange: "Intervalo líquido estimado",
       colCost: "Custo médio estimado",
       colReceive: "Valor estimado a receber",
-        colReception: "Modo de receção",
-        colDelivery: "Prazo de entrega",
-        mMobile: "Dinheiro móvel",
-        mBank: "Banco",
-        mCash: "Numerário",
-        dInstant: "Instantâneo",
-        dFastDelayed: "Rápido / Diferido",
-        dDelayed: "Diferido",
         colReception: "Modo de receção",
         colDelivery: "Prazo de entrega",
         mMobile: "Dinheiro móvel",
@@ -280,14 +248,6 @@
         dInstant: "Sofort",
         dFastDelayed: "Schnell / Verzögert",
         dDelayed: "Verzögert",
-        colReception: "Empfangsart",
-        colDelivery: "Lieferzeit",
-        mMobile: "Mobile Money",
-        mBank: "Bank",
-        mCash: "Bargeld",
-        dInstant: "Sofort",
-        dFastDelayed: "Schnell / Verzögert",
-        dDelayed: "Verzögert",
       colAction: "Tatsächlicher Sende-Betrag (Aktion)",
       btnSend: "Senden",
       howWeEstimateLabel: "Wie berechnen wir diese Schätzung?",
@@ -303,14 +263,6 @@
       colRange: "Intervallo netto stimato",
       colCost: "Costo medio stimato",
       colReceive: "Importo stimato ricevuto",
-        colReception: "Modalità di ricezione",
-        colDelivery: "Tempo di consegna",
-        mMobile: "Mobile Money",
-        mBank: "Banca",
-        mCash: "Contanti",
-        dInstant: "Istantaneo",
-        dFastDelayed: "Veloce / Differito",
-        dDelayed: "Differito",
         colReception: "Modalità di ricezione",
         colDelivery: "Tempo di consegna",
         mMobile: "Mobile Money",
@@ -342,14 +294,6 @@
         dInstant: "فوري",
         dFastDelayed: "سريع / مؤجل",
         dDelayed: "مؤجل",
-        colReception: "طريقة الاستلام",
-        colDelivery: "مدة التسليم",
-        mMobile: "محفظة إلكترونية",
-        mBank: "بنك",
-        mCash: "نقدي",
-        dInstant: "فوري",
-        dFastDelayed: "سريع / مؤجل",
-        dDelayed: "مؤجل",
       colAction: "المبلغ الفعلي للإرسال (إجراء)",
       btnSend: "إرسال",
       howWeEstimateLabel: "كيف نحسب هذا التقدير؟",
@@ -365,14 +309,6 @@
       colRange: "预计净收款区间",
       colCost: "预计平均成本",
       colReceive: "预计收款金额",
-        colReception: "收款方式",
-        colDelivery: "到账时间",
-        mMobile: "移动钱包",
-        mBank: "银行",
-        mCash: "现金",
-        dInstant: "即时到账",
-        dFastDelayed: "较快 / 延迟",
-        dDelayed: "延迟到账",
         colReception: "收款方式",
         colDelivery: "到账时间",
         mMobile: "移动钱包",
@@ -404,14 +340,6 @@
         dInstant: "Papohapo",
         dFastDelayed: "Haraka / Baadaye",
         dDelayed: "Baadaye",
-        colReception: "Njia ya kupokea",
-        colDelivery: "Muda wa kufika",
-        mMobile: "Pesa ya simu",
-        mBank: "Benki",
-        mCash: "Taslimu",
-        dInstant: "Papohapo",
-        dFastDelayed: "Haraka / Baadaye",
-        dDelayed: "Baadaye",
       colAction: "Kiasi Halisi cha Kutuma (Hatua)",
       btnSend: "Tuma",
       howWeEstimateLabel: "Tunakadiriaje kiasi hiki?",
@@ -427,14 +355,6 @@
       colRange: "የተገመተ የተጣራ ክልል",
       colCost: "አማካይ ወጪ ግምት",
       colReceive: "የሚደርስ መጠን ግምት",
-        colReception: "የመቀበያ መንገድ",
-        colDelivery: "የመድረሻ ጊዜ",
-        mMobile: "ሞባይል ገንዘብ",
-        mBank: "ባንክ",
-        mCash: "ጥሬ ገንዘብ",
-        dInstant: "ወዲያውኑ",
-        dFastDelayed: "ፈጣን / የዘገየ",
-        dDelayed: "የዘገየ",
         colReception: "የመቀበያ መንገድ",
         colDelivery: "የመድረሻ ጊዜ",
         mMobile: "ሞባይል ገንዘብ",
@@ -466,14 +386,6 @@
         dInstant: "Lẹ́sẹ̀kẹsẹ̀",
         dFastDelayed: "Kíákíá / Pẹ́ díẹ̀",
         dDelayed: "Pẹ́ díẹ̀",
-        colReception: "Ọ̀nà gbígbà",
-        colDelivery: "Àkókò ìfijiṣẹ́",
-        mMobile: "Owó alágbèékà",
-        mBank: "Báǹkì",
-        mCash: "Owó ẹ̀yọ",
-        dInstant: "Lẹ́sẹ̀kẹsẹ̀",
-        dFastDelayed: "Kíákíá / Pẹ́ díẹ̀",
-        dDelayed: "Pẹ́ díẹ̀",
       colAction: "Iye Gidi láti Firánṣẹ́ (Ìgbésẹ̀)",
       btnSend: "Fi ránṣẹ́",
       howWeEstimateLabel: "Báwo la ṣe ń ṣírò ìṣirò yìí?",
@@ -489,14 +401,6 @@
       colRange: "Kewayon tsantsa da aka ƙiyasta",
       colCost: "Matsakaicin farashi",
       colReceive: "Adadin da aka ƙiyasta za a karɓa",
-        colReception: "Hanyar karɓa",
-        colDelivery: "Lokacin isarwa",
-        mMobile: "Kuɗin wayar hannu",
-        mBank: "Banki",
-        mCash: "Tsabar kuɗi",
-        dInstant: "Nan take",
-        dFastDelayed: "Da sauri / Daga baya",
-        dDelayed: "Daga baya",
         colReception: "Hanyar karɓa",
         colDelivery: "Lokacin isarwa",
         mMobile: "Kuɗin wayar hannu",
@@ -528,14 +432,6 @@
         dInstant: "Masinyane",
         dFastDelayed: "Ngokushesha / Kamuva",
         dDelayed: "Kamuva",
-        colReception: "Indlela yokwamukela",
-        colDelivery: "Isikhathi sokuletha",
-        mMobile: "Imali yeselula",
-        mBank: "Ibhange",
-        mCash: "Ukheshi",
-        dInstant: "Masinyane",
-        dFastDelayed: "Ngokushesha / Kamuva",
-        dDelayed: "Kamuva",
       colAction: "Inani Langempela Lokuthumela (Isenzo)",
       btnSend: "Thumela",
       howWeEstimateLabel: "Silubala kanjani lolu qagelo?",
@@ -551,14 +447,6 @@
       colRange: "Huwandu hunofungidzirwa",
       colCost: "Mutengo wepakati unofungidzirwa",
       colReceive: "Mari inofungidzirwa kugamuchirwa",
-        colReception: "Nzira yekugamuchira",
-        colDelivery: "Nguva yekusvika",
-        mMobile: "Mari yenharembozha",
-        mBank: "Bhanga",
-        mCash: "Mari chaiyo",
-        dInstant: "Pakarepo",
-        dFastDelayed: "Nekukurumidza / Zvichitevera",
-        dDelayed: "Zvichitevera",
         colReception: "Nzira yekugamuchira",
         colDelivery: "Nguva yekusvika",
         mMobile: "Mari yenharembozha",
@@ -590,14 +478,6 @@
         dInstant: "Sikoyo",
         dFastDelayed: "Noki / Na nsima",
         dDelayed: "Na nsima",
-        colReception: "Lolenge ya kozwa",
-        colDelivery: "Ngonga ya kokoma",
-        mMobile: "Mbongo ya telefone",
-        mBank: "Banki",
-        mCash: "Mbongo ya maboko",
-        dInstant: "Sikoyo",
-        dFastDelayed: "Noki / Na nsima",
-        dDelayed: "Na nsima",
       colAction: "Motango ya Solo ya Kotinda (Mosala)",
       btnSend: "Tinda",
       howWeEstimateLabel: "Ndenge nini tosalaka calcul oyo?",
@@ -613,14 +493,6 @@
       colRange: "Li ñu yaakaar ci xaalis bu mat",
       colCost: "Njàggat bu ñu yaakaar",
       colReceive: "Xaalis bi ñu yaakaar mu jot",
-        colReception: "Annu jot",
-        colDelivery: "Waxtu yàgg",
-        mMobile: "Xaalisu telefon",
-        mBank: "Bànk",
-        mCash: "Xaalisu kayit",
-        dInstant: "Ci saa si",
-        dFastDelayed: "Gàaw / Ci gannaaw",
-        dDelayed: "Ci gannaaw",
         colReception: "Annu jot",
         colDelivery: "Waxtu yàgg",
         mMobile: "Xaalisu telefon",
@@ -652,14 +524,6 @@
         dInstant: "Sisan",
         dFastDelayed: "Joona / Kɔfɛ",
         dDelayed: "Kɔfɛ",
-        colReception: "Sɔrɔli cogo",
-        colDelivery: "Sɛrɛli waati",
-        mMobile: "Telefɔni wari",
-        mBank: "Banki",
-        mCash: "Wari tɛgɛ la",
-        dInstant: "Sisan",
-        dFastDelayed: "Joona / Kɔfɛ",
-        dDelayed: "Kɔfɛ",
       colAction: "Wari yɛrɛyɛrɛ ka ci (Kɛwale)",
       btnSend: "Ci",
       howWeEstimateLabel: "An bɛ hakɛ in jateminɛ cogo di?",
@@ -683,7 +547,81 @@ function getRatesI18n() {
     return XAALYA_RATES_I18N[code] || XAALYA_RATES_I18N.en;
   }
 
-  async function runXaalyaModel() {
+  function computeCompositeRate(source, target, ratesData) {
+  if (typeof window !== "undefined" && typeof window.computeCompositeRate === "function" && window.computeCompositeRate !== computeCompositeRate) {
+    return window.computeCompositeRate(source, target, ratesData);
+  }
+  const src = String(source || "EUR").toUpperCase();
+  const tgt = String(target || "XOF").toUpperCase();
+  if (src === tgt) return 1;
+
+  const fallbackPairs = {
+    "EUR->XOF": 655.957,
+    "XOF->EUR": 1 / 655.957,
+    "EUR->XAF": 655.957,
+    "XAF->EUR": 1 / 655.957
+  };
+
+  if (ratesData && typeof ratesData === "object") {
+    const direct = ratesData[src] && ratesData[src][tgt];
+    if (typeof direct === "number" && Number.isFinite(direct) && direct > 0) return direct;
+
+    const ratesObj = ratesData.rates && typeof ratesData.rates === "object" ? ratesData.rates : ratesData;
+    const base = String(ratesData.base || "EUR").toUpperCase();
+    if (base === src && typeof ratesObj[tgt] === "number" && ratesObj[tgt] > 0) return ratesObj[tgt];
+    if (base === tgt && typeof ratesObj[src] === "number" && ratesObj[src] > 0) return 1 / ratesObj[src];
+    if (typeof ratesObj[src] === "number" && ratesObj[src] > 0 && typeof ratesObj[tgt] === "number" && ratesObj[tgt] > 0) {
+      return ratesObj[tgt] / ratesObj[src];
+    }
+  }
+
+  return fallbackPairs[`${src}->${tgt}`] || 1;
+}
+if (typeof window !== "undefined") {
+  window.computeCompositeRate = computeCompositeRate;
+}
+
+function getDailyMidnightGmtStamp() {
+  if (typeof window !== "undefined" && typeof window.getDailyMidnightGmtStamp === "function") {
+    return window.getDailyMidnightGmtStamp();
+  }
+  const now = new Date();
+  const y = now.getUTCFullYear();
+  const m = String(now.getUTCMonth() + 1).padStart(2, "0");
+  const d = String(now.getUTCDate()).padStart(2, "0");
+  return `${y}-${m}-${d} 00:00 GMT`;
+}
+
+function formatMoney(val, currency) {
+  if (typeof window !== "undefined" && typeof window.formatMoney === "function") {
+    return window.formatMoney(val, currency);
+  }
+  const num = Number(val);
+  if (!Number.isFinite(num)) return "—";
+  const loc = (typeof getRatesI18n === "function" && getRatesI18n().locale) || "fr-FR";
+  const formatted = num.toLocaleString(loc, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  return currency ? `${formatted} ${currency}` : formatted;
+}
+
+function estimateChowLinNetForProfile(profile, amount, refRate, corridorKey, ratesData, daySeed) {
+  if (typeof window !== "undefined" && typeof window.estimateChowLinNetForProfile === "function") {
+    return window.estimateChowLinNetForProfile(profile, amount, refRate, corridorKey, ratesData, daySeed);
+  }
+  const gross = Number(amount || 300) * Number(refRate || 1);
+  const offset = profile && typeof profile.costOffset === "number" ? profile.costOffset : 0.01;
+  const effectiveCostPct = Math.max(0.1, Number(((0.006 + offset) * 100).toFixed(2)));
+  const factor = Math.max(0.85, 1 - effectiveCostPct / 100);
+  const netCentral = gross * factor;
+  return {
+    profile,
+    effectiveCostPct,
+    netCentral,
+    netMin: netCentral * 0.994,
+    netMax: netCentral * 1.006
+  };
+}
+
+async function runXaalyaModel() {
     const srcEl = document.getElementById("sourceCurrency");
     const tgtEl = document.getElementById("targetCurrency");
     const amtEl = document.getElementById("sendAmount");
