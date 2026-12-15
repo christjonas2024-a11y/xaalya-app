@@ -14,6 +14,39 @@
 <script>
 tailwind.config = { darkMode: 'class', theme: { extend: { colors: { brand: { 400: '#34d399', 500: '#10b981', 600: '#059669' } } } } }
 </script>
+<script type="application/ld+json" id="xaalya-corridor-jsonld">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "@id": "https://xaalya.com/#webapp",
+      "name": "Xaalya",
+      "url": "https://xaalya.com/",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Web",
+      "description": "Independent money transfer and exchange rate comparator for remittance corridors to Africa, with zero commercial scraping."
+    },
+    {
+      "@type": "ItemList",
+      "@id": "https://xaalya.com/#tier1-corridors",
+      "name": "Xaalya Tier 1 Remittance Corridors",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "EUR to XOF Transfer Corridor", "url": "https://xaalya.com/?from=EUR&to=XOF" },
+        { "@type": "ListItem", "position": 2, "name": "EUR to XAF Transfer Corridor", "url": "https://xaalya.com/?from=EUR&to=XAF" },
+        { "@type": "ListItem", "position": 3, "name": "EUR to NGN Transfer Corridor", "url": "https://xaalya.com/?from=EUR&to=NGN" },
+        { "@type": "ListItem", "position": 4, "name": "GBP to NGN Transfer Corridor", "url": "https://xaalya.com/?from=GBP&to=NGN" },
+        { "@type": "ListItem", "position": 5, "name": "EUR to MAD Transfer Corridor", "url": "https://xaalya.com/?from=EUR&to=MAD" },
+        { "@type": "ListItem", "position": 6, "name": "USD to GHS Transfer Corridor", "url": "https://xaalya.com/?from=USD&to=GHS" },
+        { "@type": "ListItem", "position": 7, "name": "EUR to KES Transfer Corridor", "url": "https://xaalya.com/?from=EUR&to=KES" },
+        { "@type": "ListItem", "position": 8, "name": "USD to KES Transfer Corridor", "url": "https://xaalya.com/?from=USD&to=KES" },
+        { "@type": "ListItem", "position": 9, "name": "USD to NGN Transfer Corridor", "url": "https://xaalya.com/?from=USD&to=NGN" },
+        { "@type": "ListItem", "position": 10, "name": "USD to XOF Transfer Corridor", "url": "https://xaalya.com/?from=USD&to=XOF" }
+      ]
+    }
+  ]
+}
+</script>
 </head>
 <style>
 /* ==========================================================================
