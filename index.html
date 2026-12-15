@@ -964,6 +964,15 @@ function getSpokenCurrency(code, lang) {
   return entry[lang] || entry['en'] || entry['default'] || code;
 }
 
+
+const xaalyaGetReceptionDelivery = {"nala":[{"mode":"Mobile Money","delai":"Instantané"},{"mode":"Banque","delai":"Instantané"},{"mode":"Espèces","delai":"Différé"}],"sendwave":[{"mode":"Mobile Money","delai":"Rapide/Différé"},{"mode":"Banque","delai":"Différé"},{"mode":"Espèces","delai":"Rapide/Différé"}],"taptap send":[{"mode":"Mobile Money","delai":"Instantané"},{"mode":"Banque","delai":"Différé"},{"mode":"Espèces","delai":"Différé"}],"lemfi":[{"mode":"Mobile Money","delai":"Instantané/rapide"},{"mode":"Banque","delai":"Instantané/rapide"}],"paysend":[{"mode":"Banque","delai":"Différé"},{"mode":"Mobile Money","delai":"Rapide/Différé"}],"wise":[{"mode":"Banque","delai":"Rapide/Différé"}],"remitly":[{"mode":"Banque","delai":"Rapide/Différé"},{"mode":"Mobile Money","delai":"Instantané"},{"mode":"Espèces","delai":"Instantané"}],"worldremit":[{"mode":"Banque","delai":"Rapide/Différé"},{"mode":"Mobile Money","delai":"Instantané"},{"mode":"Espèces","delai":"Rapide"}],"western union":[{"mode":"Banque","delai":"Rapide/Différé"},{"mode":"Mobile Money","delai":"Rapide"},{"mode":"Espèces","delai":"Rapide"}],"moneygram":[{"mode":"Banque","delai":"Différé"},{"mode":"Mobile Money","delai":"Instantané"},{"mode":"Espèces","delai":"Rapide"}],"ria":[{"mode":"Banque","delai":"Rapide/Différé"},{"mode":"Mobile Money","delai":"Rapide"},{"mode":"Espèces","delai":"Rapide"}]};
+function getOperatorReceptionDelivery(nom) {
+  const key = String(nom || "").trim().toLowerCase();
+  if (xaalyaGetReceptionDelivery[key]) return xaalyaGetReceptionDelivery[key];
+  const matchedKey = Object.keys(xaalyaGetReceptionDelivery).find((k) => key.includes(k) || k.includes(key));
+  return matchedKey ? xaalyaGetReceptionDelivery[matchedKey] : [];
+}
+
 function renderResults() {
   const tbody = document.getElementById('operatorsList');
   if (!tbody) return;
@@ -1000,20 +1009,29 @@ function renderResults() {
   }).sort((a, b) => b.recu - a.recu);
 
   tbody.innerHTML = resultats.map((r, index) => {
-    const badge = index === 0 ? `<span class="ml-2 text-[10px] bg-emerald-500 text-white px-2 py-0.5 rounded-full font-bold">${trad.bestRateBadge || 'Cheapest'}</span>` : '';
-    const fraisAffiches = r.frais === 0 ? `<span class="text-emerald-400 font-bold">${trad.freeFee || 'Free'}</span>` : `${r.frais.toFixed(2)} ${source}`;
-    const delaiAffiche = (r.delai === 'Instantané' || r.delai === 'Instant') ? `<span class="text-emerald-400">${trad.instantDelay || 'Instant'}</span>` : r.delai;
+      const badge = index === 0 ? `<span class="ml-2 text-[10px] bg-emerald-500 text-white px-2 py-0.5 rounded-full font-bold">${trad.bestRateBadge || 'Cheapest'}</span>` : '';
+      const fraisAffiches = r.frais === 0 ? `<span class="text-emerald-400 font-bold">${trad.freeFee || 'Free'}</span>` : `${r.frais.toFixed(2)} ${source}`;
+      const delaiAffiche = (r.delai === 'Instantané' || r.delai === 'Instant') ? `<span class="text-emerald-400">${trad.instantDelay || 'Instant'}</span>` : r.delai;
+      const items = getOperatorReceptionDelivery(r.nom);
+      const modesHtml = items.length
+        ? items.map((it) => `<div class="text-xs text-slate-200 leading-snug">${it.mode}</div>`).join('')
+        : '<span class="text-xs text-slate-500">-</span>';
+      const delaisHtml = items.length
+        ? items.map((it) => `<div class="text-xs text-slate-300 leading-snug">${it.delai}</div>`).join('')
+        : '<span class="text-xs text-slate-500">-</span>';
 
-    return `<tr class="border-b border-slate-800/60 hover:bg-slate-800/30 transition">
-      <td class="py-3 px-4 text-slate-400 font-bold">${index + 1}</td>
-      <td class="py-3 px-4 font-semibold text-white">${r.nom}${badge}</td>
-      <td class="py-3 px-4 text-slate-300">1 ${source} = ${r.taux.toFixed(4)} ${target}</td>
-      <td class="py-3 px-4">${fraisAffiches}</td>
-      <td class="py-3 px-4 font-bold text-emerald-400">${r.recu.toLocaleString('en-GB', { maximumFractionDigits: 0 })} ${target}</td>
-      <td class="py-3 px-4 text-slate-400">${delaiAffiche}</td>
-      <td class="py-3 px-4"><button class="bg-emerald-500 hover:bg-emerald-600 text-white text-xs font-bold px-3 py-1.5 rounded-lg transition" onclick="window.location.href='${r.url}'">${trad.btnSend || 'Send ➔'}</button></td>
-    </tr>`;
-  }).join('');
+      return `<tr class="border-b border-slate-800/60 hover:bg-slate-800/30 transition">
+        <td class="py-3 px-4 text-slate-400 font-bold">${index + 1}</td>
+        <td class="py-3 px-4 font-semibold text-white">${r.nom}${badge}</td>
+        <td class="py-3 px-4 text-slate-300">1 ${source} = ${r.taux.toFixed(4)} ${target}</td>
+        <td class="py-3 px-4">${fraisAffiches}</td>
+        <td class="py-3 px-4 font-bold text-emerald-400">${r.recu.toLocaleString('en-GB', { maximumFractionDigits: 0 })} ${target}</td>
+        <td class="py-3 px-4 text-slate-400">${delaiAffiche}</td>
+        <td class="py-3 px-4">${modesHtml}</td>
+        <td class="py-3 px-4">${delaisHtml}</td>
+        <td class="py-3 px-4"><button class="bg-emerald-500 hover:bg-emerald-600 text-white text-xs font-bold px-3 py-1.5 rounded-lg transition" onclick="window.location.href='${r.url}'">${trad.btnSend || 'Send ➔'}</button></td>
+      </tr>`;
+    }).join('');
 
   if (window.XaalyaModel && typeof window.XaalyaModel.run === "function") {
     window.XaalyaModel.run();
