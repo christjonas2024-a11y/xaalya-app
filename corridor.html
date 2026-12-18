@@ -56,7 +56,7 @@
             <tr class="border-b border-slate-800 text-slate-400 text-xs uppercase">
               <th data-i18n="cor_th_rank" class="py-3 px-4">Rang</th>
               <th data-i18n="cor_th_op" class="py-3 px-4">Opérateur</th>
-              <th data-i18n="cor_th_fee" class="py-3 px-4">Frais</th>
+              <th data-i18n="cor_th_fee" class="py-3 px-4">Coût estimé</th>
               <th data-i18n="cor_th_rate" class="py-3 px-4">Taux appliqué</th>
               <th data-i18n="cor_th_recv" class="py-3 px-4">Montant reçu</th>
             </tr>
@@ -95,6 +95,7 @@
   </footer>
 
   <script src="/i18n.js"></script>
+  <script src="/xaalyaRates.js"></script>
   <script>
     // ============================================================
     // LOGIQUE DYNAMIQUE DU CORRIDOR
@@ -105,74 +106,98 @@
       GHS: "Ghana", KES: "Kenya", MAD: "Maroc", DZD: "Algérie", AOA: "Angola"
     };
 
+    const CODE_DEVISE = /^[A-Z]{3}$/;
+
+    function lireDevise(params, nom, parDefaut) {
+      const valeur = String(params.get(nom) || "").trim().toUpperCase();
+      return CODE_DEVISE.test(valeur) ? valeur : parDefaut;
+    }
+
+    function afficherMessage(texte) {
+      const tbody = document.getElementById('page-table-body');
+      const tr = document.createElement('tr');
+      const td = document.createElement('td');
+      td.colSpan = 5;
+      td.className = 'py-4 text-center text-red-400';
+      td.textContent = texte;
+      tr.appendChild(td);
+      tbody.replaceChildren(tr);
+    }
+
+    function cellule(texte, classes) {
+      const td = document.createElement('td');
+      td.className = 'py-4 px-4 ' + classes;
+      td.textContent = texte;
+      return td;
+    }
+
     async function chargerCorridor() {
-      // 1. Lire les paramètres de l'URL (ex: ?from=EUR&to=XOF)
+      // 1. Lire les paramètres de l'URL (ex: ?from=EUR&to=XOF), limités à des codes de devise
       const params = new URLSearchParams(window.location.search);
-      const from = params.get('from') || 'EUR';
-      const to = params.get('to') || 'XOF';
-      
+      const from = lireDevise(params, 'from', 'EUR');
+      const to = lireDevise(params, 'to', 'XOF');
+
       // 2. Mettre à jour le titre de la page
       const nomDepart = NOMS_PAYS[from] || from;
       const nomArrivee = NOMS_PAYS[to] || to;
-      
+
       document.title = `Envoyer de l'argent ${nomDepart} → ${nomArrivee} | Xaalya`;
       document.getElementById('page-h1').textContent = `Comparer les transferts d'argent de ${nomDepart} vers ${nomArrivee}`;
       document.getElementById('page-subtitle').textContent = `Pour un envoi de 500 ${from}, voici ce que votre bénéficiaire reçoit en ${to}.`;
 
-      // 3. Charger les données de rates.json
-      try {
-        const response = await fetch('rates.json');
-        const data = await response.json();
-        
-        // 4. Trouver le bon corridor
-        const corridor = data.find(c => c.devisesDepart === from && c.deviseArrivee === to);
-        
-        if (!corridor || !corridor.offres) {
-          document.getElementById('page-table-body').innerHTML = `<tr><td colspan="5" class="py-4 text-center text-red-400">Aucune donnée pour ce corridor.</td></tr>`;
-          return;
-        }
-
-        // 5. Trier les opérateurs par montant reçu (calculé pour 500 unités)
-        const montantEnvoi = 500;
-        const offresCalculees = corridor.offres.map(op => {
-          const montantNet = Math.max(0, montantEnvoi - op.frais);
-          const montantRecu = montantNet * op.taux;
-          return { ...op, montantRecu };
-        }).sort((a, b) => b.montantRecu - a.montantRecu);
-
-        // 6. Remplir le tableau
-        const tbody = document.getElementById('page-table-body');
-        tbody.innerHTML = offresCalculees.map((op, index) => `
-          <tr class="hover:bg-slate-800/30">
-            <td class="py-4 px-4 font-bold ${index === 0 ? 'text-emerald-400' : 'text-slate-400'}">${index + 1}</td>
-            <td class="py-4 px-4 font-semibold text-white">${op.operateur}</td>
-            <td class="py-4 px-4 text-slate-300">${op.frais} ${from}</td>
-            <td class="py-4 px-4 text-slate-300">1 ${from} = ${op.taux.toFixed(2)} ${to}</td>
-            <td class="py-4 px-4 font-black ${index === 0 ? 'text-emerald-400' : 'text-white'}">${op.montantRecu.toLocaleString('fr-FR', {maximumFractionDigits: 0})} ${to}</td>
-          </tr>
-        `).join('');
-
-        // 7. Mettre à jour la méthodologie et le contexte
-        const dateMaj = new Date(corridor.misAJour).toLocaleDateString('fr-FR');
-        document.getElementById('page-method').textContent = `Classement établi sur le montant net reçu, sans lien d'affiliation. Taux relevés le ${dateMaj}.`;
-        
-        const meilleur = offresCalculees[0];
-        const pire = offresCalculees[offresCalculees.length - 1];
-        const ecart = (meilleur.montantRecu - pire.montantRecu).toFixed(0);
-        
-        document.getElementById('page-context1').textContent = `Le corridor ${nomDepart} → ${nomArrivee} est desservi par ${offresCalculees.length} opérateurs. Le meilleur taux actuel est proposé par ${meilleur.operateur}.`;
-        document.getElementById('page-context2').textContent = `Attention aux frais cachés : sur un envoi de 500 ${from}, l'écart entre le meilleur et le moins bon opérateur atteint ${ecart} ${to}. C'est pourquoi il faut toujours comparer le montant net reçu.`;
-
-      } catch (error) {
-        console.error("Erreur:", error);
-        document.getElementById('page-table-body').innerHTML = `<tr><td colspan="5" class="py-4 text-center text-red-400">Erreur de chargement des données.</td></tr>`;
+      // 3. Même calcul que le comparateur de l'accueil (xaalyaRates.js)
+      const modele = window.XaalyaModel;
+      if (!modele || typeof modele.computeEstimates !== 'function') {
+        afficherMessage('Erreur de chargement des données.');
+        return;
       }
+      const montantEnvoi = 500;
+      const ratesData = await modele.loadRates();
+      const resultat = ratesData ? modele.computeEstimates({ source: from, target: to, amount: montantEnvoi, ratesData }) : null;
+      if (!resultat || !resultat.estimates.length) {
+        afficherMessage('Aucune donnée pour ce corridor.');
+        return;
+      }
+      const offres = resultat.estimates;
+      const nombre = (v, decimales) => v.toLocaleString('fr-FR', { maximumFractionDigits: decimales });
+
+      // 4. Remplir le tableau (textContent : aucune donnée n'est interprétée comme du HTML)
+      const lignes = offres.map((op, index) => {
+        const tr = document.createElement('tr');
+        tr.className = 'hover:bg-slate-800/30';
+        const premier = index === 0;
+        tr.append(
+          cellule(String(index + 1), 'font-bold ' + (premier ? 'text-emerald-400' : 'text-slate-400')),
+          cellule(op.profile.name, 'font-semibold text-white'),
+          cellule(`${nombre(op.effectiveCostPct, 2)} %`, 'text-slate-300'),
+          cellule(`1 ${from} = ${nombre(op.netCentral / montantEnvoi, 2)} ${to}`, 'text-slate-300'),
+          cellule(`${nombre(op.netCentral, 0)} ${to}`, 'font-black ' + (premier ? 'text-emerald-400' : 'text-white'))
+        );
+        return tr;
+      });
+      document.getElementById('page-table-body').replaceChildren(...lignes);
+
+      // 5. Mettre à jour la méthodologie et le contexte
+      const dateMaj = ratesData.updatedAt ? new Date(ratesData.updatedAt).toLocaleDateString('fr-FR') : '—';
+      document.getElementById('page-method').textContent = `Classement établi sur le montant net reçu estimé, sans lien d'affiliation. Taux de référence relevés le ${dateMaj}.`;
+
+      const meilleur = offres[0];
+      const pire = offres[offres.length - 1];
+      const ecart = nombre(meilleur.netCentral - pire.netCentral, 0);
+
+      document.getElementById('page-context1').textContent = `Le corridor ${nomDepart} → ${nomArrivee} est desservi par ${offres.length} opérateurs. Le meilleur montant estimé est proposé par ${meilleur.profile.name}.`;
+      document.getElementById('page-context2').textContent = `Attention aux frais cachés : sur un envoi de 500 ${from}, l'écart entre le meilleur et le moins bon opérateur atteint ${ecart} ${to}. C'est pourquoi il faut toujours comparer le montant net reçu.`;
     }
 
     // Lancer au chargement
     document.addEventListener('DOMContentLoaded', async function() {
       await detecterLangueParDefaut();
-      await chargerCorridor();
+      try {
+        await chargerCorridor();
+      } catch (error) {
+        console.error("Erreur:", error);
+        afficherMessage('Erreur de chargement des données.');
+      }
     });
   </script>
 </body>
