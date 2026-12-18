@@ -1,0 +1,23 @@
+{
+ "pageName": "Àwọn ọ̀nà",
+ "cor_intro": "Owó iṣẹ́ àti òṣùwọ̀n pàṣípààrọ̀ wà nínú rẹ̀. Iye àpapọ̀ ń ṣe àtúnṣe ní àkókò gidi.",
+ "cor_table_title": "Olùpèsè wo ló ní òṣùwọ̀n tó dára jù?",
+ "cor_th_rank": "Ipò",
+ "cor_th_op": "Olùpèsè",
+ "cor_th_fee": "Iye owó tí a fojú bù",
+ "cor_th_rate": "Òṣùwọ̀n tí a lò",
+ "cor_th_recv": "Iye tí a gbà",
+ "cor_context_title": "Ohun tó yẹ kí o mọ̀ kí o tó fi ránṣẹ́",
+ "cor_links_title": "Láti mọ̀ sí i",
+ "cor_link1": "Àwòṣe wa àti òmìnira wa",
+ "cor_link2": "Àwọn olùpolówó àti alábàáṣiṣẹ́pọ̀",
+ "cor_link3": "Wo gbogbo àwọn ọ̀nà (ojú-ìwé àkọ́kọ́)",
+ "cor_js_title": "Fi owó ránṣẹ́ {depart} → {arrivee} | Xaalya",
+ "cor_js_h1": "Ṣe àfiwé fífi owó ránṣẹ́ láti {depart} sí {arrivee}",
+ "cor_js_sub": "Fún fífi 500 {from} ránṣẹ́, èyí ni ohun tí olùgbà rẹ ń gbà ní {to}.",
+ "cor_js_err": "Àṣìṣe nínú gbígbé data wọlé.",
+ "cor_js_vide": "Kò sí data fún ọ̀nà yìí.",
+ "cor_js_method": "Ìtòlẹ́sẹẹsẹ dá lórí iye àpapọ̀ tí a fojú bù pé a ó gbà, láìsí ìjápọ̀ alábàápín. Òṣùwọ̀n ìtọ́kasí tí a kọ sílẹ̀ ní {date}.",
+ "cor_js_ctx1": "Olùpèsè {n} ló ń sìn ọ̀nà {depart} → {arrivee}. {op} ló ń fúnni ní iye tí a fojú bù tó dára jù.",
+ "cor_js_ctx2": "Ṣọ́ra fún owó iṣẹ́ tí a fi pamọ́: fún fífi 500 {from} ránṣẹ́, ìyàtọ̀ láàrin olùpèsè tó dára jù àti èyí tó burú jù dé {ecart} {to}. Ìdí nìyí tí o fi gbọ́dọ̀ máa ṣe àfiwé iye àpapọ̀ tí a gbà."
+}

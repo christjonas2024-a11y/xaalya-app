@@ -1,0 +1,23 @@
+{
+ "pageName": "Korridore",
+ "cor_intro": "Gebühren und Wechselkurs inklusive. Nettobetrag in Echtzeit aktualisiert.",
+ "cor_table_title": "Welcher Anbieter bietet den besten Kurs?",
+ "cor_th_rank": "Rang",
+ "cor_th_op": "Anbieter",
+ "cor_th_fee": "Geschätzte Kosten",
+ "cor_th_rate": "Angewandter Kurs",
+ "cor_th_recv": "Empfangener Betrag",
+ "cor_context_title": "Was Sie vor dem Senden wissen sollten",
+ "cor_links_title": "Mehr erfahren",
+ "cor_link1": "Unser Modell und unsere Unabhängigkeit",
+ "cor_link2": "Werbekunden & Partner",
+ "cor_link3": "Alle Korridore ansehen (Startseite)",
+ "cor_js_title": "Geld senden {depart} → {arrivee} | Xaalya",
+ "cor_js_h1": "Geldtransfers von {depart} nach {arrivee} vergleichen",
+ "cor_js_sub": "Bei einer Überweisung von 500 {from} erhält Ihr Empfänger Folgendes in {to}.",
+ "cor_js_err": "Fehler beim Laden der Daten.",
+ "cor_js_vide": "Keine Daten für diesen Korridor.",
+ "cor_js_method": "Rangfolge nach dem geschätzten empfangenen Nettobetrag, ohne Affiliate-Link. Referenzkurse erfasst am {date}.",
+ "cor_js_ctx1": "Der Korridor {depart} → {arrivee} wird von {n} Anbietern bedient. Den besten geschätzten Betrag bietet {op}.",
+ "cor_js_ctx2": "Vorsicht vor versteckten Gebühren: Bei einer Überweisung von 500 {from} beträgt der Unterschied zwischen dem besten und dem schlechtesten Anbieter {ecart} {to}. Deshalb sollten Sie immer den empfangenen Nettobetrag vergleichen."
+}

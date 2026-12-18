@@ -1,0 +1,23 @@
+{
+ "pageName": "汇款通道",
+ "cor_intro": "已含费用和汇率。净到账金额实时更新。",
+ "cor_table_title": "哪家服务商的汇率最好？",
+ "cor_th_rank": "排名",
+ "cor_th_op": "服务商",
+ "cor_th_fee": "预估成本",
+ "cor_th_rate": "适用汇率",
+ "cor_th_recv": "到账金额",
+ "cor_context_title": "汇款前须知",
+ "cor_links_title": "了解更多",
+ "cor_link1": "我们的模式与独立性",
+ "cor_link2": "广告主与合作伙伴",
+ "cor_link3": "查看所有通道（首页）",
+ "cor_js_title": "从{depart}汇款到{arrivee} | Xaalya",
+ "cor_js_h1": "比较从{depart}到{arrivee}的汇款",
+ "cor_js_sub": "汇出 500 {from} 时，收款人将收到以下 {to} 金额。",
+ "cor_js_err": "数据加载出错。",
+ "cor_js_vide": "该通道暂无数据。",
+ "cor_js_method": "按预估净到账金额排名，无任何推广链接。参考汇率记录于 {date}。",
+ "cor_js_ctx1": "{depart} → {arrivee} 通道共有 {n} 家服务商。预估到账金额最高的是 {op}。",
+ "cor_js_ctx2": "当心隐藏费用：汇出 500 {from} 时，最好与最差服务商之间的差额可达 {ecart} {to}。因此务必比较净到账金额。"
+}

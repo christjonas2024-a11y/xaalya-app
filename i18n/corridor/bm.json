@@ -1,0 +1,23 @@
+{
+ "pageName": "Siraw",
+ "cor_intro": "Sara ani wari falen hakɛ bɛ a la. Wari min bɛ se, o bɛ kura o yɔrɔnin bɛɛ.",
+ "cor_table_title": "Baarakɛla jumɛn ka hakɛ ka fisa?",
+ "cor_th_rank": "Jɔyɔrɔ",
+ "cor_th_op": "Baarakɛla",
+ "cor_th_fee": "Musaka jateminɛ",
+ "cor_th_rate": "Hakɛ min baarala",
+ "cor_th_recv": "Wari min sɔrɔla",
+ "cor_context_title": "I ka kan ka min dɔn sani i ka ci",
+ "cor_links_title": "Ka dɔ wɛrɛ dɔn",
+ "cor_link1": "An ka cogoya ani an yɛrɛmahɔrɔnya",
+ "cor_link2": "Piblisite kɛlaw ani baarakɛɲɔgɔnw",
+ "cor_link3": "Siraw bɛɛ lajɛ (daminɛ)",
+ "cor_js_title": "Wari ci {depart} → {arrivee} | Xaalya",
+ "cor_js_h1": "Wari ciw sanga ka bɔ {depart} ka taa {arrivee}",
+ "cor_js_sub": "Ni i ye {from} 500 ci, i ka sɔrɔbaga bɛ nin sɔrɔ {to} la.",
+ "cor_js_err": "Fili kunnafoniw labɔli la.",
+ "cor_js_vide": "Kunnafoni si tɛ nin sira in ko la.",
+ "cor_js_method": "Bolodacogo sinsinnen bɛ wari hakɛ jateminɛ kan min bɛna se, jɛɲɔgɔnya lien tɛ. Hakɛ jɛlenw sɛbɛnna {date}.",
+ "cor_js_ctx1": "Baarakɛla {n} bɛ {depart} → {arrivee} sira baara. {op} de bɛ wari hakɛ jateminɛ min ka fisa, o di.",
+ "cor_js_ctx2": "I yɛrɛ tanga sara dogolenw ma: ni i ye {from} 500 ci, danfara min bɛ baarakɛla ɲuman ni a jugu cɛ, o bɛ se {ecart} {to} ma. O de kosɔn i ka kan ka wari hakɛ lakika min bɛ se, o suma tuma bɛɛ."
+}

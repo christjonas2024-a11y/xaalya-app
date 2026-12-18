@@ -1,0 +1,23 @@
+{
+ "pageName": "Njia",
+ "cor_intro": "Ada na kiwango cha ubadilishaji vimejumuishwa. Kiasi halisi kinasasishwa papo hapo.",
+ "cor_table_title": "Ni mtoa huduma gani ana kiwango bora?",
+ "cor_th_rank": "Nafasi",
+ "cor_th_op": "Mtoa huduma",
+ "cor_th_fee": "Gharama inayokadiriwa",
+ "cor_th_rate": "Kiwango kinachotumika",
+ "cor_th_recv": "Kiasi kinachopokelewa",
+ "cor_context_title": "Unachopaswa kujua kabla ya kutuma",
+ "cor_links_title": "Kujua zaidi",
+ "cor_link1": "Mfumo wetu na uhuru wetu",
+ "cor_link2": "Watangazaji na washirika",
+ "cor_link3": "Tazama njia zote (mwanzo)",
+ "cor_js_title": "Tuma pesa {depart} → {arrivee} | Xaalya",
+ "cor_js_h1": "Linganisha utumaji wa pesa kutoka {depart} kwenda {arrivee}",
+ "cor_js_sub": "Kwa utumaji wa 500 {from}, hiki ndicho mpokeaji wako anapokea kwa {to}.",
+ "cor_js_err": "Hitilafu ya kupakia data.",
+ "cor_js_vide": "Hakuna data kwa njia hii.",
+ "cor_js_method": "Mpangilio kulingana na kiasi halisi kinachokadiriwa kupokelewa, bila kiungo cha ushirika. Viwango vya rejea vilirekodiwa tarehe {date}.",
+ "cor_js_ctx1": "Njia ya {depart} → {arrivee} inahudumiwa na watoa huduma {n}. Kiasi bora kinachokadiriwa kinatolewa na {op}.",
+ "cor_js_ctx2": "Jihadhari na ada zilizofichwa: kwa utumaji wa 500 {from}, tofauti kati ya mtoa huduma bora na mbaya zaidi inafikia {ecart} {to}. Ndiyo sababu unapaswa kulinganisha kila wakati kiasi halisi kinachopokelewa."
+}

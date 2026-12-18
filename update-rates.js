@@ -86,13 +86,34 @@ async function buildRates() {
   }
   sourcesUsed.push('BCEAO-BEAC-FixedParity');
 
+  // Taux de la mise à jour précédente, pour la variation affichée par la bande défilante
+  // (ticker.js). On garde la référence de la veille : plusieurs passages le même jour ne
+  // l'écrasent pas.
+  const now = new Date();
+  let previousRates = null;
+  let previousUpdatedAt = null;
+  try {
+    const old = JSON.parse(fs.readFileSync('rates.json', 'utf-8'));
+    const sameDay = old && typeof old.updatedAt === 'string' && old.updatedAt.slice(0, 10) === now.toISOString().slice(0, 10);
+    if (sameDay && old.previousRates) {
+      previousRates = old.previousRates;
+      previousUpdatedAt = old.previousUpdatedAt || null;
+    } else if (!sameDay && old && old.rates) {
+      previousRates = old.rates;
+      previousUpdatedAt = old.updatedAt || null;
+    }
+  } catch (e) {
+    console.warn('Pas de rates.json précédent : la variation sera disponible au prochain passage.');
+  }
+
   const output = {
     base: 'EUR',
-    updatedAt: new Date().toISOString(),
+    updatedAt: now.toISOString(),
     methodology: 'Multi-source public mid-market aggregation (Zero commercial scraping)',
     sources: sourcesUsed,
     currencyCount: Object.keys(basePool).length,
-    rates: basePool
+    rates: basePool,
+    ...(previousRates ? { previousUpdatedAt, previousRates } : {})
   };
 
   fs.writeFileSync('rates.json', JSON.stringify(output, null, 2), 'utf-8');

@@ -7,6 +7,11 @@ module.exports = {
     extend: {
       colors: {
         brand: { 400: "#34d399", 500: "#10b981", 600: "#059669" },
+        // Bleu marine de l'interface (fonds, bordures, textes secondaires).
+        navy: {
+          50: "#f2f5fa", 100: "#e3e9f4", 200: "#c7d3e8", 300: "#b4c5e1", 400: "#8ea6cc",
+          500: "#6b88b5", 600: "#48638f", 700: "#344b72", 800: "#233859", 900: "#172848", 950: "#0c1a33",
+        },
       },
       // Tailles agrandies pour la lisibilité (avant : 12, 14 et 16 px).
       // "2xs" remplace les anciennes tailles de 9 et 10 px des badges.

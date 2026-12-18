@@ -50,16 +50,16 @@
         ? list.map((item) => {
             const entries = getDeliveryByProfile(item.profile);
             const modesCell = entries.length
-              ? entries.map((e) => `<div class="text-xs sm:text-xs text-slate-200 leading-snug">${e.mode}</div>`).join("")
-              : '<span class="text-xs text-slate-500">-</span>';
+              ? entries.map((e) => `<div class="text-xs sm:text-xs text-navy-200 leading-snug">${e.mode}</div>`).join("")
+              : '<span class="text-xs text-navy-500">-</span>';
             const delaisCell = entries.length
-              ? entries.map((e) => `<div class="text-xs sm:text-xs text-slate-300 leading-snug">${e.delai}</div>`).join("")
-              : '<span class="text-xs text-slate-500">-</span>';
+              ? entries.map((e) => `<div class="text-xs sm:text-xs text-navy-300 leading-snug">${e.delai}</div>`).join("")
+              : '<span class="text-xs text-navy-500">-</span>';
             return `
-            <tr class="${item.profile && item.profile.neutralBenchmark ? "bg-slate-950/50 text-slate-300" : "hover:bg-slate-950/60 text-white"}">
+            <tr class="${item.profile && item.profile.neutralBenchmark ? "bg-navy-950/50 text-navy-300" : "hover:bg-navy-950/60 text-white"}">
               <td class="py-2.5 px-1.5 sm:px-3 font-semibold leading-tight">${item.profile ? item.profile.name : ""}</td>
-              <td class="py-2.5 px-1.5 sm:px-3 font-mono text-2xs sm:text-xs text-slate-300 leading-tight">${formatMoney(item.netMin, target)} – ${formatMoney(item.netMax, target)}</td>
-              <td class="py-2.5 px-1.5 sm:px-3 font-mono text-2xs sm:text-xs text-slate-300 whitespace-nowrap">${item.effectiveCostPct} %</td>
+              <td class="py-2.5 px-1.5 sm:px-3 font-mono text-2xs sm:text-xs text-navy-300 leading-tight">${formatMoney(item.netMin, target)} – ${formatMoney(item.netMax, target)}</td>
+              <td class="py-2.5 px-1.5 sm:px-3 font-mono text-2xs sm:text-xs text-navy-300 whitespace-nowrap">${item.effectiveCostPct} %</td>
               <td class="py-2.5 px-1.5 sm:px-3 font-bold text-emerald-400 whitespace-nowrap">${formatMoney(item.netCentral, target)}</td>
               <td class="py-2.5 px-1.5 sm:px-3">${modesCell}</td>
               <td class="py-2.5 px-1.5 sm:px-3">${delaisCell}</td>
@@ -70,7 +70,36 @@
               </td>
             </tr>`;
           }).join("")
-        : `<tr><td colspan="7" class="py-4 text-center text-slate-400 text-xs">Aucun opérateur disponible pour ce corridor.</td></tr>`;
+        : `<tr><td colspan="7" class="py-4 text-center text-navy-400 text-xs">Aucun opérateur disponible pour ce corridor.</td></tr>`;
+
+    // Sur téléphone, une carte par opérateur : toutes les colonnes du tableau restent visibles
+    // sans défilement horizontal, et le bouton Envoyer est toujours à portée de pouce.
+    const t = getRatesI18n();
+    const deuxPoints = String(t.locale || "").startsWith("fr") ? "\u00a0: " : ": ";
+    const cardsHtml = list.length
+        ? list.map((item) => {
+            const entries = getDeliveryByProfile(item.profile);
+            const modes = entries.length
+              ? entries.map((e) => `<li class="flex justify-between gap-3"><span class="text-navy-200">${e.mode}</span><span class="text-navy-300">${e.delai}</span></li>`).join("")
+              : "";
+            const neutral = item.profile && item.profile.neutralBenchmark;
+            return `
+            <li class="py-4 space-y-2 ${neutral ? "text-navy-300" : "text-white"}">
+              <div class="flex items-baseline justify-between gap-3">
+                <span class="font-semibold text-base">${item.profile ? item.profile.name : ""}</span>
+                <span class="font-bold text-emerald-400 whitespace-nowrap">${formatMoney(item.netCentral, target)}</span>
+              </div>
+              <div class="text-xs text-navy-300 space-y-0.5">
+                <div>${t.colCost}${deuxPoints}<span class="font-mono">${item.effectiveCostPct} %</span></div>
+                <div>${t.colRange}${deuxPoints}<span class="font-mono">${formatMoney(item.netMin, target)} – ${formatMoney(item.netMax, target)}</span></div>
+              </div>
+              ${modes ? `<ul class="text-xs space-y-0.5" aria-label="${t.colReception}">${modes}</ul>` : ""}
+              <a href="${item.profile ? item.profile.url : "#"}" target="_blank" rel="noopener noreferrer" class="flex w-full items-center justify-center py-2.5 rounded-lg text-sm font-semibold bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-400 border border-emerald-500/30 transition">
+                ${t.btnSend}
+              </a>
+            </li>`;
+          }).join("")
+        : `<li class="py-4 text-center text-navy-400 text-xs">Aucun opérateur disponible pour ce corridor.</li>`;
 
     // Bloc Résultat détaché dans son propre conteneur au-dessus de container
     let detachedHost = document.getElementById("xaalya-result-detached-host");
@@ -82,8 +111,8 @@
     }
 
     const resultCardHtml = `
-      <div id="xaalya-result-block" style="margin-bottom: 2.5rem;" class="bg-slate-900/90 border border-slate-700/80 rounded-2xl p-6 text-center space-y-2 shadow-md" data-xaalya-detached="true">
-        <div class="text-xs font-semibold uppercase tracking-wider text-slate-200">
+      <div id="xaalya-result-block" style="margin-bottom: 2.5rem;" class="bg-navy-900/90 border border-navy-700/80 rounded-2xl p-6 text-center space-y-2 shadow-md" data-xaalya-detached="true">
+        <div class="text-xs font-semibold uppercase tracking-wider text-navy-200">
           ${getRatesI18n().netTitle}
         </div>
         <div id="xaalya-net-main" class="text-2xl sm:text-3xl font-black text-emerald-400 pt-1">
@@ -95,9 +124,10 @@
             <span id="xaalya-net-audio-label">${getRatesI18n().listenEstimateLabel || getRatesI18n().netTitle}</span>
           </button>
         </div>
-        <div class="text-xs text-slate-400">
-          ${getRatesI18n().refRateLabel} <span class="font-mono text-slate-300">1 ${source} = ${Number(refRate).toLocaleString(getRatesI18n().locale, { maximumFractionDigits: 4 })} ${target}</span>
+        <div class="text-xs text-navy-400">
+          ${getRatesI18n().refRateLabel} <span class="font-mono text-navy-300">1 ${source} = ${Number(refRate).toLocaleString(getRatesI18n().locale, { maximumFractionDigits: 4 })} ${target}</span>
         </div>
+        ${pegNoticeHtml(source, target)}
         <p class="text-xs text-emerald-400 pt-1">
           ${getRatesI18n().verifyNotice} <a href="transparence.html#calcul-estimation" class="underline hover:text-emerald-300 font-medium">${getRatesI18n().howWeEstimateLabel}</a>
         </p>
@@ -111,14 +141,17 @@
     container.innerHTML = `
       ${detachedHost ? "" : resultCardHtml}
       <div style="margin-top: 2.5rem;" class="space-y-6" data-xaalya-ordered="true">
-        <div id="xaalya-top-operators" class="bg-slate-900/70 border border-slate-800 rounded-2xl p-3 sm:p-5 space-y-3">
+        <div id="xaalya-top-operators" class="bg-navy-900/70 border border-navy-800 rounded-2xl p-3 sm:p-5 space-y-3">
           <div class="flex items-center justify-between gap-2">
-            <h3 class="text-xs sm:text-sm font-bold uppercase tracking-wider text-slate-200">${getRatesI18n().topOpsTitle}</h3>
+            <h3 class="text-xs sm:text-sm font-bold uppercase tracking-wider text-navy-200">${getRatesI18n().topOpsTitle}</h3>
           </div>
-          <div class="overflow-x-auto -mx-1 sm:mx-0">
+          <ul class="sm:hidden divide-y divide-navy-800/80">
+            ${cardsHtml}
+          </ul>
+          <div class="hidden sm:block overflow-x-auto">
             <table class="w-full text-left border-collapse text-xs sm:text-sm">
               <thead>
-                <tr class="border-b border-slate-800 text-slate-400 text-2xs sm:text-xs uppercase">
+                <tr class="border-b border-navy-800 text-navy-400 text-2xs sm:text-xs uppercase">
                   <th class="py-2 px-1.5 sm:px-3">${getRatesI18n().colOperator}</th>
                   <th class="py-2 px-1.5 sm:px-3">${getRatesI18n().colRange}</th>
                   <th class="py-2 px-1.5 sm:px-3">${getRatesI18n().colCost}</th>
@@ -128,12 +161,12 @@
                   <th class="py-2 px-1.5 sm:px-3 text-right">${getRatesI18n().colAction}</th>
                 </tr>
               </thead>
-              <tbody class="divide-y divide-slate-800/80">
+              <tbody class="divide-y divide-navy-800/80">
                 ${rowsHtml}
               </tbody>
             </table>
           </div>
-          <div id="xaalya-top-operators-footer" class="pt-3 mt-2 border-t border-slate-800 text-xs text-slate-300 text-center">
+          <div id="xaalya-top-operators-footer" class="pt-3 mt-2 border-t border-navy-800 text-xs text-navy-300 text-center">
             ${getRatesI18n().noCommercialTie}
           </div>
         </div>
@@ -149,7 +182,7 @@
     const detachedHost = document.getElementById("xaalya-result-detached-host");
     if (detachedHost) detachedHost.innerHTML = "";
     container.innerHTML = `
-      <div role="status" class="bg-slate-900/90 border border-amber-500/40 rounded-2xl p-6 text-center text-sm text-amber-300">
+      <div role="status" class="bg-navy-900/90 border border-amber-500/40 rounded-2xl p-6 text-center text-sm text-amber-300">
         ${message} <span class="font-mono">${source} → ${target}</span>
       </div>
     `;
@@ -177,6 +210,7 @@
         dDelayed: "Différé",
       colAction: "Montant Réel à envoyer (Action)",
       btnSend: "Envoyer",
+      pegNotice: "Parité fixe garantie par les accords monétaires de la zone franc (BCEAO / BEAC) : 1 EUR = 655,957 F CFA",
       howWeEstimateLabel: "Comment calculons-nous cette estimation ?",
       listenEstimateLabel: "Écouter l'estimation nette",
         noCommercialTie: "Xaalya n'a aucun lien commercial ou de partenariat avec aucun des opérateurs de transfert listés.",
@@ -202,12 +236,14 @@
         dDelayed: "Delayed",
       colAction: "Actual Amount to Send (Action)",
       btnSend: "Send",
+      pegNotice: "Fixed parity guaranteed by the CFA franc monetary agreements (BCEAO / BEAC): 1 EUR = 655.957 CFA francs",
       howWeEstimateLabel: "How do we calculate this estimate?",
       listenEstimateLabel: "Listen to net estimate",
         noCommercialTie: "Xaalya has no commercial or partnership ties with any of the listed transfer operators.",
         rateUnavailable: "Exchange rate temporarily unavailable for this corridor:"
     },
     es: {
+      rateUnavailable: "Tipo de cambio no disponible temporalmente para este corredor:",
       locale: "es-ES",
       netTitle: "Estimación neta Xaalya",
       refRateLabel: "Tipo de referencia:",
@@ -227,11 +263,13 @@
         dDelayed: "Diferido",
       colAction: "Monto Real a enviar (Acción)",
       btnSend: "Enviar",
+      pegNotice: "Paridad fija garantizada por los acuerdos monetarios del franco CFA (BCEAO / BEAC): 1 EUR = 655,957 F CFA",
       howWeEstimateLabel: "¿Cómo calculamos esta estimación?",
       listenEstimateLabel: "Escuchar estimación neta",
         noCommercialTie: "Xaalya no tiene vínculos comerciales ni de asociación con ninguno de los operadores de transferencia indicados."
     },
     pt: {
+      rateUnavailable: "Taxa de câmbio temporariamente indisponível para este corredor:",
       locale: "pt-PT",
       netTitle: "Estimativa líquida Xaalya",
       refRateLabel: "Taxa de referência:",
@@ -251,11 +289,13 @@
         dDelayed: "Diferido",
       colAction: "Valor Real a enviar (Ação)",
       btnSend: "Enviar",
+      pegNotice: "Paridade fixa garantida pelos acordos monetários do franco CFA (BCEAO / BEAC): 1 EUR = 655,957 F CFA",
       howWeEstimateLabel: "Como calculamos esta estimativa?",
       listenEstimateLabel: "Ouvir estimativa líquida",
         noCommercialTie: "A Xaalya não tem vínculos comerciais nem parcerias com nenhuma das operadoras de transferência listadas."
     },
     de: {
+      rateUnavailable: "Wechselkurs für diesen Korridor vorübergehend nicht verfügbar:",
       locale: "de-DE",
       netTitle: "Xaalya-Nettoschätzung",
       refRateLabel: "Referenzkurs:",
@@ -275,11 +315,13 @@
         dDelayed: "Verzögert",
       colAction: "Tatsächlicher Sende-Betrag (Aktion)",
       btnSend: "Senden",
+      pegNotice: "Feste Parität, garantiert durch die Währungsabkommen des CFA-Franc (BCEAO / BEAC): 1 EUR = 655,957 CFA-Franc",
       howWeEstimateLabel: "Wie berechnen wir diese Schätzung?",
       listenEstimateLabel: "Nettoschätzung anhören",
         noCommercialTie: "Xaalya hat keinerlei kommerzielle Beziehungen oder Partnerschaften mit den aufgeführten Transferanbietern."
     },
     it: {
+      rateUnavailable: "Tasso di cambio temporaneamente non disponibile per questo corridoio:",
       locale: "it-IT",
       netTitle: "Stima netta Xaalya",
       refRateLabel: "Tasso di riferimento:",
@@ -299,11 +341,13 @@
         dDelayed: "Differito",
       colAction: "Importo Reale da inviare (Azione)",
       btnSend: "Invia",
+      pegNotice: "Parità fissa garantita dagli accordi monetari del franco CFA (BCEAO / BEAC): 1 EUR = 655,957 franchi CFA",
       howWeEstimateLabel: "Come calcoliamo questa stima?",
       listenEstimateLabel: "Ascolta stima netta",
         noCommercialTie: "Xaalya non ha alcun legame commerciale o di partnership con nessuno degli operatori di trasferimento elencati."
     },
     ar: {
+      rateUnavailable: "سعر الصرف غير متاح مؤقتًا لهذا الممر:",
       locale: "en-GB",
       netTitle: "تقدير Xaalya الصافي",
       refRateLabel: "سعر الصرف المرجعي:",
@@ -323,11 +367,13 @@
         dDelayed: "مؤجل",
       colAction: "المبلغ الفعلي للإرسال (إجراء)",
       btnSend: "إرسال",
+      pegNotice: "سعر صرف ثابت تضمنه الاتفاقيات النقدية لفرنك CFA (BCEAO / BEAC): 1 يورو = 655.957 فرنك CFA",
       howWeEstimateLabel: "كيف نحسب هذا التقدير؟",
       listenEstimateLabel: "استمع للتقدير الصافي",
         noCommercialTie: "لا تربط Xaalya أي علاقة تجارية أو شراكة بأي من مزوّدي خدمات التحويل المدرجين."
     },
     zh: {
+      rateUnavailable: "该路线的汇率暂时无法获取：",
       locale: "zh-CN",
       netTitle: "Xaalya 净额估算（ 模型）",
       refRateLabel: "参考汇率：",
@@ -347,11 +393,13 @@
         dDelayed: "延迟到账",
       colAction: "实际汇款金额（操作）",
       btnSend: "汇款",
+      pegNotice: "由非洲法郎（CFA）货币协定保障的固定汇率（BCEAO / BEAC）：1 欧元 = 655.957 非洲法郎",
       howWeEstimateLabel: "我们如何计算此估算？",
       listenEstimateLabel: "收听净额估算",
         noCommercialTie: "Xaalya 与所列任何汇款机构均无商业关系或合作伙伴关系。"
     },
     sw: {
+      rateUnavailable: "Kiwango cha ubadilishaji hakipatikani kwa muda kwa njia hii:",
       locale: "en-GB",
       netTitle: "Makadirio halisi ya Xaalya",
       refRateLabel: "Kiwango cha marejeleo:",
@@ -371,11 +419,13 @@
         dDelayed: "Baadaye",
       colAction: "Kiasi Halisi cha Kutuma (Hatua)",
       btnSend: "Tuma",
+      pegNotice: "Kiwango kisichobadilika kinachohakikishwa na mikataba ya kifedha ya faranga ya CFA (BCEAO / BEAC): EUR 1 = faranga 655.957 za CFA",
       howWeEstimateLabel: "Tunakadiriaje kiasi hiki?",
       listenEstimateLabel: "Sikiliza makadirio halisi",
         noCommercialTie: "Xaalya haina uhusiano wa kibiashara wala ubia na mtoa huduma yeyote wa uhamisho aliyeorodheshwa."
     },
     am: {
+      rateUnavailable: "ለዚህ መስመር የምንዛሪ ተመን ለጊዜው አይገኝም፦",
       locale: "en-GB",
       netTitle: "የXaalya የተጣራ ግምት",
       refRateLabel: "የማጣቀሻ ተመን:",
@@ -395,11 +445,13 @@
         dDelayed: "የዘገየ",
       colAction: "የሚላክ ትክክለኛ መጠን (እርምጃ)",
       btnSend: "ላክ",
+      pegNotice: "በCFA ፍራንክ የገንዘብ ስምምነቶች የተረጋገጠ ቋሚ የምንዛሪ ተመን (BCEAO / BEAC)፦ 1 EUR = 655.957 CFA ፍራንክ",
       howWeEstimateLabel: "ይህን ግምት እንዴት እናሰላለን?",
       listenEstimateLabel: "የተጣራ ግምት ያዳምጡ",
         noCommercialTie: "Xaalya ከተዘረዘሩት የገንዘብ አስተላላፊ አገልግሎት ሰጪዎች ጋር ምንም ዓይነት የንግድ ወይም የሽርክና ግንኙነት የለውም።"
     },
     yo: {
+      rateUnavailable: "Oṣùwọ̀n pàṣípààrọ̀ kò sí fún ìgbà díẹ̀ fún ọ̀nà yìí:",
       locale: "en-GB",
       netTitle: "Ìṣírò àpapọ̀ Xaalya",
       refRateLabel: "Oṣùwọ̀n ìtọ́kasí:",
@@ -419,11 +471,13 @@
         dDelayed: "Pẹ́ díẹ̀",
       colAction: "Iye Gidi láti Firánṣẹ́ (Ìgbésẹ̀)",
       btnSend: "Fi ránṣẹ́",
+      pegNotice: "Ìdọ́gba owó tí kò yí padà, tí àwọn àdéhùn owó franc CFA ṣe ìdánilójú rẹ̀ (BCEAO / BEAC): 1 EUR = 655.957 franc CFA",
       howWeEstimateLabel: "Báwo la ṣe ń ṣírò ìṣirò yìí?",
       listenEstimateLabel: "Gbọ́ ìṣírò àpapọ̀",
         noCommercialTie: "Xaalya kò ní àjọṣe ìṣòwò tàbí ìbákẹ́gbẹ́ pẹ̀lú èyíkéyìí nínú àwọn olùpèsè ìfiránṣẹ́ tí a tò."
     },
     ha: {
+      rateUnavailable: "Ba a samun farashin canji na ɗan lokaci don wannan hanya:",
       locale: "en-GB",
       netTitle: "Ƙididdigar tsantsa ta Xaalya",
       refRateLabel: "Farashin musaya na asali:",
@@ -443,11 +497,13 @@
         dDelayed: "Daga baya",
       colAction: "Ainihin Kuɗin da za a tura (Mataki)",
       btnSend: "Tura",
+      pegNotice: "Daidaiton farashi na dindindin da yarjejeniyoyin kuɗin franc CFA suka tabbatar (BCEAO / BEAC): 1 EUR = franc CFA 655.957",
       howWeEstimateLabel: "Yaya muke ƙididdige wannan kimantawa?",
       listenEstimateLabel: "Saurari ƙididdigar tsantsa",
         noCommercialTie: "Xaalya ba ta da wata alaƙar kasuwanci ko haɗin gwiwa da kowane mai ba da sabis na tura kuɗi da aka jera."
     },
     zu: {
+      rateUnavailable: "Izinga lokushintshaniswa alitholakali okwesikhashana kulo mzila:",
       locale: "en-GB",
       netTitle: "Isilinganiso esiphelele se-Xaalya",
       refRateLabel: "Izinga lesithenjwa:",
@@ -467,11 +523,13 @@
         dDelayed: "Kamuva",
       colAction: "Inani Langempela Lokuthumela (Isenzo)",
       btnSend: "Thumela",
+      pegNotice: "Inani elingaguquki eliqinisekiswa yizivumelwano zemali ze-franc CFA (BCEAO / BEAC): 1 EUR = ama-franc CFA angu-655.957",
       howWeEstimateLabel: "Silubala kanjani lolu qagelo?",
       listenEstimateLabel: "Lalela isilinganiso esiphelele",
         noCommercialTie: "I-Xaalya ayinabudlelwano bezohwebo noma ubudlelwano nanoma yimuphi umhlinzeki wokudlulisa imali obaluliwe."
     },
     sn: {
+      rateUnavailable: "Mareti ekuchinjana haawanikwe parizvino panzira iyi:",
       locale: "en-GB",
       netTitle: "Fungidziro yakachena yeXaalya",
       refRateLabel: "Mutengo wekuyera:",
@@ -491,11 +549,13 @@
         dDelayed: "Zvichitevera",
       colAction: "Huwandu Chaihwo Hwekutumira (Chiito)",
       btnSend: "Tumira",
+      pegNotice: "Mutengo wakasimba unovimbiswa nezvibvumirano zvemari zvefranc CFA (BCEAO / BEAC): 1 EUR = 655.957 franc CFA",
       howWeEstimateLabel: "Tinoverenga sei fungidziro iyi?",
       listenEstimateLabel: "Teerera fungidziro yakachena",
         noCommercialTie: "Xaalya haina hukama hwekutengeserana kana kudyidzana nechero chero chipi chezvikamu zvekutumira mari zvakanyorwa."
     },
     ln: {
+      rateUnavailable: "Taux ya mbongo ezali te mpo na sikawa na nzela oyo:",
       locale: "fr-FR",
       netTitle: "Bokaboli ya solo ya Xaalya",
       refRateLabel: "Taux ya référence :",
@@ -515,11 +575,13 @@
         dDelayed: "Na nsima",
       colAction: "Motango ya Solo ya Kotinda (Mosala)",
       btnSend: "Tinda",
+      pegNotice: "Ntalo oyo ebongwanaka te, endimami na boyokani ya mbongo ya franc CFA (BCEAO / BEAC): 1 EUR = 655,957 F CFA",
       howWeEstimateLabel: "Ndenge nini tosalaka calcul oyo?",
       listenEstimateLabel: "Yoká bokaboli ya solo",
         noCommercialTie: "Xaalya ezali na boyokani ya mombongo to ya boyokani te na ba opérateurs nyonso ya botindi oyo batángi."
     },
     wo: {
+      rateUnavailable: "Fees bi amul fi ci saa si ngir yoon wii:",
       locale: "fr-FR",
       netTitle: "Nattub Xaalya bu leer",
       refRateLabel: "Nattub wéccoo :",
@@ -539,12 +601,14 @@
         dDelayed: "Ci gannaaw",
       colAction: "Xaalis Bu Wóor Bu Ñuy Yónnee (Jëf)",
       btnSend: "Yónnee",
+      pegNotice: "Njëg gu dul soppiku, ñu ko wóorale ci déggoo yu xaalisu franc CFA (BCEAO / BEAC): 1 EUR = 655,957 F CFA",
       howWeEstimateLabel: "Naka lanuy limale natt bii?",
       listenEstimateLabel: "Déggal nattu bu leer",
         noCommercialTie: "Xaalya amul benn lëkkaloo walla ànd ak benn opérateur bu ñu lim ci wàllu yónnee xaalis."
     }
 ,
     bm: {
+      rateUnavailable: "Wari falen hakɛ tɛ sɔrɔ sisan nin sira in kama:",
       locale: "fr-FR",
       netTitle: "Xaalya hakɛ sɛbɛnnen",
       refRateLabel: "Sɛbɛnni sɔrɔli :",
@@ -564,6 +628,7 @@
         dDelayed: "Kɔfɛ",
       colAction: "Wari yɛrɛyɛrɛ ka ci (Kɛwale)",
       btnSend: "Ci",
+      pegNotice: "Wari falen hakɛ sabatilen, min lanaya bɛ CFA wari bɛnkansɛbɛnw na (BCEAO / BEAC): 1 EUR = 655,957 F CFA",
       howWeEstimateLabel: "An bɛ hakɛ in jateminɛ cogo di?",
       listenEstimateLabel: "Hakɛ sɛbɛnnen lamɛn",
         noCommercialTie: "Xaalya tɛ jagokɛɲɛ walima jɛɲɔgɔnya kɛ ni wari-tindila si ye minnu tɔgɔ sɛbɛnna yan."
@@ -577,6 +642,14 @@ function extractCurrencyCode(val) {
   const s = String(val || "").trim().toUpperCase();
   const match = s.match(/\b([A-Z]{3})\b/);
   return match ? match[1] : s.slice(0, 3);
+}
+
+// Badge « parité fixe » sous le taux de référence : la parité légale 1 EUR = 655,957 F CFA ne
+// vaut que de l'euro vers le franc CFA (XOF, UEMOA, et XAF, CEMAC).
+function pegNoticeHtml(source, target) {
+  if (source !== "EUR" || (target !== "XOF" && target !== "XAF")) return "";
+  const texte = getRatesI18n().pegNotice || XAALYA_RATES_I18N.en.pegNotice;
+  return `<div class="pt-1"><span class="inline-flex items-center gap-1.5 px-3 py-1 bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 rounded-full text-xs font-medium"><span aria-hidden="true">🛡️</span><span>${texte}</span></span></div>`;
 }
 
 function getRatesI18n() {

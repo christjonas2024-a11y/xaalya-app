@@ -1,0 +1,23 @@
+{
+ "pageName": "Imizila",
+ "cor_intro": "Izimali ezikhokhwayo nezinga lokushintshisana kufakiwe. Inani eliphelele libuyekezwa ngesikhathi sangempela.",
+ "cor_table_title": "Iyiphi inkampani enezinga elingcono?",
+ "cor_th_rank": "Isikhundla",
+ "cor_th_op": "Umhlinzeki",
+ "cor_th_fee": "Izindleko ezilinganisiwe",
+ "cor_th_rate": "Izinga elisetshenzisiwe",
+ "cor_th_recv": "Inani elamukelwe",
+ "cor_context_title": "Okufanele ukwazi ngaphambi kokuthumela",
+ "cor_links_title": "Funda kabanzi",
+ "cor_link1": "Imodeli yethu nokuzimela kwethu",
+ "cor_link2": "Abakhangisi nozakwethu",
+ "cor_link3": "Bona yonke imizila (ikhasi lasekhaya)",
+ "cor_js_title": "Thumela imali {depart} → {arrivee} | Xaalya",
+ "cor_js_h1": "Qhathanisa ukuthunyelwa kwemali kusuka ku-{depart} kuya ku-{arrivee}",
+ "cor_js_sub": "Uma uthumela u-500 {from}, nakhu okwamukelwa umamukeli wakho ngo-{to}.",
+ "cor_js_err": "Iphutha lokulayisha idatha.",
+ "cor_js_vide": "Ayikho idatha yalo mzila.",
+ "cor_js_method": "Uhlu olusekelwe enanini eliphelele elilinganiselwa ukwamukelwa, ngaphandle kwesixhumanisi sokuhweba. Amanani esithenjwa aqoshwe ngomhla ka-{date}.",
+ "cor_js_ctx1": "Umzila {depart} → {arrivee} usetshenziswa ngabahlinzeki abangu-{n}. Inani elilinganiselwe elingcono linikezwa ngu-{op}.",
+ "cor_js_ctx2": "Qaphela izimali ezifihliwe: uma uthumela u-500 {from}, umehluko phakathi komhlinzeki ongcono nombi kakhulu ufika ku-{ecart} {to}. Yingakho kufanele uhlale uqhathanisa inani eliphelele elamukelwayo."
+}

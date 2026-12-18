@@ -1,0 +1,23 @@
+{
+ "pageName": "Banzela",
+ "cor_intro": "Mbongo ya mosala mpe taux ya mbongo ezali kati. Mbongo oyo ekokoma ebongisamaka na ntango wana.",
+ "cor_table_title": "Mopesi-mosala nini azali na taux ya malamu koleka?",
+ "cor_th_rank": "Esika",
+ "cor_th_op": "Mopesi-mosala",
+ "cor_th_fee": "Ntalo oyo ekanisami",
+ "cor_th_rate": "Taux oyo esalelami",
+ "cor_th_recv": "Mbongo oyo ezwami",
+ "cor_context_title": "Oyo osengeli koyeba liboso ya kotinda",
+ "cor_links_title": "Mpo na koyeba mingi",
+ "cor_link1": "Ndenge na biso mpe bonsomi na biso",
+ "cor_link2": "Bato ya piblisite mpe baninga ya mosala",
+ "cor_link3": "Tala banzela nyonso (ebandeli)",
+ "cor_js_title": "Kotinda mbongo {depart} → {arrivee} | Xaalya",
+ "cor_js_h1": "Kokokanisa kotinda mbongo banda {depart} kino {arrivee}",
+ "cor_js_sub": "Mpo na kotinda 500 {from}, tala oyo moto akozwa na {to}.",
+ "cor_js_err": "Libunga na kozwa makambo.",
+ "cor_js_vide": "Makambo ezali te mpo na nzela oyo.",
+ "cor_js_method": "Molongo etongami na mbongo oyo ekanisami ete ekokoma, kozanga lien ya bosangani. Ba taux ya référence ekomamaki na {date}.",
+ "cor_js_ctx1": "Nzela {depart} → {arrivee} esalelamaka na bapesi-mosala {n}. Mbongo ya malamu koleka oyo ekanisami epesami na {op}.",
+ "cor_js_ctx2": "Keba na mbongo ya mosala oyo ebombami: mpo na kotinda 500 {from}, bokeseni kati ya mopesi-mosala ya malamu mpe ya mabe ekomi {ecart} {to}. Yango wana esengeli ntango nyonso kokokanisa mbongo oyo ekokoma solo."
+}

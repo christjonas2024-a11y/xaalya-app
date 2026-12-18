@@ -8,3 +8,129 @@
     font-size: 1.0625rem;
   }
 }
+
+/* Listes déroulantes aux couleurs du site : fond bleu marine, flèche et bordure émeraude. */
+@layer components {
+  select:not([multiple]) {
+    -webkit-appearance: none;
+    appearance: none;
+    color-scheme: dark;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%2334d399' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 7.5l5 5 5-5'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 0.75rem center;
+    background-size: 1.1rem;
+    cursor: pointer;
+  }
+  select:not([multiple]):hover {
+    border-color: theme("colors.emerald.600");
+  }
+  select:not([multiple]):focus {
+    outline: none;
+    border-color: theme("colors.emerald.500");
+    box-shadow: 0 0 0 3px rgb(16 185 129 / 0.3);
+  }
+  select option {
+    background-color: theme("colors.navy.950");
+    color: #ffffff;
+  }
+  select option:checked {
+    background-color: theme("colors.emerald.600");
+    color: #ffffff;
+  }
+  select option:disabled {
+    color: theme("colors.navy.400");
+  }
+}
+
+/* Liste ouverte entièrement aux couleurs du site (Chrome, Edge, Opera récents) : sans cela,
+   le survol et la sélection gardent les couleurs du système d'exploitation. Les autres
+   navigateurs gardent la liste native ci-dessus. */
+@supports (appearance: base-select) {
+  select:not([multiple]),
+  select:not([multiple])::picker(select) {
+    appearance: base-select;
+  }
+  select:not([multiple]) {
+    display: inline-flex;
+    align-items: center;
+  }
+  select:not([multiple])::picker-icon {
+    display: none; /* la flèche émeraude est déjà dessinée en image de fond */
+  }
+  select:not([multiple])::picker(select) {
+    margin-top: 0.25rem;
+    padding: 0.25rem;
+    max-height: min(22rem, 70vh);
+    overflow-y: auto;
+    background-color: theme("colors.navy.950");
+    color: #ffffff;
+    border: 1px solid theme("colors.emerald.600");
+    border-radius: 0.75rem;
+    box-shadow: 0 18px 40px rgb(0 0 0 / 0.45);
+    scrollbar-color: theme("colors.emerald.600") theme("colors.navy.900");
+  }
+  select:not([multiple]) option {
+    padding: 0.5rem 0.75rem;
+    border-radius: 0.5rem;
+    background-color: transparent;
+    color: #ffffff;
+    cursor: pointer;
+  }
+  select:not([multiple]) option::checkmark {
+    color: theme("colors.emerald.400");
+  }
+  select:not([multiple]) option:hover,
+  select:not([multiple]) option:focus-visible {
+    background-color: theme("colors.navy.800");
+    color: theme("colors.emerald.300");
+    outline: none;
+  }
+  select:not([multiple]) option:checked {
+    background-color: theme("colors.emerald.600");
+    color: #ffffff;
+  }
+  select:not([multiple]) option:disabled {
+    color: theme("colors.navy.400");
+    cursor: default;
+  }
+  select:not([multiple]) optgroup {
+    color: theme("colors.emerald.400");
+    font-weight: 700;
+  }
+}
+
+/* La flèche ne doit jamais chevaucher le texte, quelle que soit la marge des classes utilitaires. */
+select:not([multiple]) {
+  padding-right: 2.5rem !important;
+}
+
+/* Mode clair de l'accueil : liste blanche, texte bleu marine, choix en cours en émeraude. */
+body.light-mode select {
+  color-scheme: light;
+}
+body.light-mode select option {
+  background-color: #ffffff;
+  color: theme("colors.navy.950");
+}
+body.light-mode select option:checked {
+  background-color: theme("colors.emerald.600");
+  color: #ffffff;
+}
+
+/* Bande défilante des indices des top corridors (ticker.js) */
+.xaalya-ticker-track {
+  width: max-content;
+  animation: xaalya-ticker 70s linear infinite;
+}
+.xaalya-ticker:hover .xaalya-ticker-track,
+.xaalya-ticker:focus-within .xaalya-ticker-track {
+  animation-play-state: paused;
+}
+@keyframes xaalya-ticker {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .xaalya-ticker-track { animation: none; }
+  .xaalya-ticker-viewport { overflow-x: auto; }
+}

@@ -1,0 +1,23 @@
+{
+ "pageName": "Corridoi",
+ "cor_intro": "Commissioni e tasso di cambio inclusi. Importo netto aggiornato in tempo reale.",
+ "cor_table_title": "Quale operatore offre il tasso migliore?",
+ "cor_th_rank": "Posizione",
+ "cor_th_op": "Operatore",
+ "cor_th_fee": "Costo stimato",
+ "cor_th_rate": "Tasso applicato",
+ "cor_th_recv": "Importo ricevuto",
+ "cor_context_title": "Cosa sapere prima di inviare",
+ "cor_links_title": "Per saperne di più",
+ "cor_link1": "Il nostro modello e la nostra indipendenza",
+ "cor_link2": "Inserzionisti e partner",
+ "cor_link3": "Vedi tutti i corridoi (home)",
+ "cor_js_title": "Inviare denaro {depart} → {arrivee} | Xaalya",
+ "cor_js_h1": "Confronta i trasferimenti di denaro da {depart} a {arrivee}",
+ "cor_js_sub": "Per un invio di 500 {from}, ecco cosa riceve il tuo beneficiario in {to}.",
+ "cor_js_err": "Errore nel caricamento dei dati.",
+ "cor_js_vide": "Nessun dato per questo corridoio.",
+ "cor_js_method": "Classifica basata sull'importo netto ricevuto stimato, senza link di affiliazione. Tassi di riferimento rilevati il {date}.",
+ "cor_js_ctx1": "Il corridoio {depart} → {arrivee} è servito da {n} operatori. Il miglior importo stimato è offerto da {op}.",
+ "cor_js_ctx2": "Attenzione alle commissioni nascoste: su un invio di 500 {from}, la differenza tra il migliore e il peggiore operatore raggiunge {ecart} {to}. Per questo bisogna sempre confrontare l'importo netto ricevuto."
+}

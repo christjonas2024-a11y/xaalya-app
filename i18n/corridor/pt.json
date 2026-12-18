@@ -1,0 +1,23 @@
+{
+ "pageName": "Corredores",
+ "cor_intro": "Comissões e taxa de câmbio incluídas. Montante líquido atualizado em tempo real.",
+ "cor_table_title": "Que operador oferece a melhor taxa?",
+ "cor_th_rank": "Posição",
+ "cor_th_op": "Operador",
+ "cor_th_fee": "Custo estimado",
+ "cor_th_rate": "Taxa aplicada",
+ "cor_th_recv": "Montante recebido",
+ "cor_context_title": "O que saber antes de enviar",
+ "cor_links_title": "Saber mais",
+ "cor_link1": "O nosso modelo e a nossa independência",
+ "cor_link2": "Anunciantes e parceiros",
+ "cor_link3": "Ver todos os corredores (início)",
+ "cor_js_title": "Enviar dinheiro {depart} → {arrivee} | Xaalya",
+ "cor_js_h1": "Comparar transferências de dinheiro de {depart} para {arrivee}",
+ "cor_js_sub": "Para um envio de 500 {from}, eis o que o seu beneficiário recebe em {to}.",
+ "cor_js_err": "Erro ao carregar os dados.",
+ "cor_js_vide": "Sem dados para este corredor.",
+ "cor_js_method": "Classificação baseada no montante líquido recebido estimado, sem ligação de afiliação. Taxas de referência registadas a {date}.",
+ "cor_js_ctx1": "O corredor {depart} → {arrivee} é servido por {n} operadores. O melhor montante estimado é oferecido por {op}.",
+ "cor_js_ctx2": "Atenção às comissões ocultas: num envio de 500 {from}, a diferença entre o melhor e o pior operador chega a {ecart} {to}. Por isso, compare sempre o montante líquido recebido."
+}

@@ -1,0 +1,23 @@
+{
+ "pageName": "Corridors",
+ "cor_intro": "Fees and exchange rate included. Net amount updated in real time.",
+ "cor_table_title": "Which operator offers the best rate?",
+ "cor_th_rank": "Rank",
+ "cor_th_op": "Operator",
+ "cor_th_fee": "Estimated cost",
+ "cor_th_rate": "Applied rate",
+ "cor_th_recv": "Amount received",
+ "cor_context_title": "What to know before sending",
+ "cor_links_title": "Learn more",
+ "cor_link1": "Our model and our independence",
+ "cor_link2": "Advertisers & Partners",
+ "cor_link3": "See all corridors (home)",
+ "cor_js_title": "Send money {depart} → {arrivee} | Xaalya",
+ "cor_js_h1": "Compare money transfers from {depart} to {arrivee}",
+ "cor_js_sub": "For a transfer of 500 {from}, here is what your recipient receives in {to}.",
+ "cor_js_err": "Error loading data.",
+ "cor_js_vide": "No data for this corridor.",
+ "cor_js_method": "Ranking based on the estimated net amount received, with no affiliate link. Reference rates recorded on {date}.",
+ "cor_js_ctx1": "The {depart} → {arrivee} corridor is served by {n} operators. The best estimated amount is offered by {op}.",
+ "cor_js_ctx2": "Beware of hidden fees: on a transfer of 500 {from}, the gap between the best and the worst operator reaches {ecart} {to}. That is why you should always compare the net amount received."
+}
