@@ -223,6 +223,16 @@ body.light-mode #btnToggleVoice {
       </a>
     </div>
 
+    <nav id="main-menu" aria-label="Main menu" class="hidden order-last w-full border-t border-slate-800 md:order-none md:flex md:w-auto md:border-0">
+      <ul class="flex flex-col py-2 text-sm font-semibold text-slate-200 md:flex-row md:items-center md:gap-6 md:py-0">
+        <li><a href="/notre-modele.html" data-i18n="navModel" class="block py-2 md:py-0 hover:text-emerald-400 transition-colors">Our Model</a></li>
+        <li><a href="/store.html" class="block py-2 md:py-0 hover:text-emerald-400 transition-colors">Store</a></li>
+        <li><a href="/XaalyaData.html" class="block py-2 md:py-0 hover:text-emerald-400 transition-colors">XaalyaData</a></li>
+        <li><a href="/partenaires.html" data-i18n="navPartners" class="block py-2 md:py-0 hover:text-emerald-400 transition-colors">Partners</a></li>
+        <li><a href="/transparence.html#faq" data-i18n="navFaq" class="block py-2 md:py-0 hover:text-emerald-400 transition-colors">FAQ</a></li>
+      </ul>
+    </nav>
+
     <div class="flex flex-wrap items-center gap-4 text-xs font-medium">
       <div class="flex items-center text-sm font-semibold text-slate-200">
       <div class="relative">
@@ -248,6 +258,9 @@ body.light-mode #btnToggleVoice {
 </select>
       </div>
       <button id="theme-toggle" class="theme-toggle-btn" title="Toggle display mode"><span id="theme-icon">🌙</span></button>
+        <button id="menu-toggle" type="button" class="md:hidden ml-3 inline-flex h-10 w-10 items-center justify-center rounded-lg border border-slate-800 bg-slate-900 text-slate-200 hover:text-emerald-400 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400" aria-controls="main-menu" aria-expanded="false" aria-label="Menu">
+          <svg aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
       </div>
     </div>
   </div>
@@ -581,7 +594,7 @@ const TRANSLATIONS = {
     thRank: "Rang", thOperator: "Opérateur", thRate: "Taux de change", thFee: "Frais de transfert", thReceived: "Montant reçu", thDelivery: "Délai estimé", thAction: "Action",
     btnSend: "Envoyer ➔", freeFee: "Gratuit", instantDelay: "Instantané", bestRateBadge: "Le Moins Cher",
     footerCopy: "© 2026 Xaalya. Tous droits réservés.", closeBtn: "✕ FERMER", audioSuffix: "le moins cher",
-      navTransparency: "Transparence & Mentions Légales", navPrivacy: "Confidentialité",
+      navTransparency: "Transparence & Mentions Légales", navPrivacy: "Confidentialité", navPartners: "Partenaires",
       howWeCalculateLink: "[Comment calculons-nous cette estimation ?]",
       noOperatorAffiliation: "Xaalya n'a aucun lien commercial ou de partenariat avec aucun des opérateurs de transfert listés.",
       updatedOnLabel: "Actualisé le :"
@@ -596,7 +609,7 @@ const TRANSLATIONS = {
     thRank: "Rank", thOperator: "Operator", thRate: "Exchange Rate", thFee: "Transfer Fee", thReceived: "Amount Received", thDelivery: "Est. Time", thAction: "Action",
     btnSend: "Send ➔", freeFee: "Free", instantDelay: "Instant", bestRateBadge: "Cheapest",
     footerCopy: "© 2026 Xaalya. All rights reserved.", closeBtn: "✕ CLOSE", audioSuffix: "the cheapest",
-      navTransparency: "Transparency & Legal Notice", navPrivacy: "Privacy",
+      navTransparency: "Transparency & Legal Notice", navPrivacy: "Privacy", navPartners: "Partners",
       howWeCalculateLink: "[How do we calculate this estimate?]",
       noOperatorAffiliation: "Xaalya has no commercial relationship or partnership with any of the listed transfer operators.",
       updatedOnLabel: "Updated on:"
@@ -608,7 +621,7 @@ const TRANSLATIONS = {
       updatedOnLabel: "Kubuyekezwe ngomhla:"
     },
   ln: { badgeTitle: "MOPESIPASO YA SOLO", logoSlogan: "Kokokanisa & Kotinda", navAbout: "Makambo", navModel: "Model na Biso", navFaq: "Mituna", navSecurity: "Bokengi", heroTitleTpl: "Ozali kotinda {amount}{symbol} na Afrika. Ndenge nini?", heroSub: "Nzelá 294.", labelSource: "Mbongo:", labelTarget: "Mbongo ya koyamba:", labelAmount: "Motuya:", statusConnected: "Ekitisami", resultsTitle: "Kokokanisa", resultsRank: "Ebongisami", thRank: "Esika", thOperator: "Kompani", thRate: "Motuya", thFee: "Fɔti", thReceived: "Motuya", thDelivery: "Ntango", thAction: "Kosala", btnSend: "Tinda ➔", freeFee: "Efuti te", instantDelay: "Na mbala moko", bestRateBadge: "Ere moke", footerCopy: "© 2026 Xaalya.", closeBtn: "✕ KANGISA", audioSuffix: "ya ntalo moke",
-      navTransparency: "Polele & Maloba ya Mibeko", navPrivacy: "Confidentialité",
+      navTransparency: "Polele & Maloba ya Mibeko", navPrivacy: "Confidentialité", navPartners: "Partenaires",
       howWeCalculateLink: "[Ndenge nini tosalaka bokanisi oyo?]",
       noOperatorAffiliation: "Xaalya ezali na boyokani ya mombongo to ya kosala elongo te na mosali moko te ya kotinda mbongo oyo atángami.",
       updatedOnLabel: "Etiamisami na mokolo ya:"
@@ -680,7 +693,7 @@ const TRANSLATIONS = {
       updatedOnLabel: "An sabunta a ranar:"
     },
   wo: { badgeTitle: "COMPARATEUR GRATUIT & INDÉPENDANT", logoSlogan: "Comparez & Transférez", navAbout: "Ci xaalya", navModel: "Sunu Modele", navFaq: "Laaj", navSecurity: "Kaaraange", heroTitleTpl: "Dga yónnee {amount}{symbol} ci Afrik. Ñata mooy?", heroSub: "294 yooni xalis.", labelSource: "Xalis bu yónnee:", labelTarget: "Xalis bu jot:", labelAmount: "Lùn:", statusConnected: "Nattal", resultsTitle: "Nattukaay", resultsRank: "Kañ ci ki gën a yomb", thRank: "Palaas", thOperator: "Liggéeykat", thRate: "Njégat Wéccu", thFee: "Faytu Yónnee", thReceived: "Lùn Jot", thDelivery: "Waxtu", thAction: "Jëf", btnSend: "Yónnee ➔", freeFee: "Amul fay", instantDelay: "Sogal", bestRateBadge: "Ki gën a yomb", footerCopy: "© 2026 Xaalya.", closeBtn: "✕ TEJ", audioSuffix: "móo gën a yomb",
-      navTransparency: "Leer ak Yoonu Téere", navPrivacy: "Confidentialité",
+      navTransparency: "Leer ak Yoonu Téere", navPrivacy: "Confidentialité", navPartners: "Partenaires",
       howWeCalculateLink: "[Naka lanuy waññee lim bii?]",
       noOperatorAffiliation: "Xaalya amul benn lëkkaloo walla ànd liggéey ak benn ci ñi ñu lim ci ñiy yónnee xaalis.",
       updatedOnLabel: "Yeesal nañu ko ci:"
@@ -714,7 +727,7 @@ const TRANSLATIONS = {
     footerCopy: "© 2026 Xaalya.",
     closeBtn: "✕ TUGU",
     audioSuffix: "nɔgɔmanba",
-      navTransparency: "Ukungafihli Nezaziso Zomthetho", navPrivacy: "Confidentialité",
+      navTransparency: "Ukungafihli Nezaziso Zomthetho", navPrivacy: "Confidentialité", navPartners: "Partenaires",
       howWeCalculateLink: "[Sikubala kanjani lesi silinganiso?]",
       noOperatorAffiliation: "I-Xaalya ayinabudlelwane bezentengiso noma ubambiswano nanoma yiziphi izinkampani zokudlulisa imali ezibalwe lapha.",
       updatedOnLabel: "A kɛra kura ye:"
@@ -748,7 +761,7 @@ function setLanguage(lang, save) {
   const pageTrad = TRANSLATIONS[lang] || TRANSLATIONS['en'];
   
   // 2. Fusion sécurisée sans écrasement
-  const trad = Object.assign({}, modelTrad, pageTrad);
+  const trad = Object.assign({}, TRANSLATIONS['en'], modelTrad, pageTrad);
 
   // 3. Application des clés de traduction
   document.querySelectorAll('[data-i18n]').forEach(function(el) {
@@ -1206,6 +1219,7 @@ setTimeout(xaalyaEnsureCurrenciesReady, 150);
 })();
 </script>
 
+<script src="/menu.js" defer></script>
 <script src="/back-to-top.js" defer></script>
 </body>
 </html>
