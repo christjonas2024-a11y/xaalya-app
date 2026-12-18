@@ -139,7 +139,20 @@
         </div>
       </div>
     `;
-    ensureDiasporaProsBelowTopCorridors();
+  }
+
+  // Taux introuvable : on n'affiche aucun montant plutôt qu'un montant faux.
+  function renderRateUnavailable(container, source, target) {
+    window.__XAALYA_LAST_RENDER_ARGS__ = null;
+    const i18n = getRatesI18n();
+    const message = i18n.rateUnavailable || XAALYA_RATES_I18N.en.rateUnavailable;
+    const detachedHost = document.getElementById("xaalya-result-detached-host");
+    if (detachedHost) detachedHost.innerHTML = "";
+    container.innerHTML = `
+      <div role="status" class="bg-slate-900/90 border border-amber-500/40 rounded-2xl p-6 text-center text-sm text-amber-300">
+        ${message} <span class="font-mono">${source} → ${target}</span>
+      </div>
+    `;
   }
 
   
@@ -166,7 +179,8 @@
       btnSend: "Envoyer",
       howWeEstimateLabel: "Comment calculons-nous cette estimation ?",
       listenEstimateLabel: "Écouter l'estimation nette",
-        noCommercialTie: "Xaalya n'a aucun lien commercial ou de partenariat avec aucun des opérateurs de transfert listés."
+        noCommercialTie: "Xaalya n'a aucun lien commercial ou de partenariat avec aucun des opérateurs de transfert listés.",
+        rateUnavailable: "Taux de change momentanément indisponible pour ce corridor :"
     },
     en: {
       locale: "en-GB",
@@ -190,7 +204,8 @@
       btnSend: "Send",
       howWeEstimateLabel: "How do we calculate this estimate?",
       listenEstimateLabel: "Listen to net estimate",
-        noCommercialTie: "Xaalya has no commercial or partnership ties with any of the listed transfer operators."
+        noCommercialTie: "Xaalya has no commercial or partnership ties with any of the listed transfer operators.",
+        rateUnavailable: "Exchange rate temporarily unavailable for this corridor:"
     },
     es: {
       locale: "es-ES",
@@ -598,7 +613,8 @@ function getRatesI18n() {
     }
   }
 
-  return fallbackPairs[`${src}->${tgt}`] || 1;
+  // Seules les parités fixes du franc CFA sont sûres sans données ; sinon, pas de taux.
+  return fallbackPairs[`${src}->${tgt}`] || null;
 }
 if (typeof window !== "undefined") {
   window.computeCompositeRate = computeCompositeRate;
@@ -644,6 +660,44 @@ function estimateChowLinNetForProfile(profile, amount, refRate, corridorKey, rat
   };
 }
 
+  // Une seule requête partagée, même si plusieurs calculs démarrent en même temps.
+  let ratesRequest = null;
+  function loadRatesData() {
+    if (window.__XAALYA_RATES_CACHE__) return Promise.resolve(window.__XAALYA_RATES_CACHE__);
+    if (!ratesRequest) {
+      ratesRequest = fetch(`rates.json?day=${getDailyMidnightGmtStamp().slice(0, 10)}`, { cache: "no-store" })
+        .then((res) => (res.ok ? res.json() : null))
+        .then((data) => {
+          if (data) window.__XAALYA_RATES_CACHE__ = data;
+          return data;
+        })
+        .catch(() => null)
+        .finally(() => {
+          ratesRequest = null;
+        });
+    }
+    return ratesRequest;
+  }
+
+  // Calcul pur : réutilisé par l'accueil, la page corridor et les tests.
+  function computeEstimates({ source, target, amount, ratesData }) {
+    const refRate = computeCompositeRate(source, target, ratesData);
+    if (typeof refRate !== "number" || !Number.isFinite(refRate) || refRate <= 0) return null;
+
+    const corridorKey = `${source}->${target}`;
+    const daySeed = Math.floor(Date.now() / 86400000);
+    const estimates = OPERATOR_PROFILES
+      .map((p) => estimateChowLinNetForProfile(p, amount, refRate, corridorKey, ratesData, daySeed))
+      .sort((a, b) => {
+        if (a.profile.neutralBenchmark !== b.profile.neutralBenchmark) {
+          return a.profile.neutralBenchmark ? 1 : -1;
+        }
+        return b.netCentral - a.netCentral;
+      });
+    const best = estimates.find((e) => !e.profile.neutralBenchmark) || estimates[0];
+    return { corridorKey, refRate, estimates, best };
+  }
+
 async function runXaalyaModel() {
     const srcEl = document.getElementById("sourceCurrency");
     const tgtEl = document.getElementById("targetCurrency");
@@ -654,24 +708,10 @@ async function runXaalyaModel() {
     const source = extractCurrencyCode(srcEl?.value || "EUR") || "EUR";
     const target = extractCurrencyCode(tgtEl?.value || "XOF") || "XOF";
     const amount = Math.max(1, Number(amtEl?.value || 300));
-    const corridorKey = `${source}->${target}`;
 
-    let ratesData = window.__XAALYA_RATES_CACHE__ || null;
-    if (!ratesData) {
-      try {
-        const res = await fetch(`rates.json?day=${getDailyMidnightGmtStamp().slice(0, 10)}`, { cache: "no-store" });
-        if (res.ok) {
-          ratesData = await res.json();
-          window.__XAALYA_RATES_CACHE__ = ratesData;
-        }
-      } catch (_) {
-        // Repli silencieux sur les valeurs de référence locales
-      }
-    }
-
-    const refRate = computeCompositeRate(source, target, ratesData);
+    const ratesData = await loadRatesData();
+    const model = computeEstimates({ source, target, amount, ratesData });
     const midnightStamp = getDailyMidnightGmtStamp();
-    const daySeed = Math.floor(Date.now() / 86400000);
 
     const prevStamp = window.__XAALYA_LAST_MIDNIGHT_STAMP__ || "";
     const isNewDailyStamp = prevStamp !== midnightStamp;
@@ -679,26 +719,29 @@ async function runXaalyaModel() {
       window.__XAALYA_LAST_MIDNIGHT_STAMP__ = midnightStamp;
     }
 
-    const estimates = OPERATOR_PROFILES
-      .map((p) => estimateChowLinNetForProfile(p, amount, refRate, corridorKey, ratesData, daySeed))
-      .sort((a, b) => {
-        if (a.profile.neutralBenchmark !== b.profile.neutralBenchmark) {
-          return a.profile.neutralBenchmark ? 1 : -1;
-        }
-        return b.netCentral - a.netCentral;
-      });
-
-    const best = estimates.find((e) => !e.profile.neutralBenchmark) || estimates[0];
-
     const lastUpdatedEl = document.getElementById("lastUpdatedInfo");
     if (lastUpdatedEl && isNewDailyStamp) {
       const selLang = document.getElementById("language-select");
       const rawLang = (selLang && selLang.value) || localStorage.getItem("xaalya-lang") || document.documentElement.lang || "en";
       const langCode = String(rawLang).toLowerCase().slice(0, 2);
       const majDict = {"fr":"Actualisé le :","en":"Updated on:","zu":"Kubuyekezwe ngomhla:","ln":"Etiamisami na mokolo ya:","sn":"Yavandudzwa musi wa:","de":"Aktualisiert am:","ar":"محدّث بتاريخ:","pt":"Atualizado em:","es":"Actualizado el:","zh":"更新日期：","it":"Aggiornato il:","sw":"Imesasishwa tarehe:","am":"የተሻሻለበት ቀን፡","yo":"A ṣe àtúnṣe rẹ̀ ní:","ha":"An sabunta a ranar:","wo":"Yeesal nañu ko ci:","bm":"A kɛra kura ye:"};
-      const datePart = String(midnightStamp || "").split(" ")[0] || new Date().toLocaleDateString("en-GB");
+      const isoDay = String(midnightStamp || "").split(" ")[0];
+      const datePart = /^\d{4}-\d{2}-\d{2}$/.test(isoDay)
+        ? isoDay.split("-").reverse().join("/")
+        : new Date().toLocaleDateString("en-GB");
       lastUpdatedEl.textContent = (majDict[langCode] || majDict.en) + " " + datePart;
     }
+
+    if (!model) {
+      ["sim-net-display", "sim-range-watermark", "sim-rate-display"].forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = "—";
+      });
+      renderRateUnavailable(container, source, target);
+      return;
+    }
+    const { corridorKey, refRate, estimates, best } = model;
+
     const simNetEl = document.getElementById("sim-net-display");
     if (simNetEl) simNetEl.textContent = formatMoney(best.netCentral, target);
     const simRangeEl = document.getElementById("sim-range-watermark");
@@ -753,7 +796,23 @@ async function runXaalyaModel() {
   } else {
     bindTopCorridors();
   }
-  window.XaalyaModel = { run: runXaalyaModel, profiles: OPERATOR_PROFILES, bindCorridors: bindTopCorridors };
+  window.XaalyaModel = {
+    run: runXaalyaModel,
+    profiles: OPERATOR_PROFILES,
+    bindCorridors: bindTopCorridors,
+    loadRates: loadRatesData,
+    computeRate: computeCompositeRate,
+    computeEstimates,
+    formatMoney
+  };
+
+  // Relance l'affichage du dernier résultat dans la nouvelle langue.
+  window.xaalyaRefreshRatesI18n = function xaalyaRefreshRatesI18n() {
+    const last = window.__XAALYA_LAST_RENDER_ARGS__;
+    if (last && last.container && last.payload) {
+      renderOrderedSections(last.container, last.payload);
+    }
+  };
 })();
 
 function attachChowLinEstimates(offers, { source, target, amount, liveRefRate = null, ratesData = null } = {}) {
@@ -775,13 +834,6 @@ function attachChowLinEstimates(offers, { source, target, amount, liveRefRate = 
   });
 }
 
-
-window.xaalyaRefreshRatesI18n = function xaalyaRefreshRatesI18n() {
-  const last = window.__XAALYA_LAST_RENDER_ARGS__;
-  if (last && last.container && last.payload && typeof renderOrderedSections === "function") {
-    renderOrderedSections(last.container, last.payload);
-  }
-};
 
 function syncXaalyaAudioButtonLabel() {
   const el = document.getElementById("xaalya-net-audio-label");
