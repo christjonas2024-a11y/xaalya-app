@@ -274,6 +274,10 @@
           .replace(/"/g, "&quot;");
       }
 
+      // Liens « Accéder à la solution » suspendus en attendant des pages de solution réelles :
+      // les boutons pointent vers « # ». Repasser à false pour rétablir les vraies adresses.
+      const LIENS_SOLUTIONS_SUSPENDUS = true;
+
       function renderCards() {
         const corridor = corridorSelect.value;
         const query = searchInput.value;
@@ -349,9 +353,8 @@
                           `).join("")}</div>
                         </div>`
                       : `<a
-                          href="${escapeHtml(item.resolvedUrl)}"
-                          target="_blank"
-                          rel="noopener noreferrer"
+                          href="${LIENS_SOLUTIONS_SUSPENDUS ? "#" : escapeHtml(item.resolvedUrl)}"
+                          ${LIENS_SOLUTIONS_SUSPENDUS ? "" : 'target="_blank" rel="noopener noreferrer"'}
                           data-item-id="${escapeHtml(item.id)}"
                           class="store-outbound-link block w-full text-center bg-emerald-500 hover:bg-emerald-400 text-navy-950 font-semibold text-sm py-2.5 px-4 rounded-lg transition"
                         >
