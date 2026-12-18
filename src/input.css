@@ -1,3 +1,10 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+/* Texte courant sans classe de taille : même taille que text-base. */
+@layer base {
+  body {
+    font-size: 1.0625rem;
+  }
+}

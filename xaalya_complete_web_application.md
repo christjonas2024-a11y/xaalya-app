@@ -161,7 +161,7 @@ body.light-mode input, body.light-mode select { background-color: #f1f5f9 !impor
     <div class="space-y-4 text-sm text-slate-300 leading-relaxed">
       <p data-i18n="modelLead">Xaalya compares money transfer operators on the only criterion that matters to the recipient: the net amount received, fees and exchange rate included. For that ranking to have value, it must be neutral.</p>
       <h3 class="font-semibold text-emerald-400 text-base" data-i18n="modelS1T">1. Our model, in one sentence</h3>
-      <p data-i18n="modelS1D">Xaalya is funded by the advertising of financial advertisers — banks, insurers, savings fintechs, real estate players — and never by money transfer operators.</p>
+      <p data-i18n="modelS1D">Xaalya is funded by the advertising of financial advertisers (banks, insurers, savings fintechs, real estate players) and never by money transfer operators.</p>
       <h3 class="font-semibold text-emerald-400 text-base" data-i18n="modelS2T">2. What we do not do</h3>
       <ul class="list-disc pl-5 space-y-1">
         <li data-i18n="modelRef1">We receive no affiliate commission from operators.</li>
@@ -196,7 +196,7 @@ body.light-mode input, body.light-mode select { background-color: #f1f5f9 !impor
 <div id="modal-security" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
   <div class="bg-slate-900 border border-slate-700 text-slate-100 rounded-xl p-6 w-full max-w-2xl max-h-[85vh] overflow-y-auto shadow-2xl relative">
     <button onclick="closeModal('modal-security')" data-i18n="closeBtn" class="absolute top-4 right-4 text-slate-400 hover:text-white text-sm font-semibold flex items-center gap-1 bg-slate-800 px-3 py-1.5 rounded-lg border border-slate-700 transition">✕ CLOSE</button>
-    <h2 data-i18n="secTitle" class="text-2xl font-bold mb-4 text-emerald-400 border-b border-slate-800 pb-2">Security, Privacy and Data — The Zero Trace Policy</h2>
+    <h2 data-i18n="secTitle" class="text-2xl font-bold mb-4 text-emerald-400 border-b border-slate-800 pb-2">Security, Privacy and Data: The Zero Trace Policy</h2>
     <div class="space-y-4 text-sm text-slate-300 leading-relaxed">
       <p data-i18n="secIntro">Protecting your privacy is at the heart of Xaalya’s architecture. Because your financial data is nobody’s business but your own:</p>
       <h3 class="font-semibold text-emerald-400 text-base" data-i18n="secH1">1. No bank details collected</h3>
@@ -253,7 +253,7 @@ const TRANSLATIONS = {
     aboutLinkModel: "Envie de comprendre notre éthique ? Découvrez en détail notre modèle et notre indépendance ➔",
     modelTitle: "Notre modèle et notre indépendance",
     modelLead: "Xaalya compare les opérateurs de transfert d'argent sur le seul critère qui compte pour le bénéficiaire : le montant net reçu, frais et taux de change inclus.",
-    modelS1T: "1. Notre modèle, en un phrase", modelS1D: "Xaalya est financé par la publicité d'annonceurs financiers — banques, assureurs, fintechs d'épargne, acteurs de l'immobilier — et jamais par les opérateurs de transfert d'argent.",
+    modelS1T: "1. Notre modèle, en un phrase", modelS1D: "Xaalya est financé par la publicité d'annonceurs financiers (banques, assureurs, fintechs d'épargne, acteurs de l'immobilier) et jamais par les opérateurs de transfert d'argent.",
     modelS2T: "2. Ce que nous ne faisons pas",
     modelRef1: "Nous ne percevons aucune commission d'affiliation des opérateurs.",
     modelRef2: "Nous n'acceptons aucune publicité d'un opérateur de transfert d'argent.",
@@ -292,7 +292,7 @@ const TRANSLATIONS = {
     aboutLinkModel: "Want to understand our ethics? Find out more about our model and our independence ➔",
     modelTitle: "Our model and our independence",
     modelLead: "Xaalya compares money transfer operators on the only criterion that matters to the recipient: the net amount received, fees and exchange rate included.",
-    modelS1T: "1. Our model, in one sentence", modelS1D: "Xaalya is funded by the advertising of financial advertisers — banks, insurers, savings fintechs, real estate players — and never by money transfer operators.",
+    modelS1T: "1. Our model, in one sentence", modelS1D: "Xaalya is funded by the advertising of financial advertisers (banks, insurers, savings fintechs, real estate players) and never by money transfer operators.",
     modelS2T: "2. What we do not do",
     modelRef1: "We receive no affiliate commission from operators.",
     modelRef2: "We accept no advertising from a money transfer operator.",
@@ -307,7 +307,7 @@ const TRANSLATIONS = {
     faqQ4: "4. Do I need to create an account to use the comparison tool?", faqA4: "No. Xaalya operates completely anonymously; no registration or account creation is required.",
     faqQ5: "5. How does Xaalya determine its rates on a daily basis?", faqA5: "Fee schedules and exchange rates are collected daily directly from official sources.",
     faqQ6: "6. How does Xaalya make money if it has no affiliation with operators?", faqA6: "Xaalya categorically refuses any affiliate commissions or advertising partnerships with money transfer operators.",
-    secTitle: "Security, Privacy and Data — The Zero Trace Policy",
+    secTitle: "Security, Privacy and Data: The Zero Trace Policy",
     secIntro: "Protecting your privacy is at the heart of Xaalya’s architecture ('Zero Trace'):",
     secH1: "1. No bank details collected", secP1: "We do not store any credit card information or login details, and we do not process any transactions.",
     secH2: "2. Complete anonymity", secP2: "No email capture or account creation forms are required. Preferences stored locally.",

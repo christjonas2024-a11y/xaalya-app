@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Advertisers & Partners — Xaalya</title>
+  <title>Advertisers & Partners | Xaalya</title>
   <meta name="description" content="Reach the African diaspora that compares before sending. Sponsorship, aggregated data and studies. Xaalya is funded by advertising, never by operators.">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://xaalya.com/partenaires">
@@ -20,7 +20,7 @@
 <body class="bg-slate-950 text-slate-100 min-h-screen font-sans antialiased">
 
   <header class="border-b border-slate-800/80 bg-slate-950/80 backdrop-blur sticky top-0 z-50">
-    <div class="max-w-4xl mx-auto px-4 py-3 flex items-center justify-between">
+    <div class="w-full mx-auto px-4 sm:px-8 lg:px-12 py-3 flex items-center justify-between">
       <a href="/" class="flex items-center gap-3">
         <div class="w-8 h-8 rounded-full overflow-hidden border border-emerald-500/40 bg-slate-900 flex items-center justify-center">
           <img src="assets/logo.png" alt="Xaalya" class="w-full h-full object-cover">
@@ -31,7 +31,7 @@
     </div>
   </header>
 
-  <main class="max-w-4xl mx-auto px-4 py-12 space-y-16">
+  <main class="w-full mx-auto px-4 sm:px-8 lg:px-12 py-12 space-y-16">
 
     <!-- EN-TÊTE -->
     <section class="text-center space-y-4">
@@ -137,7 +137,7 @@
         </button>
       </form>
       
-      <p data-i18n="pub_form_rgpd" class="text-[10px] text-slate-500 text-center leading-relaxed">
+      <p data-i18n="pub_form_rgpd" class="text-2xs text-slate-500 text-center leading-relaxed">
         Your data is used only to respond to your request. No data is sold. 
         This form is secured by FormSubmit.
       </p>
@@ -145,8 +145,17 @@
 
   </main>
 
-  <footer class="border-t border-slate-800/80 bg-slate-950 py-8 text-center text-xs text-slate-500">
-    <p>© 2026 Xaalya. <a href="/notre-modele" data-i18n="pub_footer_model" class="text-emerald-400 hover:underline">Our model and our independence</a></p>
+  <footer class="border-t border-slate-800/80 bg-slate-950 py-6 text-sm text-slate-400">
+    <div class="w-full mx-auto px-4 sm:px-8 lg:px-12 flex flex-col sm:flex-row items-center justify-between gap-3">
+      <p>© 2026 Xaalya. All rights reserved.</p>
+      <nav aria-label="Legal information" class="flex flex-wrap items-center justify-center gap-x-3 gap-y-1">
+        <a href="/notre-modele.html" data-i18n="pub_footer_model" class="text-slate-300 hover:text-emerald-400 transition-colors">Our model and our independence</a>
+        <span aria-hidden="true" class="text-slate-600">|</span>
+        <a href="/transparence.html" class="text-slate-300 hover:text-emerald-400 transition-colors">Transparency &amp; legal notice</a>
+        <span aria-hidden="true" class="text-slate-600">|</span>
+        <a href="/confidentialite.html" class="text-slate-300 hover:text-emerald-400 transition-colors">Privacy</a>
+      </nav>
+    </div>
   </footer>
 
   <script src="/i18n.js"></script>
@@ -155,5 +164,6 @@
       await detecterLangueParDefaut();
     });
   </script>
+<script src="/back-to-top.js" defer></script>
 </body>
 </html>

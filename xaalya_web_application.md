@@ -1,13 +1,13 @@
 ```
   <h3 class="font-semibold text-emerald-400 text-base mt-4" data-i18n="modelS1T">1. Notre modèle, en une phrase</h3>
-  <p data-i18n="modelS1D">Xaalya est financé par la publicité d’annonceurs du secteur financier — banques, assureurs, fintechs d’épargne, acteurs de l’immobilier — et jamais par les opérateurs de transfert d’argent.</p>
+  <p data-i18n="modelS1D">Xaalya est financé par la publicité d’annonceurs du secteur financier (banques, assureurs, fintechs d’épargne, acteurs de l’immobilier) et jamais par les opérateurs de transfert d’argent.</p>
   <p data-i18n="modelS1Sub">Ces publicités sont clairement identifiées comme « Partenaire », dans la newsletter et sur le site. Elles ne financent pas le classement : elles financent le temps consacré à la recherche, à la collecte des taux et à la rédaction des comparatifs.</p>
 
   <h3 class="font-semibold text-emerald-400 text-base mt-4" data-i18n="modelS2T">2. Ce que nous ne faisons pas</h3>
   <p data-i18n="modelS2Sub" class="italic text-slate-400">Cette section est la plus importante. Elle énumère les pratiques que nous nous interdisons et qui sont courantes dans le secteur des comparateurs.</p>
   <ul class="list-disc pl-5 space-y-2">
     <li data-i18n="modelRef1"><strong class="text-white">Nous ne percevons aucune commission d’affiliation</strong> de la part des opérateurs. Aucun clic sortant, aucune ouverture de compte, aucune transaction ne nous rapporte le moindre centime de la part d’un opérateur de transfert d’argent.</li>
-    <li data-i18n="modelRef2"><strong class="text-white">Nous n’acceptons aucune publicité</strong> de la part d’un opérateur de transfert d’argent. Ni bannière, ni parrainage, ni mention — quel que soit le montant proposé.</li>
+    <li data-i18n="modelRef2"><strong class="text-white">Nous n’acceptons aucune publicité</strong> de la part d’un opérateur de transfert d’argent. Ni bannière, ni parrainage, ni mention, quel que soit le montant proposé.</li>
     <li data-i18n="modelRef3"><strong class="text-white">Nous ne vendons aucune place</strong> dans aucun classement. Le classement par défaut est généré par ordre décroissant du montant net reçu. Aucun accord commercial ne peut le modifier.</li>
     <li data-i18n="modelRef4"><strong class="text-white">Nous ne monétisons pas les données personnelles</strong> de nos lecteurs. Aucune adresse e-mail n’est requise pour utiliser le comparateur. Aucun outil de suivi n’est installé sur ce site.</li>
     <li data-i18n="modelRef5"><strong class="text-white">Nous ne dissimulons pas les marges de change</strong> derrière des « frais 0 ». Notre méthode inclut la marge de change dans le coût total, et nous l’expliquons.</li>

@@ -1,4 +1,4 @@
-/* scripts/check-syntax.js — Verification reutilisable de syntaxe et d'integrite */
+/* scripts/check-syntax.js : Verification reutilisable de syntaxe et d'integrite */
 const fs = require("fs");
 const path = require("path");
 const vm = require("vm");

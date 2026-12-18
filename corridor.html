@@ -19,7 +19,7 @@
 <body class="bg-slate-950 text-slate-100 min-h-screen font-sans antialiased">
 
   <header class="border-b border-slate-800/80 bg-slate-950/80 backdrop-blur sticky top-0 z-50">
-    <div class="max-w-4xl mx-auto px-4 py-3 flex items-center justify-between">
+    <div class="w-full mx-auto px-4 sm:px-8 lg:px-12 py-3 flex items-center justify-between">
       <a href="/" class="flex items-center gap-3">
         <div class="w-8 h-8 rounded-full overflow-hidden border border-emerald-500/40 bg-slate-900 flex items-center justify-center">
           <img src="assets/logo.png" alt="Xaalya" class="w-full h-full object-cover">
@@ -30,7 +30,7 @@
     </div>
   </header>
 
-  <main class="max-w-4xl mx-auto px-4 py-10 space-y-10 w-full flex-grow">
+  <main class="w-full mx-auto px-4 sm:px-8 lg:px-12 py-10 space-y-10 flex-grow">
 
     <!-- EN-TÊTE CORRIDOR DYNAMIQUE -->
     <section class="text-center space-y-3">
@@ -87,8 +87,15 @@
 
   </main>
 
-  <footer class="border-t border-slate-800/80 bg-slate-950 py-8 text-center text-xs text-slate-500">
-    <p>© 2026 Xaalya. <a href="/notre-modele" data-i18n="cor_footer_model" class="text-emerald-400 hover:underline">Notre modèle et notre indépendance</a></p>
+  <footer class="border-t border-slate-800/80 bg-slate-950 py-6 text-sm text-slate-400">
+    <div class="w-full mx-auto px-4 sm:px-8 lg:px-12 flex flex-col sm:flex-row items-center justify-between gap-3">
+      <p>© 2026 Xaalya. Tous droits réservés.</p>
+      <nav aria-label="Informations légales" class="flex flex-wrap items-center justify-center gap-x-3 gap-y-1">
+        <a href="/transparence.html" class="text-slate-300 hover:text-emerald-400 transition-colors">Transparence &amp; mentions légales</a>
+        <span aria-hidden="true" class="text-slate-600">|</span>
+        <a href="/confidentialite.html" class="text-slate-300 hover:text-emerald-400 transition-colors">Confidentialité</a>
+      </nav>
+    </div>
   </footer>
 
   <script src="/i18n.js"></script>
@@ -175,7 +182,7 @@
       document.getElementById('page-table-body').replaceChildren(...lignes);
 
       // 5. Mettre à jour la méthodologie et le contexte
-      const dateMaj = ratesData.updatedAt ? new Date(ratesData.updatedAt).toLocaleDateString('fr-FR') : '—';
+      const dateMaj = ratesData.updatedAt ? new Date(ratesData.updatedAt).toLocaleDateString('fr-FR') : '-';
       document.getElementById('page-method').textContent = `Classement établi sur le montant net reçu estimé, sans lien d'affiliation. Taux de référence relevés le ${dateMaj}.`;
 
       const meilleur = offres[0];
@@ -197,5 +204,6 @@
       }
     });
   </script>
+<script src="/back-to-top.js" defer></script>
 </body>
 </html>

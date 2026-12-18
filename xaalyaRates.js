@@ -1,4 +1,4 @@
-/* xaalyaRates.js — Modèle net journalier (00:00 GMT), taux croisés rates.json & 5 colonnes */
+/* xaalyaRates.js : Modèle net journalier (00:00 GMT), taux croisés rates.json & 5 colonnes */
 (function () {
   const FIXED_CFA_PER_EUR = 655.957;
 
@@ -44,27 +44,27 @@
 
     const netDisplay = bestNonNeutral
       ? formatMoney(bestNonNeutral.netCentral, target)
-      : "—";
+      : "-";
 
     const rowsHtml = list.length
         ? list.map((item) => {
             const entries = getDeliveryByProfile(item.profile);
             const modesCell = entries.length
-              ? entries.map((e) => `<div class="text-[11px] sm:text-xs text-slate-200 leading-snug">${e.mode}</div>`).join("")
-              : '<span class="text-xs text-slate-500">—</span>';
+              ? entries.map((e) => `<div class="text-xs sm:text-xs text-slate-200 leading-snug">${e.mode}</div>`).join("")
+              : '<span class="text-xs text-slate-500">-</span>';
             const delaisCell = entries.length
-              ? entries.map((e) => `<div class="text-[11px] sm:text-xs text-slate-300 leading-snug">${e.delai}</div>`).join("")
-              : '<span class="text-xs text-slate-500">—</span>';
+              ? entries.map((e) => `<div class="text-xs sm:text-xs text-slate-300 leading-snug">${e.delai}</div>`).join("")
+              : '<span class="text-xs text-slate-500">-</span>';
             return `
             <tr class="${item.profile && item.profile.neutralBenchmark ? "bg-slate-950/50 text-slate-300" : "hover:bg-slate-950/60 text-white"}">
               <td class="py-2.5 px-1.5 sm:px-3 font-semibold leading-tight">${item.profile ? item.profile.name : ""}</td>
-              <td class="py-2.5 px-1.5 sm:px-3 font-mono text-[10px] sm:text-xs text-slate-300 leading-tight">${formatMoney(item.netMin, target)} – ${formatMoney(item.netMax, target)}</td>
-              <td class="py-2.5 px-1.5 sm:px-3 font-mono text-[10px] sm:text-xs text-slate-300 whitespace-nowrap">${item.effectiveCostPct} %</td>
+              <td class="py-2.5 px-1.5 sm:px-3 font-mono text-2xs sm:text-xs text-slate-300 leading-tight">${formatMoney(item.netMin, target)} – ${formatMoney(item.netMax, target)}</td>
+              <td class="py-2.5 px-1.5 sm:px-3 font-mono text-2xs sm:text-xs text-slate-300 whitespace-nowrap">${item.effectiveCostPct} %</td>
               <td class="py-2.5 px-1.5 sm:px-3 font-bold text-emerald-400 whitespace-nowrap">${formatMoney(item.netCentral, target)}</td>
               <td class="py-2.5 px-1.5 sm:px-3">${modesCell}</td>
               <td class="py-2.5 px-1.5 sm:px-3">${delaisCell}</td>
               <td class="py-2.5 px-1.5 sm:px-3 text-right whitespace-nowrap">
-                <a href="${item.profile ? item.profile.url : "#"}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center px-2 sm:px-3 py-1 sm:py-1.5 rounded-lg text-[10px] sm:text-xs font-semibold bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-400 border border-emerald-500/30 transition">
+                <a href="${item.profile ? item.profile.url : "#"}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center px-2 sm:px-3 py-1 sm:py-1.5 rounded-lg text-2xs sm:text-xs font-semibold bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-400 border border-emerald-500/30 transition">
                   ${getRatesI18n().btnSend}
                 </a>
               </td>
@@ -116,9 +116,9 @@
             <h3 class="text-xs sm:text-sm font-bold uppercase tracking-wider text-slate-200">${getRatesI18n().topOpsTitle}</h3>
           </div>
           <div class="overflow-x-auto -mx-1 sm:mx-0">
-            <table class="w-full text-left border-collapse text-[11px] sm:text-sm">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm">
               <thead>
-                <tr class="border-b border-slate-800 text-slate-400 text-[10px] sm:text-xs uppercase">
+                <tr class="border-b border-slate-800 text-slate-400 text-2xs sm:text-xs uppercase">
                   <th class="py-2 px-1.5 sm:px-3">${getRatesI18n().colOperator}</th>
                   <th class="py-2 px-1.5 sm:px-3">${getRatesI18n().colRange}</th>
                   <th class="py-2 px-1.5 sm:px-3">${getRatesI18n().colCost}</th>
@@ -542,7 +542,8 @@
       howWeEstimateLabel: "Naka lanuy limale natt bii?",
       listenEstimateLabel: "Déggal nattu bu leer",
         noCommercialTie: "Xaalya amul benn lëkkaloo walla ànd ak benn opérateur bu ñu lim ci wàllu yónnee xaalis."
-    },
+    }
+,
     bm: {
       locale: "fr-FR",
       netTitle: "Xaalya hakɛ sɛbɛnnen",
@@ -636,7 +637,7 @@ function formatMoney(val, currency) {
     return window.formatMoney(val, currency);
   }
   const num = Number(val);
-  if (!Number.isFinite(num)) return "—";
+  if (!Number.isFinite(num)) return "-";
   const loc = (typeof getRatesI18n === "function" && getRatesI18n().locale) || "fr-FR";
   const formatted = num.toLocaleString(loc, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
   return currency ? `${formatted} ${currency}` : formatted;
@@ -735,7 +736,7 @@ async function runXaalyaModel() {
     if (!model) {
       ["sim-net-display", "sim-range-watermark", "sim-rate-display"].forEach((id) => {
         const el = document.getElementById(id);
-        if (el) el.textContent = "—";
+        if (el) el.textContent = "-";
       });
       renderRateUnavailable(container, source, target);
       return;

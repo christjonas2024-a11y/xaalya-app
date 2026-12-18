@@ -1,4 +1,4 @@
-/* xaalyaData.js — Socle de donnees & reperes bancaires / SWIFT pour XaalyaData */
+/* xaalyaData.js : Socle de donnees & reperes bancaires / SWIFT pour XaalyaData */
 (function (root, factory) {
   const api = factory();
   if (typeof module === "object" && module.exports) {
@@ -268,13 +268,13 @@
   
   const CORRIDOR_PROFILES = {
     "EUR->XOF": {
-      fxRegime: "Parité fixe (Zone CFA — 655,957 XOF/EUR)",
+      fxRegime: "Parité fixe (Zone CFA : 655,957 XOF/EUR)",
       payoutMethods: ["Mobile Money", "Compte bancaire", "Cash pickup"],
       digitalCostFactor: 0.34,
       digitalSettlement: "Instantané à 24 h ouvrées"
     },
     "EUR->XAF": {
-      fxRegime: "Parité fixe (Zone CEMAC — 655,957 XAF/EUR)",
+      fxRegime: "Parité fixe (Zone CEMAC : 655,957 XAF/EUR)",
       payoutMethods: ["Compte bancaire", "Mobile Money", "Cash pickup"],
       digitalCostFactor: 0.38,
       digitalSettlement: "Instantané à 24 h ouvrées"
@@ -304,13 +304,13 @@
       digitalSettlement: "Instantané à 24 h ouvrées"
     },
     "EUR->MAD": {
-      fxRegime: "Panier géré (EUR/USD) — MAD",
+      fxRegime: "Panier géré (EUR/USD) : MAD",
       payoutMethods: ["Compte bancaire", "Cash pickup", "Wallet"],
       digitalCostFactor: 0.36,
       digitalSettlement: "Instantané à 24 h ouvrées"
     },
     "USD->KES": {
-      fxRegime: "Change flottant géré — KES",
+      fxRegime: "Change flottant géré : KES",
       payoutMethods: ["Mobile Money (M-Pesa)", "Compte bancaire", "Cash pickup"],
       digitalCostFactor: 0.35,
       digitalSettlement: "Instantané à 24 h ouvrées"
@@ -322,25 +322,25 @@
       digitalSettlement: "Quelques minutes à 1 jour ouvré"
     },
     "EUR->ZAR": {
-      fxime: "Change flottant liquide — ZAR",
+      fxime: "Change flottant liquide : ZAR",
       payoutMethods: ["Compte bancaire", "Instant EFT / Wallet"],
       digitalCostFactor: 0.33,
       digitalSettlement: "Instantané à 24 h ouvrées"
     },
     "USD->TZS": {
-      fxRegime: "Change flottant — TZS",
+      fxRegime: "Change flottant : TZS",
       payoutMethods: ["Mobile Money", "Compte bancaire", "Cash pickup"],
       digitalCostFactor: 0.39,
       digitalSettlement: "Instantané à 24 h ouvrées"
     },
     "USD->UGX": {
-      fxRegime: "Change flottant — UGX",
+      fxRegime: "Change flottant : UGX",
       payoutMethods: ["Mobile Money", "Compte bancaire", "Cash pickup"],
       digitalCostFactor: 0.39,
       digitalSettlement: "Instantané à 24 h ouvrées"
     },
     "EUR->RWF": {
-      fxRegime: "Change flottant géré — RWF",
+      fxRegime: "Change flottant géré : RWF",
       payoutMethods: ["Mobile Money", "Compte bancaire", "Cash pickup"],
       digitalCostFactor: 0.38,
       digitalSettlement: "Instantané à 24 h ouvrées"
