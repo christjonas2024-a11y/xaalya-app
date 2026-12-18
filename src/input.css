@@ -42,6 +42,52 @@
   }
 }
 
+/* Liste ouverte dessinée par select-popup.js dans Firefox et Safari, qui imposent sinon la
+   couleur de surlignage du système : mêmes couleurs que la version native de Chrome ci-dessous. */
+@layer components {
+  .xaalya-picker {
+    position: fixed;
+    z-index: 60;
+    padding: 0.25rem;
+    overflow-y: auto;
+    max-width: calc(100vw - 1rem);
+    background-color: theme("colors.navy.950");
+    color: #ffffff;
+    border: 1px solid theme("colors.emerald.600");
+    border-radius: 0.75rem;
+    box-shadow: 0 18px 40px rgb(0 0 0 / 0.45);
+    scrollbar-color: theme("colors.emerald.600") theme("colors.navy.900");
+    font-size: theme("fontSize.sm");
+  }
+  .xaalya-picker:focus {
+    outline: none;
+  }
+  .xaalya-picker-option {
+    padding: 0.5rem 0.75rem;
+    border-radius: 0.5rem;
+    white-space: nowrap;
+    cursor: pointer;
+    user-select: none;
+  }
+  .xaalya-picker-option.is-active {
+    background-color: rgb(5 150 105 / 0.3);
+  }
+  .xaalya-picker-option[aria-selected="true"] {
+    background-color: theme("colors.emerald.600");
+    font-weight: 600;
+  }
+  .xaalya-picker-option[aria-selected="true"].is-active {
+    background-color: theme("colors.emerald.500");
+  }
+  .xaalya-picker-option[aria-disabled="true"],
+  .xaalya-picker-option[aria-disabled="true"][aria-selected="true"] {
+    background-color: transparent;
+    color: theme("colors.navy.400");
+    font-weight: 400;
+    cursor: default;
+  }
+}
+
 /* Liste ouverte entièrement aux couleurs du site (Chrome, Edge, Opera récents) : sans cela,
    le survol et la sélection gardent les couleurs du système d'exploitation. Les autres
    navigateurs gardent la liste native ci-dessus. */
