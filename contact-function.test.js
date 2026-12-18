@@ -6,7 +6,6 @@ function chargerFonction(fetchSimule) {
   const source = fs
     .readFileSync(path.join(__dirname, "functions/api/contact.js"), "utf8")
     .replace("export async function onRequest", "async function onRequest");
-  // eslint-disable-next-line no-new-func
   return new Function("fetch", "crypto", `${source}\nreturn { onRequest };`)(fetchSimule, require("crypto").webcrypto);
 }
 

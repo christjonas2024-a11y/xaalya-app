@@ -41,6 +41,8 @@ function origineAutorisee(request, env) {
 
 function texte(valeur, max) {
   if (typeof valeur !== "string") return null;
+  // Retire volontairement les caractères de contrôle (hors tabulation et saut de ligne).
+  // eslint-disable-next-line no-control-regex
   const propre = valeur.replace(/\r\n?/g, "\n").replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, "").trim();
   return propre && propre.length <= max ? propre : null;
 }

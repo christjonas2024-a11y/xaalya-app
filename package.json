@@ -4,12 +4,17 @@
   "description": "Script de scraping automatique pour Xaalya",
   "scripts": {
     "test": "jest",
+    "lint": "eslint .",
+    "check": "bash scripts/check.sh",
     "build:css": "tailwindcss -i ./src/input.css -o ./dist/output.css --minify",
     "optimize:logo": "node optimize-logo.js",
     "start": "python3 -m http.server 8000 --bind 127.0.0.1"
   },
   "devDependencies": {
+    "@eslint/js": "^9.39.5",
     "autoprefixer": "^10.6.2",
+    "eslint": "^9.39.5",
+    "globals": "^17.15.0",
     "jest": "^30.5.2",
     "postcss": "^8.5.32",
     "tailwindcss": "3.4.17"

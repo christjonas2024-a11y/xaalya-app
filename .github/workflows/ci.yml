@@ -1,0 +1,48 @@
+# Intégration continue : à chaque demande de fusion, et à chaque envoi sur main, on vérifie
+# le code avant qu'il n'arrive en production sur Cloudflare Pages.
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verifier:
+    name: Vérifications
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Installation des dépendances
+        run: npm ci
+
+      - name: Analyse du code (ESLint)
+        run: npm run lint
+
+      - name: Syntaxe, pages et traductions
+        run: npm run check
+
+      - name: Tests (Jest)
+        run: npm test
+
+      - name: CSS compilé à jour
+        run: |
+          npm run build:css
+          if ! git diff --quiet -- dist/output.css; then
+            echo "::error file=dist/output.css::Le CSS compilé n'est pas à jour : lancez « npm run build:css » et commitez dist/output.css."
+            exit 1
+          fi

@@ -32,9 +32,9 @@ for (const file of jsFiles) {
 }
 
 // 2. Fichiers HTML cles : verification des src locaux et blocs JS inline
-const htmlCandidates = ["index.html", "XaalyaData.html"].filter((f) =>
-  fs.existsSync(path.join(rootDir, f))
-);
+const htmlCandidates = fs
+  .readdirSync(rootDir)
+  .filter((f) => f.endsWith(".html") && fs.statSync(path.join(rootDir, f)).isFile());
 
 for (const htmlFile of htmlCandidates) {
   const html = fs.readFileSync(path.join(rootDir, htmlFile), "utf8");
@@ -90,6 +90,35 @@ if (fs.existsSync(ratesPath)) {
     ok(`JSON valide -> rates.json (${count} devises)`);
   } catch (err) {
     fail(`JSON invalide -> rates.json (${err.message})`);
+  }
+}
+
+// 3 bis. Dictionnaires de traduction : JSON valide, des chaines uniquement, toutes les langues
+// d'une page avec les memes cles que le francais (ou que l'anglais pour les pages sources en francais).
+const i18nDir = path.join(rootDir, "i18n");
+if (fs.existsSync(i18nDir)) {
+  for (const page of fs.readdirSync(i18nDir)) {
+    const dir = path.join(i18nDir, page);
+    if (!fs.statSync(dir).isDirectory()) continue;
+    const dicts = {};
+    for (const file of fs.readdirSync(dir).filter((f) => f.endsWith(".json"))) {
+      try {
+        const d = JSON.parse(fs.readFileSync(path.join(dir, file), "utf8"));
+        const nonTexte = Object.keys(d).filter((k) => typeof d[k] !== "string");
+        if (nonTexte.length) fail(`i18n/${page}/${file} : valeurs non textuelles -> ${nonTexte.join(", ")}`);
+        dicts[file] = d;
+      } catch (err) {
+        fail(`JSON invalide -> i18n/${page}/${file} (${err.message})`);
+      }
+    }
+    const ref = dicts["fr.json"] || dicts["en.json"];
+    if (!ref) continue;
+    const refKeys = Object.keys(ref);
+    for (const [file, d] of Object.entries(dicts)) {
+      const manquantes = refKeys.filter((k) => !(k in d));
+      if (manquantes.length) fail(`i18n/${page}/${file} : ${manquantes.length} cle(s) manquante(s) -> ${manquantes.slice(0, 5).join(", ")}`);
+    }
+    ok(`i18n/${page} -> ${Object.keys(dicts).length} langue(s), ${refKeys.length} cles`);
   }
 }
 

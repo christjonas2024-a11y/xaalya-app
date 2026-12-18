@@ -516,9 +516,6 @@
 
     let refRate = Number(liveRefRate);
     if (!Number.isFinite(refRate) || refRate <= 1) {
-      if (typeof getReferenceRate === "function") {
-        refRate = Number(getReferenceRate({ source: srcCode, target: tgtCode, ratesData }));
-      }
       if ((!Number.isFinite(refRate) || refRate <= 0) && __chowlinH2 && __chowlinH2.CHOWLIN_H2_PARAMS && __chowlinH2.CHOWLIN_H2_PARAMS.corridors && __chowlinH2.CHOWLIN_H2_PARAMS.corridors[corridor]) {
         refRate = Number(__chowlinH2.CHOWLIN_H2_PARAMS.corridors[corridor].ref_rate);
       }

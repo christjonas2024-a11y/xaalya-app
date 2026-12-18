@@ -1,3 +1,4 @@
+/* global getSpokenCurrency, VOICE_CONFIG_16 */ // définies dans index.html, avant ce script
 function listenResultNow() {
   if (!('speechSynthesis' in window)) return;
 
