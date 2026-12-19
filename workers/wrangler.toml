@@ -1,0 +1,37 @@
+# Configuration du worker de statistiques de la boutique (workers/store-telemetry.js).
+#
+# Ce fichier décrit dans le dépôt ce qui était réglé à la main dans le tableau de bord
+# Cloudflare. Il ne concerne que ce worker : le site lui-même (Cloudflare Pages) ne lit que
+# le wrangler.toml placé à la racine du dépôt, et il n'y en a pas.
+#
+# Déploiement, depuis ce dossier :
+#   npx wrangler deploy
+# Secret (jamais dans ce fichier) :
+#   npx wrangler secret put STATS_TOKEN
+#
+# À compléter par le propriétaire du compte avant le premier déploiement :
+#   1. l'identifiant de l'espace KV existant (tableau de bord > Storage & Databases > KV) ;
+#   2. la date de compatibilité actuellement réglée sur le worker (Settings > Runtime), pour
+#      ne rien changer à son comportement.
+
+name = "xaalya-store-telemetry"
+main = "store-telemetry.js"
+compatibility_date = "2025-06-01" # À aligner sur la valeur du tableau de bord
+workers_dev = true # Le site appelle https://xaalya-store-telemetry.xaalya.workers.dev
+
+[[kv_namespaces]]
+binding = "STORE_SIGNALS"
+id = "A_COMPLETER_ID_DE_L_ESPACE_KV" # Valeur volontairement invalide : le déploiement échoue tant qu'elle n'est pas remplie
+
+# Limite de débit des signaux, par adresse IP (le worker s'en passe si la liaison manque).
+[[ratelimits]]
+name = "SIGNAL_RATE_LIMITER"
+namespace_id = "1001"
+
+  [ratelimits.simple]
+  limit = 30
+  period = 60
+
+[vars]
+# Origines autorisées à envoyer des signaux, séparées par des virgules.
+ALLOWED_ORIGINS = "https://xaalya.com,https://www.xaalya.com,https://xaalya-app.pages.dev"

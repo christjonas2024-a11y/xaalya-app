@@ -4,15 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title id="page-title">Xaalya™ | Independent & Free Money Transfer Comparator to Africa</title>
-<script src="https://cdn.tailwindcss.com"></script>
 <meta id="meta-description" name="description" content="Xaalya is a 100% free comparator, fully independent from fintechs and money transfer operators. Compare real-time exchange rates and fees for transfers to Africa. Zero trace architecture.">
 <meta name="robots" content="index, follow">
 <link rel="icon" type="image/webp" href="assets/logo.webp">
 <link rel="apple-touch-icon" href="assets/logo-optimized.png">
-<link rel="stylesheet" href="./dist/output.css">
-<script>
-tailwind.config = { darkMode: 'class', theme: { extend: { colors: { brand: { 400: '#34d399', 500: '#10b981', 600: '#059669' } } } } }
-</script>
 </head>
 <style>
 /* ==========================================================================
@@ -22,7 +17,7 @@ tailwind.config = { darkMode: 'class', theme: { extend: { colors: { brand: { 400
 /* 1. En-tête (Header) : liens de navigation en noir pur & sous-titres en vert */
 body.light-mode header {
   background-color: #FFFFFF !important;
-  border-bottom: 1px solid #D5E2DD !important;
+  border-bottom: 1px solid #d6dfee !important;
 }
 
 body.light-mode header nav a,
@@ -63,17 +58,17 @@ body.light-mode main .text-emerald-500 {
 html.light-mode,
 body.light-mode {
   background-color: #FFFFFF !important; /* Arrière-plan global blanc pur */
-  color: #06281E !important;            /* Vert nuit profond */
+  color: #0c1a33 !important;            /* Vert nuit profond */
 }
 
 /* Force le blanc pur sur tous les grands conteneurs de fond sombre */
 body.light-mode main,
 body.light-mode section,
 body.light-mode footer,
-body.light-mode .bg-slate-950,
-body.light-mode .bg-slate-900,
-body.light-mode .bg-slate-900\/80,
-body.light-mode .bg-slate-900\/50,
+body.light-mode .bg-navy-950,
+body.light-mode .bg-navy-900,
+body.light-mode .bg-navy-900\/80,
+body.light-mode .bg-navy-900\/50,
 body.light-mode .bg-gray-950,
 body.light-mode .bg-gray-900 {
   background-color: #FFFFFF !important;
@@ -82,11 +77,11 @@ body.light-mode .bg-gray-900 {
 /* 1. En-tête (Header) blanc pur avec bordure nette */
 body.light-mode header {
   background-color: #FFFFFF !important;
-  border-bottom: 1px solid #D5E2DD !important;
+  border-bottom: 1px solid #d6dfee !important;
 }
 
 body.light-mode header a {
-  color: #06281E !important;
+  color: #0c1a33 !important;
 }
 
 body.light-mode header a:hover {
@@ -97,15 +92,15 @@ body.light-mode header a:hover {
 body.light-mode h1,
 body.light-mode h2,
 body.light-mode h3 {
-  color: #06281E !important;
+  color: #0c1a33 !important;
 }
 
 /* 3. Carte principale du comparateur */
-body.light-mode main .bg-slate-900,
-body.light-mode main .bg-slate-900\/80,
-body.light-mode main .bg-slate-950 {
+body.light-mode main .bg-navy-900,
+body.light-mode main .bg-navy-900\/80,
+body.light-mode main .bg-navy-950 {
   background-color: #FFFFFF !important;
-  border: 1px solid #D5E2DD !important;
+  border: 1px solid #d6dfee !important;
   box-shadow: 0 10px 30px -8px rgba(6, 40, 30, 0.07) !important;
 }
 
@@ -113,8 +108,8 @@ body.light-mode main .bg-slate-950 {
 body.light-mode main select,
 body.light-mode main input {
   background-color: #FFFFFF !important;
-  color: #06281E !important;
-  border: 1.5px solid #C2D4CE !important;
+  color: #0c1a33 !important;
+  border: 1.5px solid #c7d3e8 !important;
 }
 
 body.light-mode main select:focus,
@@ -150,10 +145,10 @@ body.light-mode table thead,
 body.light-mode .table-header,
 body.light-mode [class*="grid-cols-"] > div.uppercase,
 body.light-mode th {
-  background-color: #F4F8F6 !important; /* Léger bandeau sauge pour détacher les colonnes sur le blanc pur */
-  color: #06281E !important;
+  background-color: #f2f5fa !important; /* Léger bandeau sauge pour détacher les colonnes sur le blanc pur */
+  color: #0c1a33 !important;
   font-weight: 700 !important;
-  border-bottom: 2px solid #B8CEC6 !important;
+  border-bottom: 2px solid #b4c5e1 !important;
 }
 
 /* Lignes et cellules sur fond blanc pur */
@@ -161,24 +156,24 @@ body.light-mode table tbody tr,
 body.light-mode #results-container > div,
 body.light-mode #operators-list > div {
   background-color: #FFFFFF !important;
-  border-bottom: 1px solid #E2ECE8 !important;
+  border-bottom: 1px solid #e3e9f4 !important;
 }
 
 body.light-mode table tbody tr:hover {
-  background-color: #F8FBFA !important;
+  background-color: #f7f9fc !important;
 }
 
 /* Tous les textes de colonnes et noms d'opérateurs en Vert Nuit */
-body.light-mode main .text-slate-200,
-body.light-mode main .text-slate-300,
-body.light-mode main .text-slate-400,
-body.light-mode main .text-slate-500,
+body.light-mode main .text-navy-200,
+body.light-mode main .text-navy-300,
+body.light-mode main .text-navy-400,
+body.light-mode main .text-navy-500,
 body.light-mode main .text-gray-300,
 body.light-mode main .text-gray-400,
 body.light-mode main .text-white,
 body.light-mode table tbody td,
 body.light-mode table tbody td span:not(.bg-emerald-500):not(.text-emerald-400):not(.text-emerald-500) {
-  color: #06281E !important;
+  color: #0c1a33 !important;
 }
 
 /* 7. Mise en valeur transparente des frais gratuits et montants reçus */
@@ -200,20 +195,22 @@ body.light-mode .bg-emerald-600 {
 body.light-mode #language-select,
 body.light-mode #btnToggleVoice {
   background-color: #FFFFFF !important;
-  color: #06281E !important;
-  border-color: #C2D4CE !important;
+  color: #0c1a33 !important;
+  border-color: #c7d3e8 !important;
 }
   </style>
 </head>
-<body class="bg-slate-950 text-slate-100 min-h-screen font-sans antialiased flex flex-col justify-between overflow-x-hidden">
+<script src="/lang-detect.js"></script>
+<link rel="stylesheet" href="/dist/output.css">
+<body class="bg-navy-950 text-navy-100 min-h-screen font-sans antialiased flex flex-col justify-between overflow-x-hidden">
 
 <!-- Header -->
-<header class="border-b border-slate-800/80 bg-slate-950/80 backdrop-blur sticky top-0 z-50">
-  <div class="max-w-5xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+<header class="border-b border-navy-800/80 bg-navy-950/80 backdrop-blur sticky top-0 z-50">
+  <div class="w-full mx-auto px-4 sm:px-8 lg:px-12 py-3 flex flex-wrap items-center justify-between gap-3">
     <div class="flex items-center gap-3 cursor-pointer">
       <a href="https://xaalya.com/" class="flex items-center gap-3">
-        <div class="flex items-center gap-2 bg-slate-900/80 border border-slate-800 px-3 py-1.5 rounded-xl">
-          <div class="w-9 h-9 min-w-[2.25rem] min-h-[2.25rem] rounded-full overflow-hidden border border-emerald-500/40 flex items-center justify-center bg-slate-900 shadow-sm shrink-0">
+        <div class="flex items-center gap-2 bg-navy-900/80 border border-navy-800 px-3 py-1.5 rounded-xl">
+          <div class="w-9 h-9 min-w-[2.25rem] min-h-[2.25rem] rounded-full overflow-hidden border border-emerald-500/40 flex items-center justify-center bg-navy-900 shadow-sm shrink-0">
             <picture>
               <source srcset="assets/logo.webp" type="image/webp">
               <img src="assets/logo-optimized.png" alt="Xaalya Logo" class="w-full h-full object-cover">
@@ -221,18 +218,27 @@ body.light-mode #btnToggleVoice {
           </div>
           <div class="flex flex-col">
             <span class="text-lg font-black tracking-tight text-white leading-tight">XAALYA</span>
-            <span data-i18n="logoSlogan" class="text-[10px] text-emerald-400 font-medium">Compare & Transfer with ease</span>
+            <span data-i18n="logoSlogan" class="hidden sm:block text-2xs text-emerald-400 font-medium">Compare & Transfer with ease</span>
           </div>
-        <span data-i18n="badgeTitle" class="text-[9px] font-bold bg-slate-800 text-slate-300 px-2.5 py-1 rounded-full uppercase tracking-wider hidden md:inline-block">FREE & INDEPENDENT COMPARATOR</span>
+        </div>
       </a>
     </div>
 
-    <div class="flex flex-wrap items-center gap-4 text-xs font-medium">
-      <nav class="flex flex-wrap items-center gap-4 sm:gap-5 text-sm font-semibold text-slate-200">
-        <nav class="flex items-center text-sm font-semibold text-slate-200">
-<a href="transparence.html" data-i18n="navTransparency" class="hover:text-emerald-400 transition-colors">Transparence &amp; Mentions Légales</a>
+    <nav id="main-menu" aria-label="Main menu" class="hidden order-last w-full border-t border-navy-800 xl:order-none xl:flex xl:w-auto xl:border-0 xl:ml-auto xl:mr-6">
+      <ul class="flex flex-col py-2 text-sm font-semibold text-navy-200 xl:flex-row xl:items-center xl:gap-6 xl:py-0">
+        <li><a href="/notre-modele.html" data-i18n="navModel" class="block py-2 xl:py-0 hover:text-emerald-400 transition-colors">Our Model</a></li>
+        <li><a href="/store.html" class="block py-2 xl:py-0 hover:text-emerald-400 transition-colors">Store</a></li>
+        <li><a href="/XaalyaData.html" class="block py-2 xl:py-0 hover:text-emerald-400 transition-colors">XaalyaData</a></li>
+        <li><a href="/partenaires.html" data-i18n="navPartners" class="block py-2 xl:py-0 hover:text-emerald-400 transition-colors">Partners</a></li>
+        <li><a href="/transparence.html#faq" data-i18n="navFaq" class="block py-2 xl:py-0 hover:text-emerald-400 transition-colors">FAQ</a></li>
+        <li><a href="/contact.html" data-i18n="navContact" class="block py-2 xl:py-0 hover:text-emerald-400 transition-colors">Contact</a></li>
+      </ul>
+    </nav>
+
+    <div class="flex items-center gap-2 sm:gap-4 text-xs font-medium">
+      <div class="flex items-center text-sm font-semibold text-navy-200">
       <div class="relative">
-        <select id="language-select" onchange="setLanguage(this.value, true)" class="bg-slate-900 border border-slate-800 text-white text-xs font-bold rounded-lg px-3 py-2 focus:outline-none focus:border-brand-500 transition cursor-pointer">
+        <select id="language-select" onchange="setLanguage(this.value, true)" class="bg-navy-900 border border-navy-800 text-white text-xs font-bold rounded-lg px-2 sm:px-3 py-2 focus:outline-none focus:border-brand-500 transition cursor-pointer">
           <option value="en">🇬🇧 English</option>
           <option value="fr">🇫🇷 Français</option>
           <option value="zu">🇿🇦 isiZulu</option>
@@ -250,38 +256,54 @@ body.light-mode #btnToggleVoice {
           <option value="ha">🇳🇬 Hausa</option>
           <option value="wo">🇸🇳 Wolof</option>
         
-  <option value="bm">bm Bambara</option>
+  <option value="bm">🇲🇱 Bamanankan</option>
 </select>
       </div>
-      <button id="theme-toggle" class="theme-toggle-btn" title="Toggle display mode"><span id="theme-icon">🌙</span></button>
+      <!-- Mode clair désactivé pour le moment (décision du 18/12/2026). Pour le rétablir, remettre :
+           <button id="theme-toggle" class="theme-toggle-btn" title="Toggle display mode"><span id="theme-icon">🌙</span></button> -->
+        <button id="menu-toggle" type="button" class="xl:hidden ml-1 sm:ml-3 inline-flex h-10 w-10 items-center justify-center rounded-lg border border-navy-800 bg-navy-900 text-navy-200 hover:text-emerald-400 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400" aria-controls="main-menu" aria-expanded="false" aria-label="Menu">
+          <svg aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
     </div>
-  </div>
   </div>
 </header>
 
+<!-- Bande défilante des indices des top corridors (ticker.js). Masquée tant que les taux ne sont pas chargés. -->
+<div id="rate-ticker" role="region" aria-label="Indices des top corridors" class="xaalya-ticker border-b border-navy-800/80 bg-navy-900/70" hidden>
+  <div class="flex items-stretch">
+    <span id="rate-ticker-label" class="shrink-0 flex items-center px-3 sm:px-4 max-w-[7.5rem] sm:max-w-none leading-tight text-[11px] sm:text-xs font-semibold uppercase tracking-wider text-emerald-400 bg-navy-950/80 border-r border-navy-800/80">Indices top corridors</span>
+    <div class="xaalya-ticker-viewport relative flex-1 overflow-hidden py-1" dir="ltr">
+      <div id="rate-ticker-track" class="xaalya-ticker-track inline-flex"></div>
+    </div>
+  </div>
+  <p id="rate-ticker-note" class="sr-only"></p>
+</div>
+
 <!-- Main Container -->
-<main class="max-w-4xl mx-auto px-4 py-10 space-y-10 w-full flex-grow">
+<main class="w-full mx-auto px-4 sm:px-8 lg:px-12 py-10 space-y-10 flex-grow">
   <section class="text-center space-y-3">
+    <h1 data-i18n="badgeTitle" class="text-2xl sm:text-3xl font-extrabold uppercase tracking-wide text-emerald-400">FREE &amp; INDEPENDENT COMPARATOR</h1>
     <h2 id="dynamic-hero-title" class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">You send 300€ to Africa. How much actually arrives?</h2>
     <p data-i18n="heroSub" class="text-emerald-400 font-semibold max-w-2xl mx-auto text-sm sm:text-base">294 real-time financial corridors. 100% free and neutral comparison.</p>
   </section>
 
-  <section class="bg-slate-900/90 border border-slate-800 p-6 rounded-2xl shadow-xl space-y-6">
+  <section class="bg-navy-900/90 border border-navy-800 p-6 rounded-2xl shadow-xl space-y-6">
     <div class="comparator-form grid grid-cols-1 md:grid-cols-3 gap-4">
       <div class="field">
-        <label for="sourceCurrency" data-i18n="labelSource" class="block text-xs font-semibold text-slate-400 uppercase tracking-wider mb-2">Send currency:</label>
-        <select id="sourceCurrency" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-3 text-white font-semibold focus:outline-none focus:border-brand-500 transition"></select>
+        <label for="sourceCurrency" data-i18n="labelSource" class="block text-xs font-semibold text-navy-400 uppercase tracking-wider mb-2">Send currency:</label>
+        <select id="sourceCurrency" class="w-full bg-navy-950 border border-navy-800 rounded-xl px-4 py-3 text-white font-semibold focus:outline-none focus:border-brand-500 transition"></select>
       </div>
       <div class="field">
-        <label for="targetCurrency" data-i18n="labelTarget" class="block text-xs font-semibold text-slate-400 uppercase tracking-wider mb-2">Receive currency (Africa):</label>
-        <select id="targetCurrency" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-3 text-white font-semibold focus:outline-none focus:border-brand-500 transition"></select>
+        <label for="targetCurrency" data-i18n="labelTarget" class="block text-xs font-semibold text-navy-400 uppercase tracking-wider mb-2">Receive currency (Africa):</label>
+        <select id="targetCurrency" class="w-full bg-navy-950 border border-navy-800 rounded-xl px-4 py-3 text-white font-semibold focus:outline-none focus:border-brand-500 transition"></select>
       </div>
       <div class="field">
-        <label for="sendAmount" data-i18n="labelAmount" class="block text-xs font-semibold text-slate-400 uppercase tracking-wider mb-2">Send amount:</label>
-        <input type="number" id="sendAmount" value="300" min="1" step="10" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-3 text-white font-bold focus:outline-none focus:border-brand-500 transition">
+        <label for="sendAmount" data-i18n="labelAmount" class="block text-xs font-semibold text-navy-400 uppercase tracking-wider mb-2">Send amount:</label>
+        <input type="number" id="sendAmount" value="300" min="1" step="10" class="w-full bg-navy-950 border border-navy-800 rounded-xl px-4 py-3 text-white font-bold focus:outline-none focus:border-brand-500 transition">
       </div>
     </div>
-    <div class="flex items-center justify-between pt-2 border-t border-slate-800/60 text-xs text-slate-400">
+    <div class="flex items-center justify-between pt-2 border-t border-navy-800/60 text-xs text-navy-400">
       <div class="flex items-center gap-2">
         <span class="w-2 h-2 rounded-full bg-brand-500 animate-pulse"></span>
         <span data-i18n="statusConnected">Converted at global rates</span>
@@ -292,7 +314,7 @@ body.light-mode #btnToggleVoice {
   <section id="resultsContainer" class="space-y-4">
     <h3 class="text-xl font-bold text-white flex items-center justify-between">
       <span data-i18n="resultsTitle">Operators comparison</span>
-      <span data-i18n="resultsRank" class="text-xs font-normal text-slate-400">Ranked by best net rate</span>
+      <span data-i18n="resultsRank" class="text-xs font-normal text-navy-400">Ranked by best net rate</span>
     </h3>
 
 <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
@@ -307,11 +329,11 @@ body.light-mode #btnToggleVoice {
 </div>
 
 <!-- NOUVEAU : Simulateur d'Écart de Change (The Real Cost Gap) -->
-<div class="w-full max-w-4xl mx-auto px-4 py-8">
-  <div class="bg-slate-900 border border-slate-800 rounded-2xl shadow-2xl overflow-hidden p-6 sm:p-8 backdrop-blur-md">
+<div class="w-full py-8">
+  <div class="bg-navy-900 border border-navy-800 rounded-2xl shadow-2xl overflow-hidden p-6 sm:p-8 backdrop-blur-md">
     
     <!-- En-tête du module -->
-    <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-6 pb-4 border-b border-slate-800">
+    <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-6 pb-4 border-b border-navy-800">
       <div>
         <span class="inline-block px-3 py-1 bg-emerald-500/10 text-emerald-400 text-xs font-semibold rounded-full border border-emerald-500/20 mb-2">
 <h2 data-i18n="simTitle" class="text-xl sm:text-2xl font-bold text-white tracking-tight">Valeur de Référence Officielle &amp; Écart Réel</h2>
@@ -323,12 +345,12 @@ body.light-mode #btnToggleVoice {
     <!-- ANCIENNE GRILLE SUPPRIMÉE : Montant envoyé (EUR) & Devise de destination sont désormais pilotés par le haut / corridors -->
 
     <!-- Boîte de Résultat Dynamique avec Mention de Parité Fixe -->
-    <div class="bg-slate-950/80 border border-slate-800/80 rounded-xl p-6 text-center space-y-4">
-      <p id="ref-corridor-label" class="text-xs uppercase tracking-wider text-slate-400">
+    <div class="bg-navy-950/80 border border-navy-800/80 rounded-xl p-6 text-center space-y-4">
+      <p id="ref-corridor-label" class="text-xs uppercase tracking-wider text-navy-400">
         Corridor actif : EUR → XOF
       </p>
 
-      <p id="ref-gross-title" class="text-sm text-slate-300 mt-2" data-i18n="simGrossTitle">Valeur brute convertie au taux interbancaire officiel des banques centrales :</p>
+      <p id="ref-gross-title" class="text-sm text-navy-300 mt-2" data-i18n="simGrossTitle">Valeur brute convertie au taux interbancaire officiel des banques centrales :</p>
 
 <div id="sim-net-display" class="text-3xl sm:text-4xl font-black text-emerald-400 tracking-tight">
   -
@@ -339,27 +361,19 @@ body.light-mode #btnToggleVoice {
     <span id="listenEstimateLabel">Écouter l'estimation nette</span>
   </button>
 </div>
-<p id="sim-range-watermark" class="text-xs text-slate-500 font-normal tracking-wide mt-1 select-none" style="opacity: 0.65;">
+<p id="sim-range-watermark" class="text-xs text-navy-500 font-normal tracking-wide mt-1 select-none" style="opacity: 0.65;">
   -
 </p>
 
-      <div class="pt-3 border-t border-slate-800 flex flex-col sm:flex-row justify-center items-center gap-2 sm:gap-6 text-xs text-slate-400 font-mono">
+      <div class="pt-3 border-t border-navy-800 flex flex-col sm:flex-row justify-center items-center gap-2 sm:gap-6 text-xs text-navy-400 font-mono">
         <span><span data-i18n="simRateLabel">Taux de référence :</span> <strong id="sim-rate-display" class="text-white">-</strong></span>
-      </div>
-
-      <!-- Badge dynamique pour les parités fixes BCEAO / BEAC -->
-      <div id="peg-notice" class="hidden pt-2">
-        <span class="inline-flex items-center gap-1.5 px-3 py-1 bg-blue-500/10 text-blue-400 border border-blue-500/20 rounded-full text-[11px] font-medium">
-          <span>🛡️</span>
-          <span data-i18n="simPegNotice">Parité fixe légale garantie par traité monétaire (BCEAO / BEAC : 1 EUR = 655,957 F)</span>
-        </span>
       </div>
     </div>
 
     <!-- Note Pédagogique et Juridique -->
     <div class="mt-6 text-center">
-      <p class="text-xs text-slate-500 leading-relaxed max-w-2xl mx-auto">
-        💡 <span data-i18n="simTransparency"><strong class="text-slate-400">Transparence Xaalya :</strong> Aucun opérateur commercial n'est listé afin de vous garantir une information neutre, sans frais cachés ni biais publicitaire. Tout montant perçu en deçà de cette valeur de référence reflète la marge de l'intermédiaire.</span>
+      <p class="text-xs text-navy-500 leading-relaxed max-w-2xl mx-auto">
+        💡 <span data-i18n="simTransparency"><strong class="text-navy-400">Transparence Xaalya :</strong> Aucun opérateur commercial n'est listé afin de vous garantir une information neutre, sans frais cachés ni biais publicitaire. Tout montant perçu en deçà de cette valeur de référence reflète la marge de l'intermédiaire.</span>
       </p>
     </div>
 
@@ -370,118 +384,118 @@ body.light-mode #btnToggleVoice {
   <section class="space-y-4 pt-4">
     <div class="flex items-center justify-between">
       <h3 data-i18n="topCorridorsTitle" class="text-lg font-bold text-white flex items-center gap-2">
-        🔥 <span class="text-brand-400">Top Corridors</span> — Transfers to Africa
+        <span class="text-brand-400">Top Corridors:</span> Transfers to Africa
       </h3>
-      <span data-i18n="topCorridorsSub" class="text-xs text-slate-400 hidden sm:inline">Direct access to popular rates</span>
+      <span data-i18n="topCorridorsSub" class="text-xs text-navy-400 hidden sm:inline">Direct access to popular rates</span>
     </div>
 
-    <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3">
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
   <!-- Corridor 1: EUR -> XOF -->
-  <button onclick="selectCorridor('EUR', 'XOF')" class="bg-slate-900/80 hover:bg-slate-800 border border-slate-800 hover:border-emerald-500/50 p-3 rounded-xl text-left transition group" title="Transfer EUR to XOF - Money transfer, real estate & banking in Senegal & Ivory Coast from France & Europe">
+  <button onclick="selectCorridor('EUR', 'XOF')" class="bg-navy-900/80 hover:bg-navy-800 border border-navy-800 hover:border-emerald-500/50 p-3 rounded-xl text-left transition group" title="Transfer EUR to XOF - Money transfer, real estate & banking in Senegal & Ivory Coast from France & Europe">
     <div class="flex items-center justify-between mb-1">
       <span class="text-sm font-bold text-white group-hover:text-emerald-400 transition">EUR ➔ XOF</span>
-      <span class="text-xs"><span class="inline-flex items-center gap-1"><svg class="inline-block w-4 h-3 rounded-[2px] align-[-1px] shrink-0 shadow-xs" viewBox="0 0 24 16" aria-label="EU"><rect width="24" height="16" fill="#003399"/><circle cx="12" cy="8" r="4.5" fill="none" stroke="#FFCC00" stroke-width="1.2" stroke-dasharray="0.9 1.45"/></svg> <span class="text-slate-500">➔</span> <svg class="inline-block w-4 h-3 rounded-[2px] align-[-1px] shrink-0 shadow-xs" viewBox="0 0 24 16" aria-label="SN"><rect width="8" height="16" fill="#00853F"/><rect x="8" width="8" height="16" fill="#FDEF42"/><rect x="16" width="8" height="16" fill="#E31B23"/><polygon points="12,5.6 12.7,7.7 14.9,7.7 13.1,9 13.8,11.1 12,9.8 10.2,11.1 10.9,9 9.1,7.7 11.3,7.7" fill="#00853F"/></svg> <svg class="inline-block w-4 h-3 rounded-[2px] align-[-1px] shrink-0 shadow-xs" viewBox="0 0 24 16" aria-label="CI"><rect width="8" height="16" fill="#F77F00"/><rect x="8" width="8" height="16" fill="#FFFFFF"/><rect x="16" width="8" height="16" fill="#009E60"/></svg></span></span>
+      <span class="text-xs"><span class="inline-flex items-center gap-1"><svg class="inline-block w-4 h-3 rounded-[2px] align-[-1px] shrink-0 shadow-xs" viewBox="0 0 24 16" aria-label="EU"><rect width="24" height="16" fill="#003399"/><circle cx="12" cy="8" r="4.5" fill="none" stroke="#FFCC00" stroke-width="1.2" stroke-dasharray="0.9 1.45"/></svg> <span class="text-navy-500">➔</span> <svg class="inline-block w-4 h-3 rounded-[2px] align-[-1px] shrink-0 shadow-xs" viewBox="0 0 24 16" aria-label="SN"><rect width="8" height="16" fill="#00853F"/><rect x="8" width="8" height="16" fill="#FDEF42"/><rect x="16" width="8" height="16" fill="#E31B23"/><polygon points="12,5.6 12.7,7.7 14.9,7.7 13.1,9 13.8,11.1 12,9.8 10.2,11.1 10.9,9 9.1,7.7 11.3,7.7" fill="#00853F"/></svg> <svg class="inline-block w-4 h-3 rounded-[2px] align-[-1px] shrink-0 shadow-xs" viewBox="0 0 24 16" aria-label="CI"><rect width="8" height="16" fill="#F77F00"/><rect x="8" width="8" height="16" fill="#FFFFFF"/><rect x="16" width="8" height="16" fill="#009E60"/></svg></span></span>
     </div>
-    <p class="text-[11px] text-slate-400 leading-tight" data-i18n="corridorEurXof">France / Europe to West Africa</p>
+    <p class="text-xs text-navy-400 leading-tight" data-i18n="corridorEurXof">France / Europe to West Africa</p>
   </button>
 
   <!-- Corridor 2: EUR -> NGN -->
-  <button onclick="selectCorridor('EUR', 'NGN')" class="bg-slate-900/80 hover:bg-slate-800 border border-slate-800 hover:border-emerald-500/50 p-3 rounded-xl text-left transition group" title="Transfer EUR to NGN - Money transfer & property investments in Nigeria from France & Europe">
+  <button onclick="selectCorridor('EUR', 'NGN')" class="bg-navy-900/80 hover:bg-navy-800 border border-navy-800 hover:border-emerald-500/50 p-3 rounded-xl text-left transition group" title="Transfer EUR to NGN - Money transfer & property investments in Nigeria from France & Europe">
     <div class="flex items-center justify-between mb-1">
       <span class="text-sm font-bold text-white group-hover:text-emerald-400 transition">EUR ➔ NGN</span>
-      <span class="text-xs"><span class="inline-flex items-center gap-1"><svg class="inline-block w-4 h-3 rounded-[2px] align-[-1px] shrink-0 shadow-xs" viewBox="0 0 24 16" aria-label="EU"><rect width="24" height="16" fill="#003399"/><circle cx="12" cy="8" r="4.5" fill="none" stroke="#FFCC00" stroke-width="1.2" stroke-dasharray="0.9 1.45"/></svg> <span class="text-slate-500">➔</span> <svg class="inline-block w-4 h-3 rounded-[2px] align-[-1px] shrink-0 shadow-xs" viewBox="0 0 24 16" aria-label="NG"><rect width="8" height="16" fill="#008751"/><rect x="8" width="8" height="16" fill="#FFFFFF"/><rect x="16" width="8" height="16" fill="#008751"/></svg></span></span>
+      <span class="text-xs"><span class="inline-flex items-center gap-1"><svg class="inline-block w-4 h-3 rounded-[2px] align-[-1px] shrink-0 shadow-xs" viewBox="0 0 24 16" aria-label="EU"><rect width="24" height="16" fill="#003399"/><circle cx="12" cy="8" r="4.5" fill="none" stroke="#FFCC00" stroke-width="1.2" stroke-dasharray="0.9 1.45"/></svg> <span class="text-navy-500">➔</span> <svg class="inline-block w-4 h-3 rounded-[2px] align-[-1px] shrink-0 shadow-xs" viewBox="0 0 24 16" aria-label="NG"><rect width="8" height="16" fill="#008751"/><rect x="8" width="8" height="16" fill="#FFFFFF"/><rect x="16" width="8" height="16" fill="#008751"/></svg></span></span>
     </div>
-    <p class="text-[11px] text-slate-400 leading-tight" data-i18n="corridorEurNgn">France / Europe to Nigeria</p>
+    <p class="text-xs text-navy-400 leading-tight" data-i18n="corridorEurNgn">France / Europe to Nigeria</p>
   </button>
 
   <!-- Corridor 3: GBP -> NGN -->
-  <button onclick="selectCorridor('GBP', 'NGN')" class="bg-slate-900/80 hover:bg-slate-800 border border-slate-800 hover:border-emerald-500/50 p-3 rounded-xl text-left transition group" title="Transfer GBP to NGN - UK diaspora remittance & banking to Nigeria">
+  <button onclick="selectCorridor('GBP', 'NGN')" class="bg-navy-900/80 hover:bg-navy-800 border border-navy-800 hover:border-emerald-500/50 p-3 rounded-xl text-left transition group" title="Transfer GBP to NGN - UK diaspora remittance & banking to Nigeria">
     <div class="flex items-center justify-between mb-1">
       <span class="text-sm font-bold text-white group-hover:text-emerald-400 transition">GBP ➔ NGN</span>
-      <span class="text-xs"><span class="inline-flex items-center gap-1"><svg class="inline-block w-4 h-3 rounded-[2px] align-[-1px] shrink-0 shadow-xs" viewBox="0 0 24 16" aria-label="GB"><rect width="24" height="16" fill="#012169"/><path d="M0,0 L24,16 M24,0 L0,16" stroke="#FFFFFF" stroke-width="3"/><path d="M0,0 L24,16 M24,0 L0,16" stroke="#C8102E" stroke-width="1.5"/><path d="M12,0 V16 M0,8 H24" stroke="#FFFFFF" stroke-width="5"/><path d="M12,0 V16 M0,8 H24" stroke="#C8102E" stroke-width="3"/></svg> <span class="text-slate-500">➔</span> <svg class="inline-block w-4 h-3 rounded-[2px] align-[-1px] shrink-0 shadow-xs" viewBox="0 0 24 16" aria-label="NG"><rect width="8" height="16" fill="#008751"/><rect x="8" width="8" height="16" fill="#FFFFFF"/><rect x="16" width="8" height="16" fill="#008751"/></svg></span></span>
+      <span class="text-xs"><span class="inline-flex items-center gap-1"><svg class="inline-block w-4 h-3 rounded-[2px] align-[-1px] shrink-0 shadow-xs" viewBox="0 0 24 16" aria-label="GB"><rect width="24" height="16" fill="#012169"/><path d="M0,0 L24,16 M24,0 L0,16" stroke="#FFFFFF" stroke-width="3"/><path d="M0,0 L24,16 M24,0 L0,16" stroke="#C8102E" stroke-width="1.5"/><path d="M12,0 V16 M0,8 H24" stroke="#FFFFFF" stroke-width="5"/><path d="M12,0 V16 M0,8 H24" stroke="#C8102E" stroke-width="3"/></svg> <span class="text-navy-500">➔</span> <svg class="inline-block w-4 h-3 rounded-[2px] align-[-1px] shrink-0 shadow-xs" viewBox="0 0 24 16" aria-label="NG"><rect width="8" height="16" fill="#008751"/><rect x="8" width="8" height="16" fill="#FFFFFF"/><rect x="16" width="8" height="16" fill="#008751"/></svg></span></span>
     </div>
-    <p class="text-[11px] text-slate-400 leading-tight" data-i18n="corridorGbpNgn">UK to Nigeria</p>
+    <p class="text-xs text-navy-400 leading-tight" data-i18n="corridorGbpNgn">UK to Nigeria</p>
   </button>
 
   <!-- Corridor 4: EUR -> XAF -->
-  <button onclick="selectCorridor('EUR', 'XAF')" class="bg-slate-900/80 hover:bg-slate-800 border border-slate-800 hover:border-emerald-500/50 p-3 rounded-xl text-left transition group" title="Transfer EUR to XAF - Mortgages & land purchase in Cameroon & Gabon from France & Europe">
+  <button onclick="selectCorridor('EUR', 'XAF')" class="bg-navy-900/80 hover:bg-navy-800 border border-navy-800 hover:border-emerald-500/50 p-3 rounded-xl text-left transition group" title="Transfer EUR to XAF - Mortgages & land purchase in Cameroon & Gabon from France & Europe">
     <div class="flex items-center justify-between mb-1">
       <span class="text-sm font-bold text-white group-hover:text-emerald-400 transition">EUR ➔ XAF</span>
-      <span class="text-xs"><span class="inline-flex items-center gap-1"><svg class="inline-block w-4 h-3 rounded-[2px] align-[-1px] shrink-0 shadow-xs" viewBox="0 0 24 16" aria-label="EU"><rect width="24" height="16" fill="#003399"/><circle cx="12" cy="8" r="4.5" fill="none" stroke="#FFCC00" stroke-width="1.2" stroke-dasharray="0.9 1.45"/></svg> <span class="text-slate-500">➔</span> <svg class="inline-block w-4 h-3 rounded-[2px] align-[-1px] shrink-0 shadow-xs" viewBox="0 0 24 16" aria-label="CM"><rect width="8" height="16" fill="#00853F"/><rect x="8" width="8" height="16" fill="#FDEF42"/><rect x="16" width="8" height="16" fill="#E31B23"/><polygon points="12,5.6 12.7,7.7 14.9,7.7 13.1,9 13.8,11.1 12,9.8 10.2,11.1 10.9,9 9.1,7.7 11.3,7.7" fill="#FDEF42"/></svg> <svg class="inline-block w-4 h-3 rounded-[2px] align-[-1px] shrink-0 shadow-xs" viewBox="0 0 24 16" aria-label="GA"><rect width="24" height="5.34" fill="#009E60"/><rect y="5.34" width="24" height="5.33" fill="#FCD116"/><rect y="10.67" width="24" height="5.33" fill="#3A75C4"/></svg></span></span>
+      <span class="text-xs"><span class="inline-flex items-center gap-1"><svg class="inline-block w-4 h-3 rounded-[2px] align-[-1px] shrink-0 shadow-xs" viewBox="0 0 24 16" aria-label="EU"><rect width="24" height="16" fill="#003399"/><circle cx="12" cy="8" r="4.5" fill="none" stroke="#FFCC00" stroke-width="1.2" stroke-dasharray="0.9 1.45"/></svg> <span class="text-navy-500">➔</span> <svg class="inline-block w-4 h-3 rounded-[2px] align-[-1px] shrink-0 shadow-xs" viewBox="0 0 24 16" aria-label="CM"><rect width="8" height="16" fill="#00853F"/><rect x="8" width="8" height="16" fill="#FDEF42"/><rect x="16" width="8" height="16" fill="#E31B23"/><polygon points="12,5.6 12.7,7.7 14.9,7.7 13.1,9 13.8,11.1 12,9.8 10.2,11.1 10.9,9 9.1,7.7 11.3,7.7" fill="#FDEF42"/></svg> <svg class="inline-block w-4 h-3 rounded-[2px] align-[-1px] shrink-0 shadow-xs" viewBox="0 0 24 16" aria-label="GA"><rect width="24" height="5.34" fill="#009E60"/><rect y="5.34" width="24" height="5.33" fill="#FCD116"/><rect y="10.67" width="24" height="5.33" fill="#3A75C4"/></svg></span></span>
     </div>
-    <p class="text-[11px] text-slate-400 leading-tight" data-i18n="corridorEurXaf">France / Europe to Central Africa</p>
+    <p class="text-xs text-navy-400 leading-tight" data-i18n="corridorEurXaf">France / Europe to Central Africa</p>
   </button>
 
   <!-- Corridor 5: EUR -> MAD -->
-  <button onclick="selectCorridor('EUR', 'MAD')" class="bg-slate-900/80 hover:bg-slate-800 border border-slate-800 hover:border-emerald-500/50 p-3 rounded-xl text-left transition group" title="Transfer EUR to MAD - Cross-border banking & property investment in Morocco from France & Europe">
+  <button onclick="selectCorridor('EUR', 'MAD')" class="bg-navy-900/80 hover:bg-navy-800 border border-navy-800 hover:border-emerald-500/50 p-3 rounded-xl text-left transition group" title="Transfer EUR to MAD - Cross-border banking & property investment in Morocco from France & Europe">
     <div class="flex items-center justify-between mb-1">
       <span class="text-sm font-bold text-white group-hover:text-emerald-400 transition">EUR ➔ MAD</span>
-      <span class="text-xs"><span class="inline-flex items-center gap-1"><svg class="inline-block w-4 h-3 rounded-[2px] align-[-1px] shrink-0 shadow-xs" viewBox="0 0 24 16" aria-label="EU"><rect width="24" height="16" fill="#003399"/><circle cx="12" cy="8" r="4.5" fill="none" stroke="#FFCC00" stroke-width="1.2" stroke-dasharray="0.9 1.45"/></svg> <span class="text-slate-500">➔</span> <svg class="inline-block w-4 h-3 rounded-[2px] align-[-1px] shrink-0 shadow-xs" viewBox="0 0 24 16" aria-label="MA"><rect width="24" height="16" fill="#C1272D"/><polygon points="12,4.5 13.8,10.2 9,6.7 15,6.7 10.2,10.2" fill="none" stroke="#006233" stroke-width="1.1"/></svg></span></span>
+      <span class="text-xs"><span class="inline-flex items-center gap-1"><svg class="inline-block w-4 h-3 rounded-[2px] align-[-1px] shrink-0 shadow-xs" viewBox="0 0 24 16" aria-label="EU"><rect width="24" height="16" fill="#003399"/><circle cx="12" cy="8" r="4.5" fill="none" stroke="#FFCC00" stroke-width="1.2" stroke-dasharray="0.9 1.45"/></svg> <span class="text-navy-500">➔</span> <svg class="inline-block w-4 h-3 rounded-[2px] align-[-1px] shrink-0 shadow-xs" viewBox="0 0 24 16" aria-label="MA"><rect width="24" height="16" fill="#C1272D"/><polygon points="12,4.5 13.8,10.2 9,6.7 15,6.7 10.2,10.2" fill="none" stroke="#006233" stroke-width="1.1"/></svg></span></span>
     </div>
-    <p class="text-[11px] text-slate-400 leading-tight" data-i18n="corridorEurMad">France / Europe to Morocco</p>
+    <p class="text-xs text-navy-400 leading-tight" data-i18n="corridorEurMad">France / Europe to Morocco</p>
   </button>
 
   <!-- Corridor 6: USD -> GHS -->
-  <button onclick="selectCorridor('USD', 'GHS')" class="bg-slate-900/80 hover:bg-slate-800 border border-slate-800 hover:border-emerald-500/50 p-3 rounded-xl text-left transition group" title="Transfer USD to GHS - USA diaspora investments in Ghana real estate & banking">
+  <button onclick="selectCorridor('USD', 'GHS')" class="bg-navy-900/80 hover:bg-navy-800 border border-navy-800 hover:border-emerald-500/50 p-3 rounded-xl text-left transition group" title="Transfer USD to GHS - USA diaspora investments in Ghana real estate & banking">
     <div class="flex items-center justify-between mb-1">
       <span class="text-sm font-bold text-white group-hover:text-emerald-400 transition">USD ➔ GHS</span>
-      <span class="text-xs"><span class="inline-flex items-center gap-1"><svg class="inline-block w-4 h-3 rounded-[2px] align-[-1px] shrink-0 shadow-xs" viewBox="0 0 24 16" aria-label="US"><rect width="24" height="16" fill="#B22234"/><path d="M0,2.3 H24 M0,5.5 H24 M0,8.7 H24 M0,11.9 H24 M0,15.1 H24" stroke="#FFFFFF" stroke-width="1.3"/><rect width="10.5" height="8.6" fill="#3C3B6E"/></svg> <span class="text-slate-500">➔</span> <svg class="inline-block w-4 h-3 rounded-[2px] align-[-1px] shrink-0 shadow-xs" viewBox="0 0 24 16" aria-label="GH"><rect width="24" height="5.34" fill="#CE1126"/><rect y="5.34" width="24" height="5.33" fill="#FCD116"/><rect y="10.67" width="24" height="5.33" fill="#006B3F"/><polygon points="12,5.5 12.7,7.5 14.8,7.5 13.1,8.8 13.7,10.8 12,9.5 10.3,10.8 10.9,8.8 9.2,7.5 11.3,7.5" fill="#000000"/></svg></span></span>
+      <span class="text-xs"><span class="inline-flex items-center gap-1"><svg class="inline-block w-4 h-3 rounded-[2px] align-[-1px] shrink-0 shadow-xs" viewBox="0 0 24 16" aria-label="US"><rect width="24" height="16" fill="#B22234"/><path d="M0,2.3 H24 M0,5.5 H24 M0,8.7 H24 M0,11.9 H24 M0,15.1 H24" stroke="#FFFFFF" stroke-width="1.3"/><rect width="10.5" height="8.6" fill="#3C3B6E"/></svg> <span class="text-navy-500">➔</span> <svg class="inline-block w-4 h-3 rounded-[2px] align-[-1px] shrink-0 shadow-xs" viewBox="0 0 24 16" aria-label="GH"><rect width="24" height="5.34" fill="#CE1126"/><rect y="5.34" width="24" height="5.33" fill="#FCD116"/><rect y="10.67" width="24" height="5.33" fill="#006B3F"/><polygon points="12,5.5 12.7,7.5 14.8,7.5 13.1,8.8 13.7,10.8 12,9.5 10.3,10.8 10.9,8.8 9.2,7.5 11.3,7.5" fill="#000000"/></svg></span></span>
     </div>
-    <p class="text-[11px] text-slate-400 leading-tight" data-i18n="corridorUsdGhs">USA to Ghana</p>
+    <p class="text-xs text-navy-400 leading-tight" data-i18n="corridorUsdGhs">USA to Ghana</p>
   </button>
 
   <!-- Corridor 7: EUR -> KES -->
-  <button onclick="selectCorridor('EUR', 'KES')" class="bg-slate-900/80 hover:bg-slate-800 border border-slate-800 hover:border-emerald-500/50 p-3 rounded-xl text-left transition group" title="Transfer EUR to KES - France & Europe diaspora banking & property in Kenya">
+  <button onclick="selectCorridor('EUR', 'KES')" class="bg-navy-900/80 hover:bg-navy-800 border border-navy-800 hover:border-emerald-500/50 p-3 rounded-xl text-left transition group" title="Transfer EUR to KES - France & Europe diaspora banking & property in Kenya">
     <div class="flex items-center justify-between mb-1">
       <span class="text-sm font-bold text-white group-hover:text-emerald-400 transition">EUR ➔ KES</span>
-      <span class="text-xs"><span class="inline-flex items-center gap-1"><svg class="inline-block w-4 h-3 rounded-[2px] align-[-1px] shrink-0 shadow-xs" viewBox="0 0 24 16" aria-label="EU"><rect width="24" height="16" fill="#003399"/><circle cx="12" cy="8" r="4.5" fill="none" stroke="#FFCC00" stroke-width="1.2" stroke-dasharray="0.9 1.45"/></svg> <span class="text-slate-500">➔</span> <svg class="inline-block w-4 h-3 rounded-[2px] align-[-1px] shrink-0 shadow-xs" viewBox="0 0 24 16" aria-label="KE"><rect width="24" height="4.8" fill="#000000"/><rect y="4.8" width="24" height="1.2" fill="#FFFFFF"/><rect y="6" width="24" height="4" fill="#BB0000"/><rect y="10" width="24" height="1.2" fill="#FFFFFF"/><rect y="11.2" width="24" height="4.8" fill="#006600"/><ellipse cx="12" cy="8" rx="2.1" ry="3.6" fill="#BB0000" stroke="#FFFFFF" stroke-width="0.7"/></svg></span></span>
+      <span class="text-xs"><span class="inline-flex items-center gap-1"><svg class="inline-block w-4 h-3 rounded-[2px] align-[-1px] shrink-0 shadow-xs" viewBox="0 0 24 16" aria-label="EU"><rect width="24" height="16" fill="#003399"/><circle cx="12" cy="8" r="4.5" fill="none" stroke="#FFCC00" stroke-width="1.2" stroke-dasharray="0.9 1.45"/></svg> <span class="text-navy-500">➔</span> <svg class="inline-block w-4 h-3 rounded-[2px] align-[-1px] shrink-0 shadow-xs" viewBox="0 0 24 16" aria-label="KE"><rect width="24" height="4.8" fill="#000000"/><rect y="4.8" width="24" height="1.2" fill="#FFFFFF"/><rect y="6" width="24" height="4" fill="#BB0000"/><rect y="10" width="24" height="1.2" fill="#FFFFFF"/><rect y="11.2" width="24" height="4.8" fill="#006600"/><ellipse cx="12" cy="8" rx="2.1" ry="3.6" fill="#BB0000" stroke="#FFFFFF" stroke-width="0.7"/></svg></span></span>
     </div>
-    <p class="text-[11px] text-slate-400 leading-tight" data-i18n="corridorEurKes">France / Europe to Kenya</p>
+    <p class="text-xs text-navy-400 leading-tight" data-i18n="corridorEurKes">France / Europe to Kenya</p>
   </button>
 
   <!-- Corridor 8: USD -> KES -->
-  <button onclick="selectCorridor('USD', 'KES')" class="bg-slate-900/80 hover:bg-slate-800 border border-slate-800 hover:border-emerald-500/50 p-3 rounded-xl text-left transition group" title="Transfer USD to KES - US diaspora money transfer & investment in Kenya">
+  <button onclick="selectCorridor('USD', 'KES')" class="bg-navy-900/80 hover:bg-navy-800 border border-navy-800 hover:border-emerald-500/50 p-3 rounded-xl text-left transition group" title="Transfer USD to KES - US diaspora money transfer & investment in Kenya">
     <div class="flex items-center justify-between mb-1">
       <span class="text-sm font-bold text-white group-hover:text-emerald-400 transition">USD ➔ KES</span>
-      <span class="text-xs"><span class="inline-flex items-center gap-1"><svg class="inline-block w-4 h-3 rounded-[2px] align-[-1px] shrink-0 shadow-xs" viewBox="0 0 24 16" aria-label="US"><rect width="24" height="16" fill="#B22234"/><path d="M0,2.3 H24 M0,5.5 H24 M0,8.7 H24 M0,11.9 H24 M0,15.1 H24" stroke="#FFFFFF" stroke-width="1.3"/><rect width="10.5" height="8.6" fill="#3C3B6E"/></svg> <span class="text-slate-500">➔</span> <svg class="inline-block w-4 h-3 rounded-[2px] align-[-1px] shrink-0 shadow-xs" viewBox="0 0 24 16" aria-label="KE"><rect width="24" height="4.8" fill="#000000"/><rect y="4.8" width="24" height="1.2" fill="#FFFFFF"/><rect y="6" width="24" height="4" fill="#BB0000"/><rect y="10" width="24" height="1.2" fill="#FFFFFF"/><rect y="11.2" width="24" height="4.8" fill="#006600"/><ellipse cx="12" cy="8" rx="2.1" ry="3.6" fill="#BB0000" stroke="#FFFFFF" stroke-width="0.7"/></svg></span></span>
+      <span class="text-xs"><span class="inline-flex items-center gap-1"><svg class="inline-block w-4 h-3 rounded-[2px] align-[-1px] shrink-0 shadow-xs" viewBox="0 0 24 16" aria-label="US"><rect width="24" height="16" fill="#B22234"/><path d="M0,2.3 H24 M0,5.5 H24 M0,8.7 H24 M0,11.9 H24 M0,15.1 H24" stroke="#FFFFFF" stroke-width="1.3"/><rect width="10.5" height="8.6" fill="#3C3B6E"/></svg> <span class="text-navy-500">➔</span> <svg class="inline-block w-4 h-3 rounded-[2px] align-[-1px] shrink-0 shadow-xs" viewBox="0 0 24 16" aria-label="KE"><rect width="24" height="4.8" fill="#000000"/><rect y="4.8" width="24" height="1.2" fill="#FFFFFF"/><rect y="6" width="24" height="4" fill="#BB0000"/><rect y="10" width="24" height="1.2" fill="#FFFFFF"/><rect y="11.2" width="24" height="4.8" fill="#006600"/><ellipse cx="12" cy="8" rx="2.1" ry="3.6" fill="#BB0000" stroke="#FFFFFF" stroke-width="0.7"/></svg></span></span>
     </div>
-    <p class="text-[11px] text-slate-400 leading-tight" data-i18n="corridorUsdKes">USA to Kenya</p>
+    <p class="text-xs text-navy-400 leading-tight" data-i18n="corridorUsdKes">USA to Kenya</p>
   </button>
 
   <!-- Corridor 9: USD -> NGN -->
-  <button onclick="selectCorridor('USD', 'NGN')" class="bg-slate-900/80 hover:bg-slate-800 border border-slate-800 hover:border-emerald-500/50 p-3 rounded-xl text-left transition group" title="Transfer USD to NGN - US diaspora high-yield real estate & banking in Lagos, Nigeria">
+  <button onclick="selectCorridor('USD', 'NGN')" class="bg-navy-900/80 hover:bg-navy-800 border border-navy-800 hover:border-emerald-500/50 p-3 rounded-xl text-left transition group" title="Transfer USD to NGN - US diaspora high-yield real estate & banking in Lagos, Nigeria">
     <div class="flex items-center justify-between mb-1">
       <span class="text-sm font-bold text-white group-hover:text-emerald-400 transition">USD ➔ NGN</span>
-      <span class="text-xs"><span class="inline-flex items-center gap-1"><svg class="inline-block w-4 h-3 rounded-[2px] align-[-1px] shrink-0 shadow-xs" viewBox="0 0 24 16" aria-label="US"><rect width="24" height="16" fill="#B22234"/><path d="M0,2.3 H24 M0,5.5 H24 M0,8.7 H24 M0,11.9 H24 M0,15.1 H24" stroke="#FFFFFF" stroke-width="1.3"/><rect width="10.5" height="8.6" fill="#3C3B6E"/></svg> <span class="text-slate-500">➔</span> <svg class="inline-block w-4 h-3 rounded-[2px] align-[-1px] shrink-0 shadow-xs" viewBox="0 0 24 16" aria-label="NG"><rect width="8" height="16" fill="#008751"/><rect x="8" width="8" height="16" fill="#FFFFFF"/><rect x="16" width="8" height="16" fill="#008751"/></svg></span></span>
+      <span class="text-xs"><span class="inline-flex items-center gap-1"><svg class="inline-block w-4 h-3 rounded-[2px] align-[-1px] shrink-0 shadow-xs" viewBox="0 0 24 16" aria-label="US"><rect width="24" height="16" fill="#B22234"/><path d="M0,2.3 H24 M0,5.5 H24 M0,8.7 H24 M0,11.9 H24 M0,15.1 H24" stroke="#FFFFFF" stroke-width="1.3"/><rect width="10.5" height="8.6" fill="#3C3B6E"/></svg> <span class="text-navy-500">➔</span> <svg class="inline-block w-4 h-3 rounded-[2px] align-[-1px] shrink-0 shadow-xs" viewBox="0 0 24 16" aria-label="NG"><rect width="8" height="16" fill="#008751"/><rect x="8" width="8" height="16" fill="#FFFFFF"/><rect x="16" width="8" height="16" fill="#008751"/></svg></span></span>
     </div>
-    <p class="text-[11px] text-slate-400 leading-tight" data-i18n="corridorUsdNgn">USA to Nigeria</p>
+    <p class="text-xs text-navy-400 leading-tight" data-i18n="corridorUsdNgn">USA to Nigeria</p>
   </button>
 
   <!-- Corridor 10: USD -> XOF -->
-  <button onclick="selectCorridor('USD', 'XOF')" class="bg-slate-900/80 hover:bg-slate-800 border border-slate-800 hover:border-emerald-500/50 p-3 rounded-xl text-left transition group" title="Transfer USD to XOF - US diaspora luxury property financing in Abidjan & Dakar">
+  <button onclick="selectCorridor('USD', 'XOF')" class="bg-navy-900/80 hover:bg-navy-800 border border-navy-800 hover:border-emerald-500/50 p-3 rounded-xl text-left transition group" title="Transfer USD to XOF - US diaspora luxury property financing in Abidjan & Dakar">
     <div class="flex items-center justify-between mb-1">
       <span class="text-sm font-bold text-white group-hover:text-emerald-400 transition">USD ➔ XOF</span>
-      <span class="text-xs"><span class="inline-flex items-center gap-1"><svg class="inline-block w-4 h-3 rounded-[2px] align-[-1px] shrink-0 shadow-xs" viewBox="0 0 24 16" aria-label="US"><rect width="24" height="16" fill="#B22234"/><path d="M0,2.3 H24 M0,5.5 H24 M0,8.7 H24 M0,11.9 H24 M0,15.1 H24" stroke="#FFFFFF" stroke-width="1.3"/><rect width="10.5" height="8.6" fill="#3C3B6E"/></svg> <span class="text-slate-500">➔</span> <svg class="inline-block w-4 h-3 rounded-[2px] align-[-1px] shrink-0 shadow-xs" viewBox="0 0 24 16" aria-label="SN"><rect width="8" height="16" fill="#00853F"/><rect x="8" width="8" height="16" fill="#FDEF42"/><rect x="16" width="8" height="16" fill="#E31B23"/><polygon points="12,5.6 12.7,7.7 14.9,7.7 13.1,9 13.8,11.1 12,9.8 10.2,11.1 10.9,9 9.1,7.7 11.3,7.7" fill="#00853F"/></svg> <svg class="inline-block w-4 h-3 rounded-[2px] align-[-1px] shrink-0 shadow-xs" viewBox="0 0 24 16" aria-label="CI"><rect width="8" height="16" fill="#F77F00"/><rect x="8" width="8" height="16" fill="#FFFFFF"/><rect x="16" width="8" height="16" fill="#009E60"/></svg></span></span>
+      <span class="text-xs"><span class="inline-flex items-center gap-1"><svg class="inline-block w-4 h-3 rounded-[2px] align-[-1px] shrink-0 shadow-xs" viewBox="0 0 24 16" aria-label="US"><rect width="24" height="16" fill="#B22234"/><path d="M0,2.3 H24 M0,5.5 H24 M0,8.7 H24 M0,11.9 H24 M0,15.1 H24" stroke="#FFFFFF" stroke-width="1.3"/><rect width="10.5" height="8.6" fill="#3C3B6E"/></svg> <span class="text-navy-500">➔</span> <svg class="inline-block w-4 h-3 rounded-[2px] align-[-1px] shrink-0 shadow-xs" viewBox="0 0 24 16" aria-label="SN"><rect width="8" height="16" fill="#00853F"/><rect x="8" width="8" height="16" fill="#FDEF42"/><rect x="16" width="8" height="16" fill="#E31B23"/><polygon points="12,5.6 12.7,7.7 14.9,7.7 13.1,9 13.8,11.1 12,9.8 10.2,11.1 10.9,9 9.1,7.7 11.3,7.7" fill="#00853F"/></svg> <svg class="inline-block w-4 h-3 rounded-[2px] align-[-1px] shrink-0 shadow-xs" viewBox="0 0 24 16" aria-label="CI"><rect width="8" height="16" fill="#F77F00"/><rect x="8" width="8" height="16" fill="#FFFFFF"/><rect x="16" width="8" height="16" fill="#009E60"/></svg></span></span>
     </div>
-    <p class="text-[11px] text-slate-400 leading-tight" data-i18n="corridorUsdXof">USA to West Africa</p>
+    <p class="text-xs text-navy-400 leading-tight" data-i18n="corridorUsdXof">USA to West Africa</p>
   </button>
 
   <!-- Corridor 11: CAD -> XOF -->
-  <button onclick="selectCorridor('CAD', 'XOF')" class="bg-slate-900/80 hover:bg-slate-800 border border-slate-800 hover:border-emerald-500/50 p-3 rounded-xl text-left transition group" title="Transfer CAD to XOF - Canadian diaspora mortgages & savings in Francophone West Africa">
+  <button onclick="selectCorridor('CAD', 'XOF')" class="bg-navy-900/80 hover:bg-navy-800 border border-navy-800 hover:border-emerald-500/50 p-3 rounded-xl text-left transition group" title="Transfer CAD to XOF - Canadian diaspora mortgages & savings in Francophone West Africa">
     <div class="flex items-center justify-between mb-1">
       <span class="text-sm font-bold text-white group-hover:text-emerald-400 transition">CAD ➔ XOF</span>
-      <span class="text-xs"><span class="inline-flex items-center gap-1"><svg class="inline-block w-4 h-3 rounded-[2px] align-[-1px] shrink-0 shadow-xs" viewBox="0 0 24 16" aria-label="CA"><rect width="6" height="16" fill="#FF0000"/><rect x="6" width="12" height="16" fill="#FFFFFF"/><rect x="18" width="6" height="16" fill="#FF0000"/><circle cx="12" cy="8" r="2.6" fill="#FF0000"/></svg> <span class="text-slate-500">➔</span> <svg class="inline-block w-4 h-3 rounded-[2px] align-[-1px] shrink-0 shadow-xs" viewBox="0 0 24 16" aria-label="SN"><rect width="8" height="16" fill="#00853F"/><rect x="8" width="8" height="16" fill="#FDEF42"/><rect x="16" width="8" height="16" fill="#E31B23"/><polygon points="12,5.6 12.7,7.7 14.9,7.7 13.1,9 13.8,11.1 12,9.8 10.2,11.1 10.9,9 9.1,7.7 11.3,7.7" fill="#00853F"/></svg> <svg class="inline-block w-4 h-3 rounded-[2px] align-[-1px] shrink-0 shadow-xs" viewBox="0 0 24 16" aria-label="CI"><rect width="8" height="16" fill="#F77F00"/><rect x="8" width="8" height="16" fill="#FFFFFF"/><rect x="16" width="8" height="16" fill="#009E60"/></svg></span></span>
+      <span class="text-xs"><span class="inline-flex items-center gap-1"><svg class="inline-block w-4 h-3 rounded-[2px] align-[-1px] shrink-0 shadow-xs" viewBox="0 0 24 16" aria-label="CA"><rect width="6" height="16" fill="#FF0000"/><rect x="6" width="12" height="16" fill="#FFFFFF"/><rect x="18" width="6" height="16" fill="#FF0000"/><circle cx="12" cy="8" r="2.6" fill="#FF0000"/></svg> <span class="text-navy-500">➔</span> <svg class="inline-block w-4 h-3 rounded-[2px] align-[-1px] shrink-0 shadow-xs" viewBox="0 0 24 16" aria-label="SN"><rect width="8" height="16" fill="#00853F"/><rect x="8" width="8" height="16" fill="#FDEF42"/><rect x="16" width="8" height="16" fill="#E31B23"/><polygon points="12,5.6 12.7,7.7 14.9,7.7 13.1,9 13.8,11.1 12,9.8 10.2,11.1 10.9,9 9.1,7.7 11.3,7.7" fill="#00853F"/></svg> <svg class="inline-block w-4 h-3 rounded-[2px] align-[-1px] shrink-0 shadow-xs" viewBox="0 0 24 16" aria-label="CI"><rect width="8" height="16" fill="#F77F00"/><rect x="8" width="8" height="16" fill="#FFFFFF"/><rect x="16" width="8" height="16" fill="#009E60"/></svg></span></span>
     </div>
-    <p class="text-[11px] text-slate-400 leading-tight" data-i18n="corridorCadXof">Canada to West Africa</p>
+    <p class="text-xs text-navy-400 leading-tight" data-i18n="corridorCadXof">Canada to West Africa</p>
   </button>
 
   <!-- Corridor 12: EUR -> TND -->
-  <button onclick="selectCorridor('EUR', 'TND')" class="bg-slate-900/80 hover:bg-slate-800 border border-slate-800 hover:border-emerald-500/50 p-3 rounded-xl text-left transition group" title="Transfer EUR to TND - Secondary residence & bank savings in Tunisia from France & Europe">
+  <button onclick="selectCorridor('EUR', 'TND')" class="bg-navy-900/80 hover:bg-navy-800 border border-navy-800 hover:border-emerald-500/50 p-3 rounded-xl text-left transition group" title="Transfer EUR to TND - Secondary residence & bank savings in Tunisia from France & Europe">
     <div class="flex items-center justify-between mb-1">
       <span class="text-sm font-bold text-white group-hover:text-emerald-400 transition">EUR ➔ TND</span>
-      <span class="text-xs"><span class="inline-flex items-center gap-1"><svg class="inline-block w-4 h-3 rounded-[2px] align-[-1px] shrink-0 shadow-xs" viewBox="0 0 24 16" aria-label="EU"><rect width="24" height="16" fill="#003399"/><circle cx="12" cy="8" r="4.5" fill="none" stroke="#FFCC00" stroke-width="1.2" stroke-dasharray="0.9 1.45"/></svg> <span class="text-slate-500">➔</span> <svg class="inline-block w-4 h-3 rounded-[2px] align-[-1px] shrink-0 shadow-xs" viewBox="0 0 24 16" aria-label="TN"><rect width="24" height="16" fill="#E70013"/><circle cx="12" cy="8" r="4.3" fill="#FFFFFF"/><circle cx="12.5" cy="8" r="3.1" fill="#E70013"/><circle cx="13.2" cy="8" r="2.4" fill="#FFFFFF"/><polygon points="13.8,6.5 14.2,7.6 15.3,7.6 14.4,8.2 14.7,9.3 13.8,8.7 12.9,9.3 13.2,8.2 12.3,7.6 13.4,7.6" fill="#E70013"/></svg></span></span>
+      <span class="text-xs"><span class="inline-flex items-center gap-1"><svg class="inline-block w-4 h-3 rounded-[2px] align-[-1px] shrink-0 shadow-xs" viewBox="0 0 24 16" aria-label="EU"><rect width="24" height="16" fill="#003399"/><circle cx="12" cy="8" r="4.5" fill="none" stroke="#FFCC00" stroke-width="1.2" stroke-dasharray="0.9 1.45"/></svg> <span class="text-navy-500">➔</span> <svg class="inline-block w-4 h-3 rounded-[2px] align-[-1px] shrink-0 shadow-xs" viewBox="0 0 24 16" aria-label="TN"><rect width="24" height="16" fill="#E70013"/><circle cx="12" cy="8" r="4.3" fill="#FFFFFF"/><circle cx="12.5" cy="8" r="3.1" fill="#E70013"/><circle cx="13.2" cy="8" r="2.4" fill="#FFFFFF"/><polygon points="13.8,6.5 14.2,7.6 15.3,7.6 14.4,8.2 14.7,9.3 13.8,8.7 12.9,9.3 13.2,8.2 12.3,7.6 13.4,7.6" fill="#E70013"/></svg></span></span>
     </div>
-    <p class="text-[11px] text-slate-400 leading-tight" data-i18n="corridorEurTnd">France / Europe to Tunisia</p>
+    <p class="text-xs text-navy-400 leading-tight" data-i18n="corridorEurTnd">France / Europe to Tunisia</p>
   </button>
 </div>
   </section>
@@ -489,87 +503,20 @@ body.light-mode #btnToggleVoice {
 
 </main>
 
-<!-- Modals -->
-<div id="modal-about" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
-  <div class="bg-slate-900 border border-slate-700 text-slate-100 rounded-xl p-6 w-full max-w-2xl max-h-[85vh] overflow-y-auto shadow-2xl relative">
-    <button onclick="closeModal('modal-about')" data-i18n="closeBtn" class="absolute top-4 right-4 text-slate-400 hover:text-white text-sm font-semibold flex items-center gap-1 bg-slate-800 px-3 py-1.5 rounded-lg border border-slate-700 transition">✕ CLOSE</button>
-    <h2 data-i18n="aboutTitle" class="text-2xl font-bold mb-4 text-emerald-400 border-b border-slate-800 pb-2">About Xaalya</h2>
-    <div class="space-y-4 text-sm text-slate-300 leading-relaxed">
-      <p data-i18n="aboutP1">Xaalya was born out of a simple realisation: the African diaspora deserves completely transparent, impartial and free access to the best money transfer solutions.</p>
-      <h3 data-i18n="aboutH_mission" class="font-semibold text-emerald-400 text-base">Our mission:</h3>
-      <p data-i18n="aboutP_mission">To enable you to compare exchange rates and hidden fees for transfers to 42 African currencies in real time.</p>
-      <h3 data-i18n="aboutH_commitment" class="font-semibold text-emerald-400 text-base">Our commitment:</h3>
-      <p data-i18n="aboutP_commitment">To ensure that every cent sent actually benefits your loved ones.</p>
-      <p class="pt-2"><a href="#" onclick="closeModal('modal-about'); openModal('modal-model'); return false;" data-i18n="aboutLinkModel" class="text-emerald-400 hover:underline font-semibold">Want to understand our ethics? Find out more about our model and our independence ➔</a></p>
+  <footer class="border-t border-navy-800/80 bg-navy-950 py-6 text-sm text-navy-400">
+    <div class="w-full mx-auto px-4 sm:px-8 lg:px-12 flex flex-col sm:flex-row items-center justify-between gap-3">
+      <p data-i18n="footerCopy">© 2026 Xaalya. All rights reserved.</p>
+      <nav aria-label="Legal information" class="flex flex-wrap items-center justify-center gap-x-3 gap-y-1">
+        <a href="/contact.html" data-i18n="navContact" class="text-navy-300 hover:text-emerald-400 transition-colors">Contact</a>
+        <span aria-hidden="true" class="text-navy-600">|</span>
+        <a href="/transparence.html" data-i18n="navTransparency" class="text-navy-300 hover:text-emerald-400 transition-colors">Transparency &amp; Legal Notice</a>
+        <span aria-hidden="true" class="text-navy-600">|</span>
+        <a href="/confidentialite.html" data-i18n="navPrivacy" class="text-navy-300 hover:text-emerald-400 transition-colors">Privacy</a>
+      </nav>
     </div>
-  </div>
-</div>
-
-<!-- Modal Modèle -->
-<div id="modal-model" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
-  <div class="bg-slate-900 border border-slate-700 text-slate-100 rounded-xl p-6 w-full max-w-3xl max-h-[85vh] overflow-y-auto shadow-2xl relative">
-    <button onclick="closeModal('modal-model')" data-i18n="closeBtn" class="absolute top-4 right-4 text-slate-400 hover:text-white text-sm font-semibold flex items-center gap-1 bg-slate-800 px-3 py-1.5 rounded-lg border border-slate-700 transition">✕ CLOSE</button>
-    <h2 data-i18n="modelTitle" class="text-2xl font-bold mb-4 text-emerald-400 border-b border-slate-800 pb-2">Notre modèle et notre indépendance</h2>
-    <div class="space-y-4 text-sm text-slate-300 leading-relaxed">
-      <p data-i18n="modelLead"></p>
-      <p data-i18n="modelSubLead"></p>
-      <p class="text-xs text-emerald-400 font-semibold" data-i18n="modelUpdate"></p>
-      <h3 class="font-semibold text-emerald-400 text-base mt-4" data-i18n="modelS1T"></h3>
-      <p data-i18n="modelS1D"></p>
-      <p data-i18n="modelS1Sub"></p>
-      <h3 class="font-semibold text-emerald-400 text-base mt-4" data-i18n="modelS2T"></h3>
-      <p data-i18n="modelS2Sub" class="italic text-slate-400"></p>
-      <ul class="list-disc pl-5 space-y-2">
-        <li data-i18n="modelRef1"></li>
-        <li data-i18n="modelRef2"></li>
-        <li data-i18n="modelRef3"></li>
-        <li data-i18n="modelRef4"></li>
-        <li data-i18n="modelRef5"></li>
-      </ul>
-    </div>
-  </div>
-</div>
-
-<!-- Modal FAQ -->
-<div id="modal-faq" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
-  <div class="bg-slate-900 border border-slate-700 text-slate-100 rounded-xl p-6 w-full max-w-2xl max-h-[85vh] overflow-y-auto shadow-2xl relative">
-    <button onclick="closeModal('modal-faq')" data-i18n="closeBtn" class="absolute top-4 right-4 text-slate-400 hover:text-white text-sm font-semibold flex items-center gap-1 bg-slate-800 px-3 py-1.5 rounded-lg border border-slate-700 transition">✕ CLOSE</button>
-    <h2 data-i18n="faqTitle" class="text-2xl font-bold mb-6 text-emerald-400 border-b border-slate-800 pb-2">Frequently Asked Questions</h2>
-    <div class="space-y-5 text-sm text-slate-300">
-      <div><h3 data-i18n="faqQ1" class="font-semibold text-emerald-400 text-base mb-1"></h3><p data-i18n="faqA1"></p></div>
-      <div><h3 data-i18n="faqQ2" class="font-semibold text-emerald-400 text-base mb-1"></h3><p data-i18n="faqA2"></p></div>
-      <div><h3 data-i18n="faqQ3" class="font-semibold text-emerald-400 text-base mb-1"></h3><p data-i18n="faqA3"></p></div>
-      <div><h3 data-i18n="faqQ4" class="font-semibold text-emerald-400 text-base mb-1"></h3><p data-i18n="faqA4"></p></div>
-    </div>
-  </div>
-</div>
-
-<!-- Modal Sécurité -->
-<div id="modal-security" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
-  <div class="bg-slate-900 border border-slate-700 text-slate-100 rounded-xl p-6 w-full max-w-2xl max-h-[85vh] overflow-y-auto shadow-2xl relative">
-    <button onclick="closeModal('modal-security')" data-i18n="closeBtn" class="absolute top-4 right-4 text-slate-400 hover:text-white text-sm font-semibold flex items-center gap-1 bg-slate-800 px-3 py-1.5 rounded-lg border border-slate-700 transition">✕ CLOSE</button>
-    <h2 data-i18n="secTitle" class="text-2xl font-bold mb-4 text-emerald-400 border-b border-slate-800 pb-2">Security</h2>
-    <div class="space-y-4 text-sm text-slate-300 leading-relaxed">
-      <p data-i18n="secIntro"></p>
-      <h3 class="font-semibold text-emerald-400 text-base" data-i18n="secH1"></h3><p data-i18n="secP1"></p>
-      <h3 class="font-semibold text-emerald-400 text-base" data-i18n="secH2"></h3><p data-i18n="secP2"></p>
-      <h3 class="font-semibold text-emerald-400 text-base" data-i18n="secH3"></h3><p data-i18n="secP3"></p>
-    </div>
-  </div>
-</div>
-
-<footer class="border-t border-slate-800/80 bg-slate-950 py-8 text-center text-xs text-slate-500 space-y-2">
-  <div class="max-w-4xl mx-auto px-4 space-y-2">
-    <p data-i18n="footerCopy">© 2026 Xaalya. All rights reserved.</p>
-  </div>
-</footer>
-
-<!-- Ingestion du fichier i18n.js externe -->
-<script src="i18n.js"></script>
+  </footer>
 
 <script>
-let OPERATEURS = [];
-let tauxDeChange = {};
 let currentLang = 'en';
 
 const REGION_LABELS = { EUR: "Euro Zone (€)", USD: "United States ($)", CAD: "Canada ($)", GBP: "United Kingdom (£)", CNY: "China (¥)", CHF: "Switzerland (CHF)", AED: "UAE (د.إ)", XOF: "West African CFA", XAF: "Central African CFA", NGN: "Nigerian Naira", GHS: "Ghanaian Cedi", KES: "Kenyan Shilling", MAD: "Moroccan Dirham", DZD: "Algerian Dinar", TND: "Tunisian Dinar", ZAR: "South African Rand", LYD: "Libyan Dinar", EGP: "Egyptian Pound", TZS: "Tanzanian Shilling", UGX: "Ugandan Shilling", RWF: "Rwandan Franc", BIF: "Burundian Franc", ETB: "Ethiopian Birr", SOS: "Somali Shilling", DJF: "Djiboutian Franc", ERN: "Eritrean Nakfa", SSP: "South Sudanese Pound", SDG: "Sudanese Pound", NAD: "Namibian Dollar", BWP: "Botswana Pula", ZMW: "Zambian Kwacha", MWK: "Malawian Kwacha", MZN: "Mozambican Metical", ZWG: "Zimbabwe Gold", LSL: "Lesotho Loti", SZL: "Swazi Lilangeni", AOA: "Angolan Kwanza", GMD: "Gambian Dalasi", GNF: "Guinean Franc", LRD: "Liberian Dollar", SLE: "Sierra Leonean Leone", CVE: "Cape Verdean Escudo", MRU: "Mauritanian Ouguiya", MGA: "Malagasy Ariary", MUR: "Mauritian Rupee", SCR: "Seychellois Rupee", KMF: "Comorian Franc" };
@@ -586,7 +533,7 @@ const TRANSLATIONS = {
     thRank: "Rang", thOperator: "Opérateur", thRate: "Taux de change", thFee: "Frais de transfert", thReceived: "Montant reçu", thDelivery: "Délai estimé", thAction: "Action",
     btnSend: "Envoyer ➔", freeFee: "Gratuit", instantDelay: "Instantané", bestRateBadge: "Le Moins Cher",
     footerCopy: "© 2026 Xaalya. Tous droits réservés.", closeBtn: "✕ FERMER", audioSuffix: "le moins cher",
-      navTransparency: "Transparence & Mentions Légales",
+      navTransparency: "Transparence & Mentions Légales", navPrivacy: "Confidentialité", topCorridorsTitle: "<span class=\"text-brand-400\">Top corridors :</span> transferts vers l'Afrique", topCorridorsSub: "Accès direct aux taux les plus demandés", corridorEurXof: "France / Europe vers Afrique de l'Ouest", corridorEurNgn: "France / Europe vers Nigeria", corridorGbpNgn: "Royaume-Uni vers Nigeria", corridorEurXaf: "France / Europe vers Afrique centrale", corridorEurMad: "France / Europe vers Maroc", corridorUsdGhs: "États-Unis vers Ghana", corridorEurKes: "France / Europe vers Kenya", corridorUsdKes: "États-Unis vers Kenya", corridorUsdNgn: "États-Unis vers Nigeria", corridorUsdXof: "États-Unis vers Afrique de l'Ouest", corridorCadXof: "Canada vers Afrique de l'Ouest", corridorEurTnd: "France / Europe vers Tunisie", navContact: "Contact", navPartners: "Partenaires",
       howWeCalculateLink: "[Comment calculons-nous cette estimation ?]",
       noOperatorAffiliation: "Xaalya n'a aucun lien commercial ou de partenariat avec aucun des opérateurs de transfert listés.",
       updatedOnLabel: "Actualisé le :"
@@ -601,91 +548,91 @@ const TRANSLATIONS = {
     thRank: "Rank", thOperator: "Operator", thRate: "Exchange Rate", thFee: "Transfer Fee", thReceived: "Amount Received", thDelivery: "Est. Time", thAction: "Action",
     btnSend: "Send ➔", freeFee: "Free", instantDelay: "Instant", bestRateBadge: "Cheapest",
     footerCopy: "© 2026 Xaalya. All rights reserved.", closeBtn: "✕ CLOSE", audioSuffix: "the cheapest",
-      navTransparency: "Transparency & Legal Notice",
+      navTransparency: "Transparency & Legal Notice", navPrivacy: "Privacy", topCorridorsTitle: "<span class=\"text-brand-400\">Top Corridors:</span> Transfers to Africa", topCorridorsSub: "Direct access to popular rates", corridorEurXof: "France / Europe to West Africa", corridorEurNgn: "France / Europe to Nigeria", corridorGbpNgn: "UK to Nigeria", corridorEurXaf: "France / Europe to Central Africa", corridorEurMad: "France / Europe to Morocco", corridorUsdGhs: "USA to Ghana", corridorEurKes: "France / Europe to Kenya", corridorUsdKes: "USA to Kenya", corridorUsdNgn: "USA to Nigeria", corridorUsdXof: "USA to West Africa", corridorCadXof: "Canada to West Africa", corridorEurTnd: "France / Europe to Tunisia", navContact: "Contact", navPartners: "Partners",
       howWeCalculateLink: "[How do we calculate this estimate?]",
       noOperatorAffiliation: "Xaalya has no commercial relationship or partnership with any of the listed transfer operators.",
       updatedOnLabel: "Updated on:"
     },
   zu: { badgeTitle: "INKAMPANI YAMAHHALA NEYEZIRO", logoSlogan: "Qhathanisa & Thumela kalula", navAbout: "Mayelana", navModel: "Imodeli Yethu", navFaq: "Imibuzo", navSecurity: "Ukuphepha", heroTitleTpl: "Uthumela i-{amount}{symbol} e-Afrika. Kukangakhi okufika?", heroSub: "Imihubhe engu-294 ivuselelwa ngesikhathi sangempela.", labelSource: "Imali ethunyelwayo:", labelTarget: "Imali eyemukelwayo:", labelAmount: "Inani:", statusConnected: "Kuguqulwe", resultsTitle: "Ukuqhathaniswa", resultsRank: "Kuhlelwe ngezinga", thRank: "Isikhundla", thOperator: "Inkampani", thRate: "Izinga", thFee: "Imali", thReceived: "Inani", thDelivery: "Isikhathi", thAction: "Isenzo", btnSend: "Thumela ➔", freeFee: "Mahhala", instantDelay: "Ngokushesha", bestRateBadge: "Eshibhe", footerCopy: "© 2026 Xaalya.", closeBtn: "✕ VALA", audioSuffix: "eshibhe kakhulu",
-      navTransparency: "Ukungafihli Nezaziso Zomthetho",
+      navTransparency: "Ukungafihli Nezaziso Zomthetho", navPrivacy: "Ubumfihlo", navPartners: "Ozakwethu", topCorridorsTitle: "<span class=\"text-brand-400\">Imizila edumile:</span> ukuthumela imali e-Afrika", topCorridorsSub: "Finyelela ngqo kumanani afunwa kakhulu", corridorEurXof: "iFrance / iYurophu → iNtshonalanga ne-Afrika", corridorEurNgn: "iFrance / iYurophu → iNigeria", corridorGbpNgn: "i-UK → iNigeria", corridorEurXaf: "iFrance / iYurophu → Maphakathi ne-Afrika", corridorEurMad: "iFrance / iYurophu → iMorocco", corridorUsdGhs: "i-USA → iGhana", corridorEurKes: "iFrance / iYurophu → iKenya", corridorUsdKes: "i-USA → iKenya", corridorUsdNgn: "i-USA → iNigeria", corridorUsdXof: "i-USA → iNtshonalanga ne-Afrika", corridorCadXof: "iCanada → iNtshonalanga ne-Afrika", corridorEurTnd: "iFrance / iYurophu → iTunisia", navContact: "Xhumana nathi",
       howWeCalculateLink: "[Sikubala kanjani lesi silinganiso?]",
       noOperatorAffiliation: "I-Xaalya ayinabudlelwane bezentengiso noma ubambiswano nanoma yiziphi izinkampani zokudlulisa imali ezibalwe lapha.",
       updatedOnLabel: "Kubuyekezwe ngomhla:"
     },
   ln: { badgeTitle: "MOPESIPASO YA SOLO", logoSlogan: "Kokokanisa & Kotinda", navAbout: "Makambo", navModel: "Model na Biso", navFaq: "Mituna", navSecurity: "Bokengi", heroTitleTpl: "Ozali kotinda {amount}{symbol} na Afrika. Ndenge nini?", heroSub: "Nzelá 294.", labelSource: "Mbongo:", labelTarget: "Mbongo ya koyamba:", labelAmount: "Motuya:", statusConnected: "Ekitisami", resultsTitle: "Kokokanisa", resultsRank: "Ebongisami", thRank: "Esika", thOperator: "Kompani", thRate: "Motuya", thFee: "Fɔti", thReceived: "Motuya", thDelivery: "Ntango", thAction: "Kosala", btnSend: "Tinda ➔", freeFee: "Efuti te", instantDelay: "Na mbala moko", bestRateBadge: "Ere moke", footerCopy: "© 2026 Xaalya.", closeBtn: "✕ KANGISA", audioSuffix: "ya ntalo moke",
-      navTransparency: "Polele & Maloba ya Mibeko",
+      navTransparency: "Polele & Maloba ya Mibeko", navPrivacy: "Sekele", navContact: "Kosolola na biso", topCorridorsTitle: "<span class=\"text-brand-400\">Banzela oyo eyebani mingi:</span> kotinda mbongo na Afrika", topCorridorsSub: "Kɔta mbala moko na ba taux oyo bato balukaka mingi", corridorEurXof: "Falansé / Mpoto → Afrika ya Ouest", corridorEurNgn: "Falansé / Mpoto → Nizeria", corridorGbpNgn: "Angleterre → Nizeria", corridorEurXaf: "Falansé / Mpoto → Afrika ya katikati", corridorEurMad: "Falansé / Mpoto → Marɔkɛ", corridorUsdGhs: "Ameriki → Gana", corridorEurKes: "Falansé / Mpoto → Kenya", corridorUsdKes: "Ameriki → Kenya", corridorUsdNgn: "Ameriki → Nizeria", corridorUsdXof: "Ameriki → Afrika ya Ouest", corridorCadXof: "Kanada → Afrika ya Ouest", corridorEurTnd: "Falansé / Mpoto → Tunizi", navPartners: "Partenaires",
       howWeCalculateLink: "[Ndenge nini tosalaka bokanisi oyo?]",
       noOperatorAffiliation: "Xaalya ezali na boyokani ya mombongo to ya kosala elongo te na mosali moko te ya kotinda mbongo oyo atángami.",
       updatedOnLabel: "Etiamisami na mokolo ya:"
     },
   sn: { badgeTitle: "MUCHANANIDZI WEMAHARA", logoSlogan: "Enzanisai & Mutumire", navAbout: "Nezve", navModel: "Mhando Yedu", navFaq: "Mibvuniko", navSecurity: "Chengetedzo", heroTitleTpl: "Uri kutuma {amount}{symbol} kuAfrica. Zvii?", heroSub: "Nzira 294.", labelSource: "Mari:", labelTarget: "Mari inogamuchirwa:", labelAmount: "Mari:", statusConnected: "Yakashandurwa", resultsTitle: "Kufananidza", resultsRank: "Yakarongwa", thRank: "Chinzvimbo", thOperator: "Kambani", thRate: "Mutengo", thFee: "Mutero", thReceived: "Mari", thDelivery: "Nguva", thAction: "Chiito", btnSend: "Tumira ➔", freeFee: "Mahara", instantDelay: "Pakarepo", bestRateBadge: "Yakachipa", footerCopy: "© 2026 Xaalya.", closeBtn: "✕ VHARAI", audioSuffix: "yakachipa zvikuru",
-      navTransparency: "Kujeka & Zviziviso Zvemutemo",
+      navTransparency: "Kujeka & Zviziviso Zvemutemo", navPrivacy: "Zvakavanzika", navPartners: "Vadyidzana", navContact: "Taurai nesu", topCorridorsTitle: "<span class=\"text-brand-400\">Nzira dzinonyanya kushandiswa:</span> kutumira mari kuAfrica", topCorridorsSub: "Svika zvakananga pamareti anonyanya kutsvakwa", corridorEurXof: "France / Yuropu → Africa yekuMadokero", corridorEurNgn: "France / Yuropu → Nigeria", corridorGbpNgn: "Bhiriteni → Nigeria", corridorEurXaf: "France / Yuropu → Africa yepakati", corridorEurMad: "France / Yuropu → Morocco", corridorUsdGhs: "Amerika → Ghana", corridorEurKes: "France / Yuropu → Kenya", corridorUsdKes: "Amerika → Kenya", corridorUsdNgn: "Amerika → Nigeria", corridorUsdXof: "Amerika → Africa yekuMadokero", corridorCadXof: "Kanada → Africa yekuMadokero", corridorEurTnd: "France / Yuropu → Tunisia",
       howWeCalculateLink: "[Tinoiverenga sei fungidziro iyi?]",
       noOperatorAffiliation: "Xaalya haina hukama hwekutengeserana kana kudyidzana nechero kambani yekutumira mari yakanyorwa.",
       updatedOnLabel: "Yavandudzwa musi wa:"
     },
   de: { badgeTitle: "KOSTENLOSER & UNABHÄNGIGER VERGLEICH", logoSlogan: "Einfach vergleichen", navAbout: "Über uns", navModel: "Unser Modell", navFaq: "FAQ", navSecurity: "Sicherheit", heroTitleTpl: "Sie senden {amount}{symbol} nach Afrika. Wie viel kommt an?", heroSub: "294 Korridore.", labelSource: "Sende-Währung:", labelTarget: "Empfangs-Währung:", labelAmount: "Betrag:", statusConnected: "Umgerechnet", resultsTitle: "Anbietervergleich", resultsRank: "Nach Nettobetrag", thRank: "Rang", thOperator: "Anbieter", thRate: "Wechselkurs", thFee: "Gebühr", thReceived: "Empfangener Betrag", thDelivery: "Zeit", thAction: "Aktion", btnSend: "Senden ➔", freeFee: "Kostenlos", instantDelay: "Sofort", bestRateBadge: "Am günstigsten", footerCopy: "© 2026 Xaalya.", closeBtn: "✕ SCHLIESSEN", audioSuffix: "am günstigsten",
-      navTransparency: "Transparenz & Impressum",
+      navTransparency: "Transparenz & Impressum", navPrivacy: "Datenschutz", navPartners: "Partner", topCorridorsTitle: "<span class=\"text-brand-400\">Top-Korridore:</span> Überweisungen nach Afrika", topCorridorsSub: "Direkter Zugriff auf gefragte Kurse", corridorEurXof: "Frankreich / Europa nach Westafrika", corridorEurNgn: "Frankreich / Europa nach Nigeria", corridorGbpNgn: "Vereinigtes Königreich nach Nigeria", corridorEurXaf: "Frankreich / Europa nach Zentralafrika", corridorEurMad: "Frankreich / Europa nach Marokko", corridorUsdGhs: "USA nach Ghana", corridorEurKes: "Frankreich / Europa nach Kenia", corridorUsdKes: "USA nach Kenia", corridorUsdNgn: "USA nach Nigeria", corridorUsdXof: "USA nach Westafrika", corridorCadXof: "Kanada nach Westafrika", corridorEurTnd: "Frankreich / Europa nach Tunesien", navContact: "Kontakt",
       howWeCalculateLink: "[Wie berechnen wir diese Schätzung?]",
       noOperatorAffiliation: "Xaalya steht in keiner geschäftlichen Beziehung oder Partnerschaft mit einem der aufgeführten Transferanbieter.",
       updatedOnLabel: "Aktualisiert am:"
     },
   ar: { badgeTitle: "مقارن مجاني ومستقل", logoSlogan: "قارن وحول بكل سهولة", navAbout: "عن المنصة", navModel: "نموذجنا", navFaq: "الأسئلة الشائعة", navSecurity: "الأمان", heroTitleTpl: "أنت ترسل {amount}{symbol} إلى أفريقيا. كم يصل؟", heroSub: "294 ممرًا ماليًا.", labelSource: "عملة الإرسال:", labelTarget: "عملة الاستلام:", labelAmount: "المبلغ:", statusConnected: "محولة بالأسعار العالمية", resultsTitle: "مقارنة المشغلين", resultsRank: "مرتبة حسب أفضل مبلغ", thRank: "الترتيب", thOperator: "الشركة", thRate: "سعر الصرف", thFee: "رسوم التحويل", thReceived: "المبلغ المستلم", thDelivery: "الوقت المقدر", thAction: "الإجراء", btnSend: "إرسال ➔", freeFee: "مجاناً", instantDelay: "فوري", bestRateBadge: "الأرخص", footerCopy: "© 2026 Xaalya.", closeBtn: "✕ إغلاق", audioSuffix: "الأرخص",
-      navTransparency: "الشفافية والإشعارات القانونية",
+      navTransparency: "الشفافية والإشعارات القانونية", navPrivacy: "الخصوصية", navPartners: "الشركاء", topCorridorsTitle: "<span class=\"text-brand-400\">أبرز الممرات:</span> التحويلات إلى أفريقيا", topCorridorsSub: "وصول مباشر إلى الأسعار الأكثر طلبًا", corridorEurXof: "من فرنسا / أوروبا إلى غرب أفريقيا", corridorEurNgn: "من فرنسا / أوروبا إلى نيجيريا", corridorGbpNgn: "من المملكة المتحدة إلى نيجيريا", corridorEurXaf: "من فرنسا / أوروبا إلى وسط أفريقيا", corridorEurMad: "من فرنسا / أوروبا إلى المغرب", corridorUsdGhs: "من الولايات المتحدة إلى غانا", corridorEurKes: "من فرنسا / أوروبا إلى كينيا", corridorUsdKes: "من الولايات المتحدة إلى كينيا", corridorUsdNgn: "من الولايات المتحدة إلى نيجيريا", corridorUsdXof: "من الولايات المتحدة إلى غرب أفريقيا", corridorCadXof: "من كندا إلى غرب أفريقيا", corridorEurTnd: "من فرنسا / أوروبا إلى تونس", navContact: "اتصل بنا",
       howWeCalculateLink: "[كيف نحسب هذا التقدير؟]",
       noOperatorAffiliation: "ليس لدى Xaalya أي علاقة تجارية أو شراكة مع أي من جهات تحويل الأموال المدرجة.",
       updatedOnLabel: "محدّث بتاريخ:"
     },
   pt: { badgeTitle: "COMPARADOR GRATUITO E INDEPENDENTE", logoSlogan: "Compare e transfira", navAbout: "Sobre", navModel: "Nosso Modelo", navFaq: "FAQ", navSecurity: "Segurança", heroTitleTpl: "Você envia {amount}{symbol} para a África. Quanto chega?", heroSub: "294 corredores.", labelSource: "Moeda de envio:", labelTarget: "Moeda de recebimento:", labelAmount: "Valor enviado:", statusConnected: "Convertido às taxas mundiais", resultsTitle: "Comparação de operadoras", resultsRank: "Classificado pela melhor taxa", thRank: "Posição", thOperator: "Operadora", thRate: "Taxa de Câmbio", thFee: "Taxa de Envio", thReceived: "Valor Recebido", thDelivery: "Tempo Estimado", thAction: "Ação", btnSend: "Enviar ➔", freeFee: "Gratuito", instantDelay: "Instantâneo", bestRateBadge: "Mais Barato", footerCopy: "© 2026 Xaalya.", closeBtn: "✕ FECHAR", audioSuffix: "o mais barato",
-      navTransparency: "Transparência e Avisos Legais",
+      navTransparency: "Transparência e Avisos Legais", navPrivacy: "Privacidade", navPartners: "Parceiros", topCorridorsTitle: "<span class=\"text-brand-400\">Corredores em destaque:</span> transferências para África", topCorridorsSub: "Acesso direto às taxas mais procuradas", corridorEurXof: "França / Europa para África Ocidental", corridorEurNgn: "França / Europa para Nigéria", corridorGbpNgn: "Reino Unido para Nigéria", corridorEurXaf: "França / Europa para África Central", corridorEurMad: "França / Europa para Marrocos", corridorUsdGhs: "EUA para Gana", corridorEurKes: "França / Europa para Quénia", corridorUsdKes: "EUA para Quénia", corridorUsdNgn: "EUA para Nigéria", corridorUsdXof: "EUA para África Ocidental", corridorCadXof: "Canadá para África Ocidental", corridorEurTnd: "França / Europa para Tunísia", navContact: "Contato",
       howWeCalculateLink: "[Como calculamos esta estimativa?]",
       noOperatorAffiliation: "A Xaalya não tem qualquer vínculo comercial ou parceria com nenhum dos operadores de transferência listados.",
       updatedOnLabel: "Atualizado em:"
     },
   es: { badgeTitle: "COMPARADOR GRATUITO E INDEPENDIENTE", logoSlogan: "Compare y transfiera", navAbout: "Acerca de", navModel: "Nuestro Modelo", navFaq: "FAQ", navSecurity: "Seguridad", heroTitleTpl: "Envías {amount}{symbol} a África. ¿Cuánto llega?", heroSub: "294 corredores.", labelSource: "Moneda de envío:", labelTarget: "Moneda de recepción:", labelAmount: "Monto enviado:", statusConnected: "Convertido a tasas mundiales", resultsTitle: "Comparativa de operadores", resultsRank: "Clasificado por mejor tasa", thRank: "Puesto", thOperator: "Operador", thRate: "Tipo de Cambio", thFee: "Comisión", thReceived: "Monto Recibido", thDelivery: "Tiempo Est.", thAction: "Acción", btnSend: "Enviar ➔", freeFee: "Gratis", instantDelay: "Instantáneo", bestRateBadge: "El Más Barato", footerCopy: "© 2026 Xaalya.", closeBtn: "✕ CERRAR", audioSuffix: "el más barato",
-      navTransparency: "Transparencia y Avisos Legales",
+      navTransparency: "Transparencia y Avisos Legales", navPrivacy: "Privacidad", navPartners: "Socios", topCorridorsTitle: "<span class=\"text-brand-400\">Corredores destacados:</span> envíos a África", topCorridorsSub: "Acceso directo a los tipos más consultados", corridorEurXof: "Francia / Europa a África Occidental", corridorEurNgn: "Francia / Europa a Nigeria", corridorGbpNgn: "Reino Unido a Nigeria", corridorEurXaf: "Francia / Europa a África Central", corridorEurMad: "Francia / Europa a Marruecos", corridorUsdGhs: "EE. UU. a Ghana", corridorEurKes: "Francia / Europa a Kenia", corridorUsdKes: "EE. UU. a Kenia", corridorUsdNgn: "EE. UU. a Nigeria", corridorUsdXof: "EE. UU. a África Occidental", corridorCadXof: "Canadá a África Occidental", corridorEurTnd: "Francia / Europa a Túnez", navContact: "Contacto",
       howWeCalculateLink: "[¿Cómo calculamos esta estimación?]",
       noOperatorAffiliation: "Xaalya no tiene ningún vínculo comercial ni asociación con ninguno de los operadores de transferencia listados.",
       updatedOnLabel: "Actualizado el:"
     },
   zh: { badgeTitle: "免费独立汇率比较平台", logoSlogan: "轻松比较与汇款", navAbout: "关于我们", navModel: "我们的模式", navFaq: "常见问题", navSecurity: "安全保障", heroTitleTpl: "您向非洲汇出 {amount}{symbol}。实际到账多少？", heroSub: "294条金融走廊实时更新。", labelSource: "汇出货币：", labelTarget: "收款货币：", labelAmount: "汇款金额：", statusConnected: "按全球实时汇率转换", resultsTitle: "服务商比较", resultsRank: "按最优净到账金额排序", thRank: "排名", thOperator: "汇款服务商", thRate: "实时汇率", thFee: "手续费", thReceived: "预计到账", thDelivery: "预计时间", thAction: "操作", btnSend: "去汇款 ➔", freeFee: "免费", instantDelay: "即时到账", bestRateBadge: "最划算", footerCopy: "© 2026 Xaalya.", closeBtn: "✕ 关闭", audioSuffix: "最划算",
-      navTransparency: "透明度与法律声明",
+      navTransparency: "透明度与法律声明", navPrivacy: "隐私", navPartners: "合作伙伴", topCorridorsTitle: "<span class=\"text-brand-400\">热门汇款路线：</span> 汇往非洲", topCorridorsSub: "直达热门汇率", corridorEurXof: "法国／欧洲 → 西非", corridorEurNgn: "法国／欧洲 → 尼日利亚", corridorGbpNgn: "英国 → 尼日利亚", corridorEurXaf: "法国／欧洲 → 中非", corridorEurMad: "法国／欧洲 → 摩洛哥", corridorUsdGhs: "美国 → 加纳", corridorEurKes: "法国／欧洲 → 肯尼亚", corridorUsdKes: "美国 → 肯尼亚", corridorUsdNgn: "美国 → 尼日利亚", corridorUsdXof: "美国 → 西非", corridorCadXof: "加拿大 → 西非", corridorEurTnd: "法国／欧洲 → 突尼斯", navContact: "联系我们",
       howWeCalculateLink: "[我们如何计算此预估？]",
       noOperatorAffiliation: "Xaalya 与所列出的任何转账服务商均无商业关系或合作伙伴关系。",
       updatedOnLabel: "更新日期："
     },
   it: { badgeTitle: "COMPARATORE GRATUITO E INDIPENDENTE", logoSlogan: "Confronta e trasferisci", navAbout: "Chi siamo", navModel: "Il Nostro Modello", navFaq: "FAQ", navSecurity: "Sicurezza", heroTitleTpl: "Invii {amount}{symbol} in Africa. Quanto arriva?", heroSub: "294 corridoi.", labelSource: "Valuta di invio:", labelTarget: "Valuta di ricezione:", labelAmount: "Importo inviato:", statusConnected: "Convertito ai tassi globali", resultsTitle: "Confronto operatori", resultsRank: "Classificato per miglior importo netto", thRank: "Posizione", thOperator: "Operatore", thRate: "Tasso di Cambio", thFee: "Commissione", thReceived: "Importo Ricevuto", thDelivery: "Tempo Est.", thAction: "Azione", btnSend: "Invia ➔", freeFee: "Gratuito", instantDelay: "Istantaneo", bestRateBadge: "Il Più Economico", footerCopy: "© 2026 Xaalya.", closeBtn: "✕ CHIUDI", audioSuffix: "il più economico",
-      navTransparency: "Trasparenza e Note Legali",
+      navTransparency: "Trasparenza e Note Legali", navPrivacy: "Privacy", navPartners: "Partner", topCorridorsTitle: "<span class=\"text-brand-400\">Corridoi principali:</span> trasferimenti verso l'Africa", topCorridorsSub: "Accesso diretto ai tassi più richiesti", corridorEurXof: "Francia / Europa verso Africa occidentale", corridorEurNgn: "Francia / Europa verso Nigeria", corridorGbpNgn: "Regno Unito verso Nigeria", corridorEurXaf: "Francia / Europa verso Africa centrale", corridorEurMad: "Francia / Europa verso Marocco", corridorUsdGhs: "USA verso Ghana", corridorEurKes: "Francia / Europa verso Kenya", corridorUsdKes: "USA verso Kenya", corridorUsdNgn: "USA verso Nigeria", corridorUsdXof: "USA verso Africa occidentale", corridorCadXof: "Canada verso Africa occidentale", corridorEurTnd: "Francia / Europa verso Tunisia", navContact: "Contatti",
       howWeCalculateLink: "[Come calcoliamo questa stima?]",
       noOperatorAffiliation: "Xaalya non ha alcun legame commerciale o partnership con nessuno degli operatori di trasferimento elencati.",
       updatedOnLabel: "Aggiornato il:"
     },
   sw: { badgeTitle: "MILINGANISHO HURU NA BUKURE", logoSlogan: "Linganisha na utume", navAbout: "Kuhusu", navModel: "Mfumo Wetu", navFaq: "Maswali", navSecurity: "Usalama", heroTitleTpl: "Unatuma {amount}{symbol} kwenda Afrika. Kiasi gani?", heroSub: "Njia 294.", labelSource: "Mata ya kutuma:", labelTarget: "Mata ya kupokea:", labelAmount: "Kiasi:", statusConnected: "Imebadilishwa", resultsTitle: "Mlinganisho", resultsRank: "Panga kwa kiwango bora", thRank: "Nafasi", thOperator: "Kampuni", thRate: "Kiwango", thFee: "Ada", thReceived: "Kiasi", thDelivery: "Muda", thAction: "Kitendo", btnSend: "Tuma ➔", freeFee: "Bure", instantDelay: "Mara Moja", bestRateBadge: "Raha Zaidi", footerCopy: "© 2026 Xaalya.", closeBtn: "✕ FUNGWA", audioSuffix: "ndiyo nafuu zaidi",
-      navTransparency: "Uwazi na Taarifa za Kisheria",
+      navTransparency: "Uwazi na Taarifa za Kisheria", navPrivacy: "Faragha", navPartners: "Washirika", topCorridorsTitle: "<span class=\"text-brand-400\">Njia maarufu:</span> kutuma pesa Afrika", topCorridorsSub: "Fikia moja kwa moja viwango vinavyotafutwa zaidi", corridorEurXof: "Ufaransa / Ulaya kwenda Afrika Magharibi", corridorEurNgn: "Ufaransa / Ulaya kwenda Nigeria", corridorGbpNgn: "Uingereza kwenda Nigeria", corridorEurXaf: "Ufaransa / Ulaya kwenda Afrika ya Kati", corridorEurMad: "Ufaransa / Ulaya kwenda Moroko", corridorUsdGhs: "Marekani kwenda Ghana", corridorEurKes: "Ufaransa / Ulaya kwenda Kenya", corridorUsdKes: "Marekani kwenda Kenya", corridorUsdNgn: "Marekani kwenda Nigeria", corridorUsdXof: "Marekani kwenda Afrika Magharibi", corridorCadXof: "Kanada kwenda Afrika Magharibi", corridorEurTnd: "Ufaransa / Ulaya kwenda Tunisia", navContact: "Wasiliana nasi",
       howWeCalculateLink: "[Tunakadiriaje makadirio haya?]",
       noOperatorAffiliation: "Xaalya haina uhusiano wa kibiashara wala ubia na mtoa huduma yeyote wa uhamishaji pesa aliyeorodheshwa.",
       updatedOnLabel: "Imesasishwa tarehe:"
     },
   am: { badgeTitle: "ነፃ እና ስብዕና አወዳዳሪ", logoSlogan: "በቀላሉ ያወዳድሩ", navAbout: "ስለ እኛ", navModel: "የእኛ ሞዴል", navFaq: "ጥያቄዎች", navSecurity: "ደህንነት", heroTitleTpl: "ወደ አፍሪካ {amount}{symbol} እየላኩ ነው። ስንት ይደርሳል?", heroSub: "294 የገንዘብ መስመሮች።", labelSource: "የመላኪያ ገንዘብ:", labelTarget: "የመቀበያ ገንዘብ:", labelAmount: "መጠን:", statusConnected: "የተለወጠ", resultsTitle: "ማወዳደሪያ", resultsRank: "በተሻለ ተመን", thRank: "ደረጃ", thOperator: "አገልግሎት ሰጪ", thRate: "ተመን", thFee: "ክፍያ", thReceived: "መጠን", thDelivery: "ጊዜ", thAction: "ተግባር", btnSend: "ላክ ➔", freeFee: "ነፃ", instantDelay: "ወዲያውኑ", bestRateBadge: "ርካሹ", footerCopy: "© 2026 Xaalya.", closeBtn: "✕ ዝጋ", audioSuffix: "በጣም ርካሹ",
-      navTransparency: "ግልጽነት እና ሕጋዊ ማሳሰቢያዎች",
+      navTransparency: "ግልጽነት እና ሕጋዊ ማሳሰቢያዎች", navPrivacy: "ግላዊነት", navPartners: "አጋሮች", topCorridorsTitle: "<span class=\"text-brand-400\">ታዋቂ መስመሮች፦</span> ወደ አፍሪካ የሚላክ ገንዘብ", topCorridorsSub: "ተፈላጊ ተመኖችን በቀጥታ ይመልከቱ", corridorEurXof: "ፈረንሳይ / አውሮፓ → ምዕራብ አፍሪካ", corridorEurNgn: "ፈረንሳይ / አውሮፓ → ናይጄሪያ", corridorGbpNgn: "ዩናይትድ ኪንግደም → ናይጄሪያ", corridorEurXaf: "ፈረንሳይ / አውሮፓ → መካከለኛው አፍሪካ", corridorEurMad: "ፈረንሳይ / አውሮፓ → ሞሮኮ", corridorUsdGhs: "አሜሪካ → ጋና", corridorEurKes: "ፈረንሳይ / አውሮፓ → ኬንያ", corridorUsdKes: "አሜሪካ → ኬንያ", corridorUsdNgn: "አሜሪካ → ናይጄሪያ", corridorUsdXof: "አሜሪካ → ምዕራብ አፍሪካ", corridorCadXof: "ካናዳ → ምዕራብ አፍሪካ", corridorEurTnd: "ፈረንሳይ / አውሮፓ → ቱኒዚያ", navContact: "ያግኙን",
       howWeCalculateLink: "[ይህን ግምት እንዴት እናሰላለን?]",
       noOperatorAffiliation: "Xaalya ከተዘረዘሩት የገንዘብ አስተላላፊ አካላት ጋር ምንም ዓይነት የንግድ ግንኙነት ወይም አጋርነት የለውም።",
       updatedOnLabel: "የተሻሻለበት ቀን፡"
     },
   yo: { badgeTitle: "OBAWANDI OLOFE", logoSlogan: "Fiwe ati firanse", navAbout: "Nipa wa", navModel: "Awoṣe Wa", navFaq: "Awọn ibeere", navSecurity: "Aabo", heroTitleTpl: "O n firanse {amount}{symbol} si Africa. Elo?", heroSub: "Awọn ọna inawo 294.", labelSource: "Owo ti o firanse:", labelTarget: "Owo ti o gba:", labelAmount: "Iye:", statusConnected: "Yipada", resultsTitle: "Afiwe", resultsRank: "Ti wa ni ipo", thRank: "Ipo", thOperator: "Oniṣẹ", thRate: "Oṣuwọn", thFee: "Owo", thReceived: "Iye", thDelivery: "Akoko", thAction: "Igbese", btnSend: "Firanṣẹ ➔", freeFee: "Ọfẹ", instantDelay: "Lẹsẹkẹsẹ", bestRateBadge: "Olowo julọ", footerCopy: "© 2026 Xaalya.", closeBtn: "✕ PA", audioSuffix: "ni o din owo julọ",
-      navTransparency: "Ìfarahàn àti Àkíyèsí Òfin",
+      navTransparency: "Ìfarahàn àti Àkíyèsí Òfin", navPrivacy: "Àṣírí", navPartners: "Àwọn alábàáṣiṣẹ́pọ̀", topCorridorsTitle: "<span class=\"text-brand-400\">Àwọn ọ̀nà tó gbajúmọ̀:</span> fífi owó ránṣẹ́ sí Áfíríkà", topCorridorsSub: "Wọlé tààrà sí àwọn oṣùwọ̀n tí wọ́n ń wá jù", corridorEurXof: "Faransé / Yúróòpù → Ìwọ̀-Oòrùn Áfíríkà", corridorEurNgn: "Faransé / Yúróòpù → Nàìjíríà", corridorGbpNgn: "Ilẹ̀ Gẹ̀ẹ́sì → Nàìjíríà", corridorEurXaf: "Faransé / Yúróòpù → Àárín Áfíríkà", corridorEurMad: "Faransé / Yúróòpù → Mòrókò", corridorUsdGhs: "Amẹ́ríkà → Gánà", corridorEurKes: "Faransé / Yúróòpù → Kẹ́ńyà", corridorUsdKes: "Amẹ́ríkà → Kẹ́ńyà", corridorUsdNgn: "Amẹ́ríkà → Nàìjíríà", corridorUsdXof: "Amẹ́ríkà → Ìwọ̀-Oòrùn Áfíríkà", corridorCadXof: "Kánádà → Ìwọ̀-Oòrùn Áfíríkà", corridorEurTnd: "Faransé / Yúróòpù → Tùníṣíà", navContact: "Kàn sí wa",
       howWeCalculateLink: "[Báwo la ṣe ń ṣírò ìṣirò yìí?]",
       noOperatorAffiliation: "Xaalya kò ní àjọṣepọ̀ tàbí ìbáṣepọ̀ ìṣòwò kankan pẹ̀lú àwọn olùṣiṣẹ́ ìgbé-owó-rànṣẹ́ tí a tò sókè.",
       updatedOnLabel: "A ṣe àtúnṣe rẹ̀ ní:"
     },
   ha: { badgeTitle: "MAI KWATANCEN KYAUTA", logoSlogan: "Kwatanta & Aika", navAbout: "Game da mu", navModel: "Tsarinmu", navFaq: "Tambayoyi", navSecurity: "Tsaro", heroTitleTpl: "Kana aika {amount}{symbol} zuwa Afrika. Nawa ne?", heroSub: "Hanyoyin kudi 294.", labelSource: "Kudin aikawa:", labelTarget: "Kudin karba:", labelAmount: "Adadin:", statusConnected: "An canza", resultsTitle: "Kwatancen", resultsRank: "An jera", thRank: "Matsayi", thOperator: "Kamfani", thRate: "Kudin Musanya", thFee: "Kudin Aikawa", thReceived: "Adadin", thDelivery: "Lokaci", thAction: "Aiki", btnSend: "Aika ➔", freeFee: "Kyauta", instantDelay: "Nan take", bestRateBadge: "Mafi Arha", footerCopy: "© 2026 Xaalya.", closeBtn: "✕ RUFE", audioSuffix: "shi ne mafi sauki",
-      navTransparency: "Bayyanawa da Sanarwar Shari'a",
+      navTransparency: "Bayyanawa da Sanarwar Shari'a", navPrivacy: "Sirri", navPartners: "Abokan hulɗa", topCorridorsTitle: "<span class=\"text-brand-400\">Manyan hanyoyi:</span> tura kuɗi zuwa Afirka", topCorridorsSub: "Samun farashin da aka fi nema kai tsaye", corridorEurXof: "Faransa / Turai zuwa Yammacin Afirka", corridorEurNgn: "Faransa / Turai zuwa Najeriya", corridorGbpNgn: "Birtaniya zuwa Najeriya", corridorEurXaf: "Faransa / Turai zuwa Tsakiyar Afirka", corridorEurMad: "Faransa / Turai zuwa Maroko", corridorUsdGhs: "Amurka zuwa Ghana", corridorEurKes: "Faransa / Turai zuwa Kenya", corridorUsdKes: "Amurka zuwa Kenya", corridorUsdNgn: "Amurka zuwa Najeriya", corridorUsdXof: "Amurka zuwa Yammacin Afirka", corridorCadXof: "Kanada zuwa Yammacin Afirka", corridorEurTnd: "Faransa / Turai zuwa Tunisiya", navContact: "Tuntuɓe mu",
       howWeCalculateLink: "[Yaya muke lissafin wannan kimantawa?]",
       noOperatorAffiliation: "Xaalya ba ta da wata alakar kasuwanci ko hadin gwiwa da kowane mai gudanar da canja wurin kudi da aka jera.",
       updatedOnLabel: "An sabunta a ranar:"
     },
   wo: { badgeTitle: "COMPARATEUR GRATUIT & INDÉPENDANT", logoSlogan: "Comparez & Transférez", navAbout: "Ci xaalya", navModel: "Sunu Modele", navFaq: "Laaj", navSecurity: "Kaaraange", heroTitleTpl: "Dga yónnee {amount}{symbol} ci Afrik. Ñata mooy?", heroSub: "294 yooni xalis.", labelSource: "Xalis bu yónnee:", labelTarget: "Xalis bu jot:", labelAmount: "Lùn:", statusConnected: "Nattal", resultsTitle: "Nattukaay", resultsRank: "Kañ ci ki gën a yomb", thRank: "Palaas", thOperator: "Liggéeykat", thRate: "Njégat Wéccu", thFee: "Faytu Yónnee", thReceived: "Lùn Jot", thDelivery: "Waxtu", thAction: "Jëf", btnSend: "Yónnee ➔", freeFee: "Amul fay", instantDelay: "Sogal", bestRateBadge: "Ki gën a yomb", footerCopy: "© 2026 Xaalya.", closeBtn: "✕ TEJ", audioSuffix: "móo gën a yomb",
-      navTransparency: "Leer ak Yoonu Téere",
+      navTransparency: "Leer ak Yoonu Téere", navPrivacy: "Sutura", topCorridorsTitle: "<span class=\"text-brand-400\">Yoon yi gën a siiw:</span> yónnee xaalis ci Afrig", topCorridorsSub: "Gis ci saa si fees yi ñu gën a seet", corridorEurXof: "Faraas / Tugal → Afrig Sowwu jant", corridorEurNgn: "Faraas / Tugal → Niseriyaa", corridorGbpNgn: "Angalteer → Niseriyaa", corridorEurXaf: "Faraas / Tugal → Afrig Diggu", corridorEurMad: "Faraas / Tugal → Marog", corridorUsdGhs: "Amerig → Gana", corridorEurKes: "Faraas / Tugal → Keñaa", corridorUsdKes: "Amerig → Keñaa", corridorUsdNgn: "Amerig → Niseriyaa", corridorUsdXof: "Amerig → Afrig Sowwu jant", corridorCadXof: "Kanadaa → Afrig Sowwu jant", corridorEurTnd: "Faraas / Tugal → Tinisi", navContact: "Jokkoo ak nun", navPartners: "Partenaires",
       howWeCalculateLink: "[Naka lanuy waññee lim bii?]",
       noOperatorAffiliation: "Xaalya amul benn lëkkaloo walla ànd liggéey ak benn ci ñi ñu lim ci ñiy yónnee xaalis.",
       updatedOnLabel: "Yeesal nañu ko ci:"
@@ -719,7 +666,7 @@ const TRANSLATIONS = {
     footerCopy: "© 2026 Xaalya.",
     closeBtn: "✕ TUGU",
     audioSuffix: "nɔgɔmanba",
-      navTransparency: "Ukungafihli Nezaziso Zomthetho",
+      navTransparency: "Jɛlenya ani sariya kunnafoni", navPrivacy: "Gundo", navContact: "Kuma an fɛ", topCorridorsTitle: "<span class=\"text-brand-400\">Sira minnu ka bon:</span> wari ci Afiriki", topCorridorsSub: "Wari falen hakɛ minnu ɲinina kosɛbɛ, u ye yan", corridorEurXof: "Faransi / Erópu → Afiriki Tilebin", corridorEurNgn: "Faransi / Erópu → Nizeriya", corridorGbpNgn: "Angilitɛri → Nizeriya", corridorEurXaf: "Faransi / Erópu → Afiriki cɛmancɛ", corridorEurMad: "Faransi / Erópu → Marɔku", corridorUsdGhs: "Ameriki → Gana", corridorEurKes: "Faransi / Erópu → Keniya", corridorUsdKes: "Ameriki → Keniya", corridorUsdNgn: "Ameriki → Nizeriya", corridorUsdXof: "Ameriki → Afiriki Tilebin", corridorCadXof: "Kanada → Afiriki Tilebin", corridorEurTnd: "Faransi / Erópu → Tunizi", navPartners: "Partenaires",
       howWeCalculateLink: "[Sikubala kanjani lesi silinganiso?]",
       noOperatorAffiliation: "I-Xaalya ayinabudlelwane bezentengiso noma ubambiswano nanoma yiziphi izinkampani zokudlulisa imali ezibalwe lapha.",
       updatedOnLabel: "A kɛra kura ye:"
@@ -753,7 +700,7 @@ function setLanguage(lang, save) {
   const pageTrad = TRANSLATIONS[lang] || TRANSLATIONS['en'];
   
   // 2. Fusion sécurisée sans écrasement
-  const trad = Object.assign({}, modelTrad, pageTrad);
+  const trad = Object.assign({}, TRANSLATIONS['en'], modelTrad, pageTrad);
 
   // 3. Application des clés de traduction
   document.querySelectorAll('[data-i18n]').forEach(function(el) {
@@ -774,7 +721,6 @@ function setLanguage(lang, save) {
   if (typeof window.xaalyaRefreshRatesI18n === "function") { try { window.xaalyaRefreshRatesI18n(); } catch (e) {} }
   
   updateHeroTitle();
-  renderResults();
   
   const info = document.getElementById('lastUpdatedInfo');
   if (info) {
@@ -806,44 +752,17 @@ function updateHeroTitle() {
   heroHeading.textContent = tpl.replace('{amount}', amount).replace('{symbol}', symbol);
 }
 
-function openModal(id) {
-  const modal = document.getElementById(id);
-  if (modal) { modal.classList.remove('hidden'); document.body.style.overflow = 'hidden'; }
-}
-function closeModal(id) {
-  const modal = document.getElementById(id);
-  if (modal) { modal.classList.add('hidden'); document.body.style.overflow = ''; }
-}
 
 
 function selectCorridor(source, target) {
-  updateCorridorSeo(source, target);
   const srcSelect = document.getElementById('sourceCurrency');
   const tgtSelect = document.getElementById('targetCurrency');
   if (srcSelect && tgtSelect) {
     srcSelect.value = source;
     tgtSelect.value = target;
     updateHeroTitle();
-    renderResults();
-    declencherVoixOff();
     // Smooth scroll vers le comparateur si nécessaire
     srcSelect.scrollIntoView({ behavior: 'smooth', block: 'center' });
-  }
-}
-
-async function chargerTaux() {
-  try {
-    const response = await fetch('https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@latest/v1/currencies/eur.json');
-    const data = await response.json();
-    tauxDeChange = data.eur || {};
-    const info = document.getElementById('lastUpdatedInfo');
-    if (info) {
-      const messagesMaj = {"fr":"Actualisé le : ","en":"Updated on: ","zu":"Kubuyekezwe ngomhla: ","ln":"Etiamisami na mokolo ya: ","sn":"Yavandudzwa musi wa: ","de":"Aktualisiert am: ","ar":"محدّث بتاريخ: ","pt":"Atualizado em: ","es":"Actualizado el: ","zh":"更新日期：","it":"Aggiornato il: ","sw":"Imesasishwa tarehe: ","am":"የተሻሻለበት ቀን፡ ","yo":"A ṣe àtúnṣe rẹ̀ ní: ","ha":"An sabunta a ranar: ","wo":"Yeesal nañu ko ci: ","bm":"A kɛra kura ye: "};
-      info.textContent = (messagesMaj[currentLang] || messagesMaj['en']) + new Date().toLocaleDateString('en-GB');
-    }
-  } catch (error) {
-    const info = document.getElementById('lastUpdatedInfo');
-    if (info) info.textContent = currentLang === 'fr' ? 'Taux indisponibles' : 'Rates unavailable';
   }
 }
 
@@ -859,36 +778,6 @@ function remplirDevises() {
   targetSelect.value = 'XOF';
 }
 
-function declencherVoixOff() {
-  const source = document.getElementById('sourceCurrency').value;
-  const target = document.getElementById('targetCurrency').value;
-  const amount = parseFloat(document.getElementById('sendAmount').value) || 0;
-  
-  let tauxSource = source !== 'EUR' ? (tauxDeChange[source.toLowerCase()] || 1) : 1;
-  const tauxCible = tauxDeChange[target.toLowerCase()] || 1;
-  const tauxInterbancaire = tauxCible / tauxSource;
-  
-  const offres = OPERATEURS.map(op => ({
-    nom: op.nom,
-    recu: Math.max(0, amount - op.fraisFixes) * (tauxInterbancaire * (1 - op.margeChange))
-  })).sort((a, b) => b.recu - a.recu);
-  
-  if (offres.length > 0 && 'speechSynthesis' in window) {
-    window.speechSynthesis.cancel();
-    const modelTrad = (typeof TRANSLATIONS_MODEL !== 'undefined' && TRANSLATIONS_MODEL[currentLang]) ? TRANSLATIONS_MODEL[currentLang] : {};
-    const pageTrad = TRANSLATIONS[currentLang] || TRANSLATIONS['en'];
-    const trad = Object.assign({}, modelTrad, pageTrad);
-
-    const utterance = new SpeechSynthesisUtterance(`${offres[0].nom}, ${trad.audioSuffix || 'the cheapest'}`);
-    
-    const langCodeMap = {
-      fr: 'fr-FR', zu: 'zu-ZA', ln: 'ln-CD', sn: 'sn-ZW', de: 'de-DE', en: 'en-US', 
-      ar: 'ar-SA', pt: 'pt-PT', es: 'es-ES', zh: 'zh-CN', it: 'it-IT', sw: 'sw-KE', 
-      am: 'am-ET', yo: 'yo-NG', ha: 'ha-NG', wo: 'fr-FR'
-    };
-    window.speechSynthesis.speak(utterance);
-  }
-}
 const VOICE_CONFIG_16 = {
   fr: { lang: 'fr-FR', prefix: 'Le moins cher est' },
   en: { lang: 'en-US', prefix: 'The cheapest is' },
@@ -974,114 +863,19 @@ function getSpokenCurrency(code, lang) {
 }
 
 
-const xaalyaGetReceptionDelivery = {"nala":[{"mode":"Mobile Money","delai":"Instantané"},{"mode":"Banque","delai":"Instantané"},{"mode":"Espèces","delai":"Différé"}],"sendwave":[{"mode":"Mobile Money","delai":"Rapide/Différé"},{"mode":"Banque","delai":"Différé"},{"mode":"Espèces","delai":"Rapide/Différé"}],"taptap send":[{"mode":"Mobile Money","delai":"Instantané"},{"mode":"Banque","delai":"Différé"},{"mode":"Espèces","delai":"Différé"}],"lemfi":[{"mode":"Mobile Money","delai":"Instantané/rapide"},{"mode":"Banque","delai":"Instantané/rapide"}],"paysend":[{"mode":"Banque","delai":"Différé"},{"mode":"Mobile Money","delai":"Rapide/Différé"}],"wise":[{"mode":"Banque","delai":"Rapide/Différé"}],"remitly":[{"mode":"Banque","delai":"Rapide/Différé"},{"mode":"Mobile Money","delai":"Instantané"},{"mode":"Espèces","delai":"Instantané"}],"worldremit":[{"mode":"Banque","delai":"Rapide/Différé"},{"mode":"Mobile Money","delai":"Instantané"},{"mode":"Espèces","delai":"Rapide"}],"western union":[{"mode":"Banque","delai":"Rapide/Différé"},{"mode":"Mobile Money","delai":"Rapide"},{"mode":"Espèces","delai":"Rapide"}],"moneygram":[{"mode":"Banque","delai":"Différé"},{"mode":"Mobile Money","delai":"Instantané"},{"mode":"Espèces","delai":"Rapide"}],"ria":[{"mode":"Banque","delai":"Rapide/Différé"},{"mode":"Mobile Money","delai":"Rapide"},{"mode":"Espèces","delai":"Rapide"}]};
-function getOperatorReceptionDelivery(nom) {
-  const key = String(nom || "").trim().toLowerCase();
-  if (xaalyaGetReceptionDelivery[key]) return xaalyaGetReceptionDelivery[key];
-  const matchedKey = Object.keys(xaalyaGetReceptionDelivery).find((k) => key.includes(k) || k.includes(key));
-  return matchedKey ? xaalyaGetReceptionDelivery[matchedKey] : [];
-}
-
-function renderResults() {
-  const tbody = document.getElementById('operatorsList');
-  if (!tbody) return;
-
-  const source = document.getElementById('sourceCurrency').value;
-  const target = document.getElementById('targetCurrency').value;
-  const amount = parseFloat(document.getElementById('sendAmount').value) || 0;
-
-  const modelTrad = (typeof TRANSLATIONS_MODEL !== 'undefined' && TRANSLATIONS_MODEL[currentLang]) ? TRANSLATIONS_MODEL[currentLang] : {};
-  const pageTrad = (typeof TRANSLATIONS !== 'undefined' && TRANSLATIONS[currentLang]) ? TRANSLATIONS[currentLang] : {};
-  const trad = Object.assign({}, modelTrad, pageTrad);
-
-  const catalogue = window.CATALOGUE_CORRIDORS || [];
-  const corridor = catalogue.find(c => c.devisesDepart === source && c.deviseArrivee === target);
-
-  if (!corridor || !corridor.offres) {
-    tbody.innerHTML = `<tr><td colspan="7" class="py-4 text-center text-slate-400">${trad.noOperatorAvailable || (currentLang === 'fr' ? 'Aucun opérateur disponible pour ce couloir' : 'No operator available for this corridor')}</td></tr>`;
-    return;
-  }
-
-  const resultats = corridor.offres.map(op => {
-    const frais = typeof op.frais === 'number' ? op.frais : 0;
-    const taux = typeof op.taux === 'number' ? op.taux : 0;
-    const delai = op.delai || 'Instant';
-
-    return {
-      nom: op.operateur || op.name || 'Opérateur',
-      frais: frais,
-      taux: taux,
-      recu: Math.max(0, amount - frais) * taux,
-      delai: delai,
-      url: op.url || '#'
-    };
-  }).sort((a, b) => b.recu - a.recu);
-
-  tbody.innerHTML = resultats.map((r, index) => {
-      const badge = index === 0 ? `<span class="ml-2 text-[10px] bg-emerald-500 text-white px-2 py-0.5 rounded-full font-bold">${trad.bestRateBadge || 'Cheapest'}</span>` : '';
-      const fraisAffiches = r.frais === 0 ? `<span class="text-emerald-400 font-bold">${trad.freeFee || 'Free'}</span>` : `${r.frais.toFixed(2)} ${source}`;
-      const delaiAffiche = (r.delai === 'Instantané' || r.delai === 'Instant') ? `<span class="text-emerald-400">${trad.instantDelay || 'Instant'}</span>` : r.delai;
-      const items = getOperatorReceptionDelivery(r.nom);
-      const modesHtml = items.length
-        ? items.map((it) => `<div class="text-xs text-slate-200 leading-snug">${it.mode}</div>`).join('')
-        : '<span class="text-xs text-slate-500">-</span>';
-      const delaisHtml = items.length
-        ? items.map((it) => `<div class="text-xs text-slate-300 leading-snug">${it.delai}</div>`).join('')
-        : '<span class="text-xs text-slate-500">-</span>';
-
-      return `<tr class="border-b border-slate-800/60 hover:bg-slate-800/30 transition">
-        <td class="py-3 px-4 text-slate-400 font-bold">${index + 1}</td>
-        <td class="py-3 px-4 font-semibold text-white">${r.nom}${badge}</td>
-        <td class="py-3 px-4 text-slate-300">1 ${source} = ${r.taux.toFixed(4)} ${target}</td>
-        <td class="py-3 px-4">${fraisAffiches}</td>
-        <td class="py-3 px-4 font-bold text-emerald-400">${r.recu.toLocaleString('en-GB', { maximumFractionDigits: 0 })} ${target}</td>
-        <td class="py-3 px-4 text-slate-400">${delaiAffiche}</td>
-        <td class="py-3 px-4">${modesHtml}</td>
-        <td class="py-3 px-4">${delaisHtml}</td>
-        <td class="py-3 px-4"><button class="bg-emerald-500 hover:bg-emerald-600 text-white text-xs font-bold px-3 py-1.5 rounded-lg transition" onclick="window.location.href='${r.url}'">${trad.btnSend || 'Send ➔'}</button></td>
-      </tr>`;
-    }).join('');
-
-  if (window.XaalyaModel && typeof window.XaalyaModel.run === "function") {
-    window.XaalyaModel.run();
-  }
-}
-
-
-
-document.addEventListener('DOMContentLoaded', async () => {
-  await chargerTaux();
-  try {
-    const response = await fetch('rates.json');
-    const data = await response.json();
-    
-    window.CATALOGUE_CORRIDORS = Array.isArray(data) ? data : [];
-    
-    if (typeof remplirDevises === 'function') {
-      remplirDevises();
-    }
-    if (typeof renderResults === 'function') {
-      renderResults();
-    }
-  } catch (error) {
-    console.error("Erreur lors du chargement de rates.json :", error);
-  }
+document.addEventListener('DOMContentLoaded', () => {
+  remplirDevises();
 });
  
-  let langueDetectee = 'en';
-  const navLangs = navigator.languages || [navigator.language || 'en'];
-  for (let i = 0; i < navLangs.length; i++) {
-    const c = (navLangs[i] || '').toLowerCase();
-    if (c.startsWith('fr')) { langueDetectee = 'fr'; break; }
-  }
-  const langSauvee = localStorage.getItem('xaalya-lang') || langueDetectee;
-  
-  document.getElementById('language-select').value = langSauvee;
-  setLanguage(langSauvee, false);
+  // Langue au premier affichage : choix du visiteur, navigateur, puis pays (lang-detect.js).
+  const appliquerLangue = (langue) => {
+    document.getElementById('language-select').value = langue;
+    setLanguage(langue, false);
+  };
+  if (window.XaalyaLang) { window.XaalyaLang.detecter(appliquerLangue); } else { appliquerLangue('en'); }
 
-  document.getElementById('sourceCurrency').addEventListener('change', () => { updateHeroTitle(); renderResults(); });
-  document.getElementById('targetCurrency').addEventListener('change', () => { renderResults(); });
-  document.getElementById('sendAmount').addEventListener('input', () => { updateHeroTitle(); renderResults(); });
+  document.getElementById('sourceCurrency').addEventListener('change', updateHeroTitle);
+  document.getElementById('sendAmount').addEventListener('input', updateHeroTitle);
   const themeToggle = document.getElementById('theme-toggle');
   const themeIcon = document.getElementById('theme-icon');
   if (themeToggle) {
@@ -1100,6 +894,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   } 
 </script>
 <script src="voice.js"></script>
+<script src="/ticker.js" defer></script>
 <script>
 (function() {
   const fields = ['sourceCurrency', 'targetCurrency', 'sendAmount'];
@@ -1130,8 +925,8 @@ document.addEventListener('DOMContentLoaded', async () => {
           restored = true;
         }
       });
-      if (restored && typeof renderResults === 'function') {
-        renderResults();
+      if (restored && window.XaalyaModel && typeof window.XaalyaModel.run === 'function') {
+        window.XaalyaModel.run();
       }
     } catch (e) {}
   };
@@ -1165,7 +960,6 @@ document.addEventListener('DOMContentLoaded', async () => {
 </script>
 <script src="xaalyaData.js"></script>
   <script src="xaalyaRates.js"></script>
-<script src="app.js"></script>
 <script>
 function xaalyaEnsureCurrenciesReady() {
   try {
@@ -1175,9 +969,6 @@ function xaalyaEnsureCurrenciesReady() {
       if ((s && s.options.length === 0) || (t && t.options.length === 0)) {
         remplirDevises();
       }
-    }
-    if (typeof chargerTaux === "function" && (!window.tauxDeChange || Object.keys(window.tauxDeChange).length === 0)) {
-      chargerTaux();
     }
   } catch (e) {}
 }
@@ -1241,7 +1032,7 @@ setTimeout(xaalyaEnsureCurrenciesReady, 150);
       case "MU": return `<svg ${s} viewBox="0 0 24 16"><rect width="24" height="4" fill="#EA2839"/><rect y="4" width="24" height="4" fill="#1A206D"/><rect y="8" width="24" height="4" fill="#FFD500"/><rect y="12" width="24" height="4" fill="#00A551"/></svg>`;
       case "SC": return `<svg ${s} viewBox="0 0 24 16"><rect width="24" height="16" fill="#003F87"/><polygon points="0,16 8,0 16,0" fill="#FCD856"/><polygon points="0,16 24,4 24,10" fill="#D62828"/><polygon points="0,16 24,10 24,16" fill="#007A3D"/><polygon points="0,16 24,16 24,16" fill="#FFFFFF"/></svg>`;
       case "KM": return `<svg ${s} viewBox="0 0 24 16"><rect width="24" height="4" fill="#FFC61E"/><rect y="4" width="24" height="4" fill="#FFFFFF"/><rect y="8" width="24" height="4" fill="#CE1126"/><rect y="12" width="24" height="4" fill="#3A75C4"/><polygon points="0,0 11,8 0,16" fill="#3D8E33"/></svg>`;
-      default: return `<span class="text-[10px] font-bold px-1 py-0.5 rounded bg-slate-800 text-slate-200">${code}</span>`;
+      default: return `<span class="text-2xs font-bold px-1 py-0.5 rounded bg-navy-800 text-navy-200">${code}</span>`;
     }
   }
 
@@ -1252,7 +1043,7 @@ setTimeout(xaalyaEnsureCurrenciesReady, 150);
     if (!badge) {
       badge = document.createElement("div");
       badge.id = selectId + "-svg-flag";
-      badge.className = "mt-1.5 inline-flex items-center gap-2 text-xs text-slate-300";
+      badge.className = "mt-1.5 inline-flex items-center gap-2 text-xs text-navy-300";
       sel.insertAdjacentElement("afterend", badge);
     }
     const code = String(sel.value || "").toUpperCase();
@@ -1316,7 +1107,7 @@ setTimeout(xaalyaEnsureCurrenciesReady, 150);
       case "NG": return `<svg ${s} viewBox="0 0 24 16"><rect width="8" height="16" fill="#008751"/><rect x="8" width="8" height="16" fill="#FFFFFF"/><rect x="16" width="8" height="16" fill="#008751"/></svg>`;
       case "SN": return `<svg ${s} viewBox="0 0 24 16"><rect width="8" height="16" fill="#00853F"/><rect x="8" width="8" height="16" fill="#FDEF42"/><rect x="16" width="8" height="16" fill="#E31B23"/><polygon points="12,5.6 12.7,7.7 14.9,7.7 13.1,9 13.8,11.1 12,9.8 10.2,11.1 10.9,9 9.1,7.7 11.3,7.7" fill="#00853F"/></svg>`;
       case "ML": return `<svg ${s} viewBox="0 0 24 16"><rect width="8" height="16" fill="#14B53A"/><rect x="8" width="8" height="16" fill="#FCD116"/><rect x="16" width="8" height="16" fill="#CE1126"/></svg>`;
-      default: return `<span class="text-[10px] font-bold px-1 py-0.5 rounded bg-slate-800 text-slate-200">${String(langCode || "").toUpperCase()}</span>`;
+      default: return `<span class="text-2xs font-bold px-1 py-0.5 rounded bg-navy-800 text-navy-200">${String(langCode || "").toUpperCase()}</span>`;
     }
   }
 
@@ -1327,7 +1118,7 @@ setTimeout(xaalyaEnsureCurrenciesReady, 150);
     if (!badge) {
       badge = document.createElement("span");
       badge.id = "language-select-svg-flag";
-      badge.className = "ml-1.5 inline-flex items-center gap-1.5 align-middle text-xs text-slate-300";
+      badge.className = "ml-1.5 hidden sm:inline-flex items-center gap-1.5 align-middle text-xs text-navy-300";
       sel.insertAdjacentElement("afterend", badge);
     }
     const code = String(sel.value || localStorage.getItem("xaalya-lang") || document.documentElement.lang || "en").toLowerCase().slice(0, 2);
@@ -1355,5 +1146,8 @@ setTimeout(xaalyaEnsureCurrenciesReady, 150);
 })();
 </script>
 
+<script src="/menu.js" defer></script>
+<script src="/select-popup.js" defer></script>
+<script src="/back-to-top.js" defer></script>
 </body>
 </html>

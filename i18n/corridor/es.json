@@ -1,0 +1,23 @@
+{
+ "pageName": "Corredores",
+ "cor_intro": "Comisiones y tipo de cambio incluidos. Importe neto actualizado en tiempo real.",
+ "cor_table_title": "¿Qué operador ofrece el mejor tipo de cambio?",
+ "cor_th_rank": "Puesto",
+ "cor_th_op": "Operador",
+ "cor_th_fee": "Coste estimado",
+ "cor_th_rate": "Tipo aplicado",
+ "cor_th_recv": "Importe recibido",
+ "cor_context_title": "Lo que hay que saber antes de enviar",
+ "cor_links_title": "Para saber más",
+ "cor_link1": "Nuestro modelo y nuestra independencia",
+ "cor_link2": "Anunciantes y socios",
+ "cor_link3": "Ver todos los corredores (inicio)",
+ "cor_js_title": "Enviar dinero {depart} → {arrivee} | Xaalya",
+ "cor_js_h1": "Comparar envíos de dinero de {depart} a {arrivee}",
+ "cor_js_sub": "Para un envío de 500 {from}, esto es lo que recibe su beneficiario en {to}.",
+ "cor_js_err": "Error al cargar los datos.",
+ "cor_js_vide": "No hay datos para este corredor.",
+ "cor_js_method": "Clasificación según el importe neto recibido estimado, sin enlace de afiliación. Tipos de referencia registrados el {date}.",
+ "cor_js_ctx1": "El corredor {depart} → {arrivee} lo cubren {n} operadores. El mejor importe estimado lo ofrece {op}.",
+ "cor_js_ctx2": "Cuidado con las comisiones ocultas: en un envío de 500 {from}, la diferencia entre el mejor y el peor operador alcanza {ecart} {to}. Por eso conviene comparar siempre el importe neto recibido."
+}

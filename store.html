@@ -1,60 +1,114 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="fr" data-i18n-page="store">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Xaalya Store — Solutions Diaspora &amp; Redirections Vérifiées</title>
+  <title data-i18n="metaTitle">Xaalya Store | Solutions Diaspora &amp; Redirections Vérifiées</title>
   <meta name="description" content="Accédez aux solutions utiles de la diaspora : Besoins courants, Banque & Assurance, Immobilier au pays, Compagnies aériennes et Agences de voyage." />
-  <script src="https://cdn.tailwindcss.com"></script>
   <script src="./xaalyaStore.js"></script>
 </head>
-<body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col antialiased">
+<link rel="stylesheet" href="/dist/output.css">
+<body class="bg-navy-950 text-navy-100 min-h-screen flex flex-col antialiased">
 
   <!-- En-tête -->
-  <header class="border-b border-slate-800 bg-slate-900/90 backdrop-blur sticky top-0 z-30">
-    <div class="max-w-6xl mx-auto px-4 py-4 flex flex-wrap items-center justify-between gap-4">
-      <div class="flex items-center gap-3">
-        <a href="./index.html" class="text-xl font-bold tracking-tight text-emerald-400">Xaalya</a>
-        <span class="text-xs uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-emerald-500/10 text-emerald-300 border border-emerald-500/30">
-          Store Diaspora
-        </span>
-      </div>
-      <nav class="flex items-center gap-4 text-sm">
-        <a href="./index.html" class="text-slate-300 hover:text-white transition">Comparateur de transfert</a>
-        <a href="./store.html" class="text-emerald-400 font-medium">Xaalya Store</a>
+<header class="border-b border-navy-800/80 bg-navy-950/80 backdrop-blur sticky top-0 z-50">
+  <div class="w-full mx-auto px-4 sm:px-8 lg:px-12 py-3 flex flex-wrap items-center justify-between gap-3">
+    <div class="flex items-center gap-3">
+      <a href="/" class="flex items-center gap-3">
+        <div class="flex items-center gap-2 bg-navy-900/80 border border-navy-800 px-3 py-1.5 rounded-xl">
+          <div class="w-9 h-9 min-w-[2.25rem] min-h-[2.25rem] rounded-full overflow-hidden border border-emerald-500/40 flex items-center justify-center bg-navy-900 shadow-sm shrink-0">
+            <picture>
+              <source srcset="/assets/logo.webp" type="image/webp">
+              <img src="/assets/logo-optimized.png" alt="Xaalya Logo" class="w-full h-full object-cover">
+            </picture>
+          </div>
+          <div class="flex flex-col">
+            <span class="text-lg font-black tracking-tight text-white leading-tight">XAALYA</span>
+            <span class="hidden sm:block text-2xs text-emerald-400 font-medium" data-i18n="pageName">Store</span>
+          </div>
+        </div>
+      </a>
+    </div>
+
+    <nav id="main-menu" aria-label="Menu principal" class="hidden order-last w-full border-t border-navy-800 xl:order-none xl:flex xl:w-auto xl:border-0 xl:ml-auto xl:mr-6" data-i18n-aria="menuAria">
+        <ul class="flex flex-col py-2 text-sm font-semibold text-navy-200 xl:flex-row xl:items-center xl:gap-6 xl:py-0">
+        <li><a href="/" data-i18n="back" class="block py-2 xl:py-0 hover:text-emerald-400 transition-colors">Comparateur</a></li>
+        <li><a href="/notre-modele.html" data-i18n="navModel" class="block py-2 xl:py-0 hover:text-emerald-400 transition-colors">Notre modèle</a></li>
+        <li><a href="/store.html" aria-current="page" class="block py-2 xl:py-0 text-emerald-400">Store</a></li>
+        <li><a href="/XaalyaData.html" class="block py-2 xl:py-0 hover:text-emerald-400 transition-colors">XaalyaData</a></li>
+        <li><a href="/partenaires.html" data-i18n="navPartners" class="block py-2 xl:py-0 hover:text-emerald-400 transition-colors">Partenaires</a></li>
+        <li><a href="/transparence.html#faq" data-i18n="navFaq" class="block py-2 xl:py-0 hover:text-emerald-400 transition-colors">FAQ</a></li>
+        <li><a href="/contact.html" data-i18n="navContact" class="block py-2 xl:py-0 hover:text-emerald-400 transition-colors">Contact</a></li>
+        </ul>
       </nav>
+      <div class="flex items-center gap-2 sm:gap-3">
+        <label for="language-select" class="sr-only">Langue / Language</label>
+        <select id="language-select" class="bg-navy-950 border border-navy-700 text-white text-sm font-semibold rounded-lg px-3 py-2">
+            <option value="fr">🇫🇷 Français</option>
+            <option value="en">🇬🇧 English</option>
+            <option value="zu">🇿🇦 isiZulu</option>
+            <option value="ln">🇨🇩 Lingala</option>
+            <option value="sn">🇿🇼 Shona</option>
+            <option value="de">🇩🇪 Deutsch</option>
+            <option value="ar">🇸🇦 العربية</option>
+            <option value="pt">🇵🇹 Português</option>
+            <option value="es">🇪🇸 Español</option>
+            <option value="zh">🇨🇳 中文</option>
+            <option value="it">🇮🇹 Italiano</option>
+            <option value="sw">🇰🇪 Kiswahili</option>
+            <option value="am">🇪🇹 አማርኛ</option>
+            <option value="yo">🇳🇬 Èdè Yorùbá</option>
+            <option value="ha">🇳🇬 Hausa</option>
+            <option value="wo">🇸🇳 Wolof</option>
+            <option value="bm">🇲🇱 Bamanankan</option>
+        </select>
+        <button id="menu-toggle" type="button" class="xl:hidden inline-flex h-10 w-10 items-center justify-center rounded-lg border border-navy-800 bg-navy-900 text-navy-200 hover:text-emerald-400 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400" aria-controls="main-menu" aria-expanded="false" aria-label="Menu" data-i18n-aria="menuToggleAria">
+          <svg aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
     </div>
   </header>
 
+<!-- Bande défilante des indices des top corridors (ticker.js). Masquée tant que les taux ne sont pas chargés. -->
+<div id="rate-ticker" role="region" aria-label="Indices des top corridors" class="xaalya-ticker border-b border-navy-800/80 bg-navy-900/70" hidden>
+  <div class="flex items-stretch">
+    <span id="rate-ticker-label" class="shrink-0 flex items-center px-3 sm:px-4 max-w-[7.5rem] sm:max-w-none leading-tight text-[11px] sm:text-xs font-semibold uppercase tracking-wider text-emerald-400 bg-navy-950/80 border-r border-navy-800/80">Indices top corridors</span>
+    <div class="xaalya-ticker-viewport relative flex-1 overflow-hidden py-1" dir="ltr">
+      <div id="rate-ticker-track" class="xaalya-ticker-track inline-flex"></div>
+    </div>
+  </div>
+  <p id="rate-ticker-note" class="sr-only"></p>
+</div>
+
   <!-- Hero & Transparence -->
-  <main class="flex-1 max-w-6xl w-full mx-auto px-4 py-8">
+  <main class="flex-1 w-full mx-auto px-4 sm:px-8 lg:px-12 py-8">
     <section class="mb-8">
       <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
         <div>
-          <h1 class="text-2xl sm:text-3xl font-bold text-white">
+          <h1 class="text-2xl sm:text-3xl font-bold text-white" data-i18n="t005">
             Les solutions concrètes pour vos projets et vos proches au pays
           </h1>
-          <p class="mt-2 text-slate-400 max-w-2xl text-sm sm:text-base">
+          <p class="mt-2 text-navy-400 max-w-2xl text-sm sm:text-base" data-i18n="t006">
             Bons affectés non convertibles en cash, santé famille, connectivité, banque/assurance, immobilier et voyage.
             Xaalya agit uniquement comme vitrine indépendante et vous redirige directement vers l'acteur concerné.
           </p>
         </div>
-        <div class="text-xs text-slate-400 bg-slate-900 border border-slate-800 rounded-lg px-3.5 py-2.5">
+        <div class="text-xs text-navy-400 bg-navy-900 border border-navy-800 rounded-lg px-3.5 py-2.5" data-i18n="t007">
           <span class="text-emerald-400 font-semibold">Modèle 100 % neutre :</span> aucun encaissement sur Xaalya, redirection directe.
         </div>
       </div>
     </section>
 
     <!-- Barre de filtres : Catégorie / Couloir / Recherche -->
-    <section class="bg-slate-900 border border-slate-800 rounded-xl p-4 mb-6 space-y-4">
+    <section class="bg-navy-900 border border-navy-800 rounded-xl p-4 mb-6 space-y-4">
       <!-- Onglets Catégories -->
-      <div id="category-tabs" class="flex flex-wrap gap-2" role="tablist" aria-label="Catégories Xaalya Store"></div>
+      <div id="category-tabs" class="flex flex-wrap gap-2" role="tablist" aria-label="Catégories Xaalya Store" data-i18n-aria="st_ui_tabs_aria"></div>
 
       <!-- Sélecteur de Couloir + Recherche -->
-      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2 border-t border-slate-800/80">
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2 border-t border-navy-800/80">
         <div>
-          <label for="corridor-select" class="block text-xs font-medium text-slate-400 mb-1">Couloir actif</label>
-          <select id="corridor-select" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm text-slate-100 focus:outline-none focus:border-emerald-500">
+          <label for="corridor-select" class="block text-xs font-medium text-navy-400 mb-1" data-i18n="t008">Couloir actif</label>
+          <select id="corridor-select" class="w-full bg-navy-950 border border-navy-700 rounded-lg px-3 py-2 text-sm text-navy-100 focus:outline-none focus:border-emerald-500">
             <option value="ALL">Tous les couloirs</option>
             <option value="EUR/XOF">EUR / XOF (UEMOA)</option>
             <option value="EUR/XAF">EUR / XAF (CEMAC)</option>
@@ -70,33 +124,33 @@
         </div>
 
         <div>
-          <label for="amount-input" class="block text-xs font-medium text-slate-400 mb-1">Montant de référence (optionnel)</label>
+          <label for="amount-input" class="block text-xs font-medium text-navy-400 mb-1" data-i18n="t009">Montant de référence (optionnel)</label>
           <input
             id="amount-input"
             type="number"
             min="0"
             step="10"
             placeholder="Ex. 250"
-            class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm text-slate-100 focus:outline-none focus:border-emerald-500"
+            class="w-full bg-navy-950 border border-navy-700 rounded-lg px-3 py-2 text-sm text-navy-100 focus:outline-none focus:border-emerald-500"
           />
         </div>
 
         <div>
-          <label for="search-input" class="block text-xs font-medium text-slate-400 mb-1">Rechercher un besoin ou acteur</label>
+          <label for="search-input" class="block text-xs font-medium text-navy-400 mb-1" data-i18n="t010">Rechercher un besoin ou acteur</label>
           <input
             id="search-input"
             type="search"
             placeholder="Pharmacie, eSIM, banque, billet..."
-            class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm text-slate-100 focus:outline-none focus:border-emerald-500"
+            class="w-full bg-navy-950 border border-navy-700 rounded-lg px-3 py-2 text-sm text-navy-100 focus:outline-none focus:border-emerald-500"
           />
         </div>
       </div>
     </section>
 
     <!-- Compteur résultats & Mesure de demande Niveau 1 -->
-    <div class="flex flex-wrap items-center justify-between gap-2 mb-4 text-xs text-slate-400">
+    <div class="flex flex-wrap items-center justify-between gap-2 mb-4 text-xs text-navy-400">
       <p id="results-count">Chargement des solutions...</p>
-      <p id="demand-counter" class="text-slate-500"></p>
+      <p id="demand-counter" class="text-navy-500"></p>
     </div>
 
     <!-- Grille des offres -->
@@ -104,12 +158,22 @@
   </main>
 
   <!-- Pied de page -->
-  <footer class="border-t border-slate-800 bg-slate-900/60 mt-12">
-    <div class="max-w-6xl mx-auto px-4 py-6 text-xs text-slate-400 flex flex-col sm:flex-row justify-between gap-3">
-      <p>
+  <footer class="border-t border-navy-800 bg-navy-900/60 mt-12 py-6 text-sm text-navy-400">
+    <div class="w-full mx-auto px-4 sm:px-8 lg:px-12 pb-4 mb-4 border-b border-navy-800 text-xs text-navy-400 flex flex-col sm:flex-row justify-between gap-3">
+      <p data-i18n="t011">
         Xaalya est un comparateur indépendant. Les liens présents dans Xaalya Store redirigent vers les plateformes officielles des acteurs référencés.
       </p>
-      <p class="text-slate-500">Aucun fonds transitant par Xaalya.</p>
+      <p class="text-navy-500" data-i18n="t012">Aucun fonds transitant par Xaalya.</p>
+    </div>
+    <div class="w-full mx-auto px-4 sm:px-8 lg:px-12 flex flex-col sm:flex-row items-center justify-between gap-3">
+      <p data-i18n="footer_copy">© 2026 Xaalya. Tous droits réservés.</p>
+      <nav aria-label="Informations légales" class="flex flex-wrap items-center justify-center gap-x-3 gap-y-1" data-i18n-aria="footerAria">
+        <a href="/contact.html" data-i18n="footer_contact" class="text-navy-300 hover:text-emerald-400 transition-colors">Contact</a>
+        <span aria-hidden="true" class="text-navy-600">|</span>
+        <a href="/transparence.html" class="text-navy-300 hover:text-emerald-400 transition-colors" data-i18n="footer_transp">Transparence &amp; mentions légales</a>
+        <span aria-hidden="true" class="text-navy-600">|</span>
+        <a href="/confidentialite.html" class="text-navy-300 hover:text-emerald-400 transition-colors" data-i18n="footer_privacy">Confidentialité</a>
+      </nav>
     </div>
   </footer>
 
@@ -127,6 +191,33 @@
       const demandCounterEl = document.getElementById("demand-counter");
 
       let activeCategory = "all";
+
+      // Textes affichés : français par défaut, traduction (clés st_*) quand elle existe.
+      // Les données du catalogue (xaalyaStore.js) restent intactes : la recherche et le suivi des clics n'en dépendent pas.
+      const tx = (cle, defaut, valeurs = {}) => {
+        const modele = window.XaalyaI18n ? window.XaalyaI18n.texte(cle, defaut) : defaut;
+        return String(modele).replace(/\{(\w+)\}/g, (tout, nom) => (nom in valeurs ? String(valeurs[nom]) : tout));
+      };
+      const champ = (item, nom) => tx(`st_${item.id}_${nom}`, item[nom] || "");
+
+      // Filtre des couloirs : « Tous les couloirs » et le nom du pays suivent la langue choisie.
+      const PAYS_OPTION = { "EUR/MAD": "MA", "EUR/NGN": "NG", "USD/NGN": "NG", "USD/KES": "KE", "GBP/GHS": "GH" };
+      const optionsOrigine = new Map([...corridorSelect.options].map((o) => [o, o.textContent]));
+      function traduireOptions() {
+        let noms = null;
+        try {
+          noms = new Intl.DisplayNames([document.documentElement.lang || "fr", "fr"], { type: "region" });
+        } catch (_) {}
+        optionsOrigine.forEach((texte, option) => {
+          if (option.value === "ALL") {
+            option.textContent = tx("st_ui_tous", texte);
+            return;
+          }
+          const code = PAYS_OPTION[option.value];
+          const nom = code && noms ? noms.of(code) : null;
+          option.textContent = nom && nom !== code ? texte.replace(/\(([^)]+)\)$/, `(${nom})`) : texte;
+        });
+      }
 
       // Lecture éventuelle des paramètres URL (?category=...&corridor=...&amount=...)
       const params = new URLSearchParams(window.location.search);
@@ -149,7 +240,7 @@
         try {
           const raw = JSON.parse(localStorage.getItem("xaalya_store_demand_signals") || "[]");
           demandCounterEl.textContent = raw.length > 0
-            ? `Signaux d'intention enregistrés (session locale) : ${raw.length}`
+            ? tx("st_ui_signaux", "Signaux d'intention enregistrés (session locale) : {n}", { n: raw.length })
             : "";
         } catch (_) {}
       }
@@ -160,9 +251,9 @@
           .map((cat) => {
             const isActive = cat.id === activeCategory;
             const cls = isActive
-              ? "bg-emerald-500 text-slate-950 font-semibold border-emerald-400"
-              : "bg-slate-950 text-slate-300 border-slate-700 hover:border-slate-500";
-            return `<button type="button" data-cat="${cat.id}" class="px-3.5 py-1.5 rounded-lg text-xs sm:text-sm border transition ${cls}">${cat.label}</button>`;
+              ? "bg-emerald-500 text-navy-950 font-semibold border-emerald-400"
+              : "bg-navy-950 text-navy-300 border-navy-700 hover:border-navy-500";
+            return `<button type="button" data-cat="${cat.id}" class="px-3.5 py-1.5 rounded-lg text-xs sm:text-sm border transition ${cls}">${escapeHtml(tx(`st_cat_${cat.id}`, cat.label))}</button>`;
           })
           .join("");
 
@@ -183,6 +274,10 @@
           .replace(/"/g, "&quot;");
       }
 
+      // Liens « Accéder à la solution » suspendus en attendant des pages de solution réelles :
+      // les boutons pointent vers « # ». Repasser à false pour rétablir les vraies adresses.
+      const LIENS_SOLUTIONS_SUSPENDUS = true;
+
       function renderCards() {
         const corridor = corridorSelect.value;
         const query = searchInput.value;
@@ -191,12 +286,14 @@
         store.setFilter({ category: activeCategory, corridor, query });
         const items = store.getFilteredItems({ simulatedAmount });
 
-        countEl.textContent = `${items.length} solution${items.length > 1 ? "s" : ""} disponible${items.length > 1 ? "s" : ""}`;
+        countEl.textContent = items.length > 1
+          ? tx("st_ui_count_n", "{n} solutions disponibles", { n: items.length })
+          : tx("st_ui_count_1", "{n} solution disponible", { n: items.length });
 
         if (items.length === 0) {
           gridEl.innerHTML = `
-            <div class="col-span-full bg-slate-900 border border-slate-800 rounded-xl p-8 text-center text-slate-400">
-              Aucune solution ne correspond à ce filtre. Essayez « Tous les couloirs » ou une autre catégorie.
+            <div class="col-span-full bg-navy-900 border border-navy-800 rounded-xl p-8 text-center text-navy-400">
+              ${escapeHtml(tx("st_ui_vide", "Aucune solution ne correspond à ce filtre. Essayez « Tous les couloirs » ou une autre catégorie."))}
             </div>
           `;
           return;
@@ -205,42 +302,42 @@
         gridEl.innerHTML = items
           .map((item) => {
             const corridorsLabel = item.corridors.includes("ALL")
-              ? "Tous couloirs"
+              ? tx("st_ui_tous", "Tous couloirs")
               : item.corridors.join(" · ");
 
             const antiCashBadge = item.cashOutAllowed === false
-              ? `<span class="inline-block text-[11px] px-2 py-0.5 rounded bg-amber-500/10 text-amber-300 border border-amber-500/30">Non convertible en cash</span>`
+              ? `<span class="inline-block text-xs px-2 py-0.5 rounded bg-amber-500/10 text-amber-300 border border-amber-500/30">${escapeHtml(tx("st_ui_noncash", "Non convertible en cash"))}</span>`
               : "";
 
             return `
-              <article class="bg-slate-900 border border-slate-800 hover:border-emerald-500/50 rounded-xl p-5 flex flex-col justify-between transition">
+              <article class="bg-navy-900 border border-navy-800 hover:border-emerald-500/50 rounded-xl p-5 flex flex-col justify-between transition">
                 <div>
                   <div class="flex items-center justify-between gap-2 mb-3">
-                    <span class="text-[11px] font-medium px-2.5 py-0.5 rounded-full bg-emerald-500/10 text-emerald-300 border border-emerald-500/30">
-                      ${escapeHtml(item.badge || item.actorType)}
+                    <span class="text-xs font-medium px-2.5 py-0.5 rounded-full bg-emerald-500/10 text-emerald-300 border border-emerald-500/30">
+                      ${escapeHtml(item.badge ? champ(item, "badge") : champ(item, "actorType"))}
                     </span>
                     ${antiCashBadge}
                   </div>
 
-                  <h2 class="text-lg font-semibold text-white mb-1.5">${escapeHtml(item.title)}</h2>
-                  <p class="text-xs text-slate-400 mb-3">${escapeHtml(item.actorType)}</p>
+                  <h2 class="text-lg font-semibold text-white mb-1.5">${escapeHtml(champ(item, "title"))}</h2>
+                  <p class="text-xs text-navy-400 mb-3">${escapeHtml(champ(item, "actorType"))}</p>
 
-                  <p class="text-sm text-slate-300 mb-3">${escapeHtml(item.description)}</p>
+                  <p class="text-sm text-navy-300 mb-3">${escapeHtml(champ(item, "description"))}</p>
 
-                  <div class="bg-slate-950/80 border border-slate-800/80 rounded-lg p-3 mb-4 text-xs text-slate-300">
-                    <span class="text-emerald-400 font-medium">Problème résolu :</span>
-                    ${escapeHtml(item.painPoint)}
+                  <div class="bg-navy-950/80 border border-navy-800/80 rounded-lg p-3 mb-4 text-xs text-navy-300">
+                    <span class="text-emerald-400 font-medium">${escapeHtml(tx("st_ui_probleme", "Problème résolu :"))}</span>
+                    ${escapeHtml(champ(item, "painPoint"))}
                   </div>
                 </div>
 
-                <div class="pt-3 border-t border-slate-800/80 space-y-3">
-                  <div class="flex items-center justify-between text-xs text-slate-400">
-                    <span>Couloirs : <strong class="text-slate-200">${escapeHtml(corridorsLabel)}</strong></span>
+                <div class="pt-3 border-t border-navy-800/80 space-y-3">
+                  <div class="flex items-center justify-between text-xs text-navy-400">
+                    <span>${escapeHtml(tx("st_ui_couloirs", "Couloirs :"))} <strong class="text-navy-200">${escapeHtml(corridorsLabel)}</strong></span>
                   </div>
 
                   ${Array.isArray(item.resolvedPartners) && item.resolvedPartners.length > 0
                       ? `<div class="space-y-1.5">
-                          <div class="text-[11px] text-slate-400">Choisir un partenaire santé :</div>
+                          <div class="text-xs text-navy-400">${escapeHtml(tx("st_ui_partenaire", "Choisir un partenaire santé :"))}</div>
                           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">${item.resolvedPartners.map((partner) => `
                             <a
                               href="${escapeHtml(partner.resolvedUrl)}"
@@ -249,20 +346,19 @@
                               data-item-id="${escapeHtml(item.id)}"
                               data-partner-id="${escapeHtml(partner.id)}"
                               data-partner-name="${escapeHtml(partner.name)}"
-                              class="store-outbound-link block text-center bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-semibold text-xs py-2 px-3 rounded-lg transition"
+                              class="store-outbound-link block text-center bg-emerald-500 hover:bg-emerald-400 text-navy-950 font-semibold text-xs py-2 px-3 rounded-lg transition"
                             >
                               ${escapeHtml(partner.name)} &rarr;
                             </a>
                           `).join("")}</div>
                         </div>`
                       : `<a
-                          href="${escapeHtml(item.resolvedUrl)}"
-                          target="_blank"
-                          rel="noopener noreferrer"
+                          href="${LIENS_SOLUTIONS_SUSPENDUS ? "#" : escapeHtml(item.resolvedUrl)}"
+                          ${LIENS_SOLUTIONS_SUSPENDUS ? "" : 'target="_blank" rel="noopener noreferrer"'}
                           data-item-id="${escapeHtml(item.id)}"
-                          class="store-outbound-link block w-full text-center bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-semibold text-sm py-2.5 px-4 rounded-lg transition"
+                          class="store-outbound-link block w-full text-center bg-emerald-500 hover:bg-emerald-400 text-navy-950 font-semibold text-sm py-2.5 px-4 rounded-lg transition"
                         >
-                          Accéder à la solution &rarr;
+                          ${escapeHtml(tx("st_ui_acceder", "Accéder à la solution"))} &rarr;
                         </a>`
                     }
                 </div>
@@ -288,10 +384,25 @@
       amountInput.addEventListener("input", renderCards);
       searchInput.addEventListener("input", renderCards);
 
+      traduireOptions();
       renderTabs();
       renderCards();
       updateDemandCounter();
+
+      // Nouvelle langue choisie : on réécrit filtre, onglets, cartes et compteur.
+      document.addEventListener("xaalya:langue", () => {
+        traduireOptions();
+        renderTabs();
+        renderCards();
+        updateDemandCounter();
+      });
     })();
   </script>
+<script src="/lang-detect.js"></script>
+<script src="/i18n.js"></script>
+<script src="/ticker.js" defer></script>
+<script src="/menu.js" defer></script>
+<script src="/select-popup.js" defer></script>
+<script src="/back-to-top.js" defer></script>
 </body>
 </html>

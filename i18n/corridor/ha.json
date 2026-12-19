@@ -1,0 +1,23 @@
+{
+ "pageName": "Hanyoyi",
+ "cor_intro": "An haɗa kuɗin aiki da farashin musaya. Ana sabunta adadin da za a karɓa nan take.",
+ "cor_table_title": "Wane kamfani ne ke da mafi kyawun farashi?",
+ "cor_th_rank": "Matsayi",
+ "cor_th_op": "Kamfani",
+ "cor_th_fee": "Kiyasin farashi",
+ "cor_th_rate": "Farashin da aka yi amfani da shi",
+ "cor_th_recv": "Adadin da aka karɓa",
+ "cor_context_title": "Abin da ya kamata ka sani kafin aikawa",
+ "cor_links_title": "Don ƙarin bayani",
+ "cor_link1": "Tsarinmu da 'yancinmu",
+ "cor_link2": "Masu talla da abokan hulɗa",
+ "cor_link3": "Duba dukkan hanyoyi (gida)",
+ "cor_js_title": "Aika kuɗi {depart} → {arrivee} | Xaalya",
+ "cor_js_h1": "Kwatanta aikin kuɗi daga {depart} zuwa {arrivee}",
+ "cor_js_sub": "Don aika {from} 500, ga abin da wanda zai karɓa zai samu a {to}.",
+ "cor_js_err": "Kuskure wajen loda bayanai.",
+ "cor_js_vide": "Babu bayanai don wannan hanya.",
+ "cor_js_method": "An jera bisa kiyasin adadin da za a karɓa, ba tare da hanyar haɗin talla ba. An rubuta farashin tunani a ranar {date}.",
+ "cor_js_ctx1": "Kamfanoni {n} ne ke hidimar hanyar {depart} → {arrivee}. {op} ne ke ba da mafi kyawun kiyasin adadi.",
+ "cor_js_ctx2": "Ku yi hattara da kuɗin ɓoye: idan aka aika {from} 500, bambanci tsakanin mafi kyau da mafi muni ya kai {ecart} {to}. Shi ya sa ya kamata a riƙa kwatanta adadin da za a karɓa."
+}

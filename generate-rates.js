@@ -9,6 +9,9 @@ const HEADERS_NAVIGATEUR = {
     'Accept-Language': 'fr-FR,fr;q=0.9,en-US;q=0.8,en;q=0.7'
 };
 
+// Fichier de sortie du catalogue par opérateur (format liste, distinct de rates.json)
+const FICHIER_SORTIE = 'operators-corridors.json';
+
 // Liste des 7 devises de départ demandées
 const DEVISES_DEPART = ['EUR', 'USD', 'GBP', 'CHF', 'AED', 'CAD', 'CNY'];
 
@@ -129,9 +132,10 @@ async function executerMiseAJourXaalya() {
         }
     }
 
-    // 4. Enregistrement dans le fichier rates.json global exploité par l'interface
-    fs.writeFileSync('rates.json', JSON.stringify(catalogueCorridors, null, 2));
-    console.log(`✅ Fichier rates.json généré avec succès : ${catalogueCorridors.length} couloirs traités (avec détection automatique des promos Kdo).`);
+    // 4. Enregistrement dans un fichier séparé : rates.json appartient à update-rates.js
+    //    (format { base, rates }) et l'écraser casserait le comparateur.
+    fs.writeFileSync(FICHIER_SORTIE, JSON.stringify(catalogueCorridors, null, 2));
+    console.log(`✅ Fichier ${FICHIER_SORTIE} généré avec succès : ${catalogueCorridors.length} couloirs traités (avec détection automatique des promos Kdo).`);
 }
 
 executerMiseAJourXaalya();

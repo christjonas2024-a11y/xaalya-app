@@ -28,7 +28,7 @@ function extractDates(text) {
   let endDate = null;
 
   // 1. Recherche d'une date de DÉBUT explicite basée sur les mots-clés ("du", "à partir du", "from")
-  const startKeywordRegex = /(?:du|à partir du|depuis|from)\s+(\d{1,2})[\/\-\s]+([a-zéûîäëöç]+|\d{1,2})(?:[\/\-\s]+(\d{4}))?/i;
+  const startKeywordRegex = /(?:du|à partir du|depuis|from)\s+(\d{1,2})[/\-\s]+([a-zéûîäëöç]+|\d{1,2})(?:[/\-\s]+(\d{4}))?/i;
   const startMatch = cleanText.match(startKeywordRegex);
 
   if (startMatch) {
@@ -43,7 +43,7 @@ function extractDates(text) {
   }
 
   // 2. Recherche d'une date de FIN explicite basée sur les mots-clés ("jusqu'au", "fin", "until", "expires")
-  const endKeywordRegex = /(?:jusqu'au|jusqu'à|fin|until|expires?)\s+(\d{1,2})[\/\-\s]+([a-zéûîäëöç]+|\d{1,2})(?:[\/\-\s]+(\d{4}))?/i;
+  const endKeywordRegex = /(?:jusqu'au|jusqu'à|fin|until|expires?)\s+(\d{1,2})[/\-\s]+([a-zéûîäëöç]+|\d{1,2})(?:[/\-\s]+(\d{4}))?/i;
   const endMatch = cleanText.match(endKeywordRegex);
 
   if (endMatch) {
@@ -59,7 +59,7 @@ function extractDates(text) {
 
   // 3. Fallback générique si aucun mot-clé de fin n'est détecté mais qu'une date numérique simple existe
   if (!endDate) {
-    const numericRegex = /(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{2,4})/;
+    const numericRegex = /(\d{1,2})[/-](\d{1,2})[/-](\d{2,4})/;
     const numMatch = cleanText.match(numericRegex);
     if (numMatch) {
       let day = parseInt(numMatch[1], 10);

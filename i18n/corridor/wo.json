@@ -1,0 +1,23 @@
+{
+ "pageName": "Yoon yi",
+ "cor_intro": "Peyu liggéey ak fees bi bokk nañu ci. Xaalis bi ñuy jot dañu koy yeesal ci saa si.",
+ "cor_table_title": "Ban ci ñiy joxe liggéey moo am fees bi gën?",
+ "cor_th_rank": "Toftal",
+ "cor_th_op": "Ki joxe liggéey",
+ "cor_th_fee": "Njëg li ñu xayma",
+ "cor_th_rate": "Fees bi ñu jëfandikoo",
+ "cor_th_recv": "Xaalis bi ñu jot",
+ "cor_context_title": "Li nga war a xam laata ngay yónnee",
+ "cor_links_title": "Ngir xam lu ëpp",
+ "cor_link1": "Sunu doxalin ak sunu moom sunu bopp",
+ "cor_link2": "Ñiy siiwal ak ñi nuy liggéeyandoo",
+ "cor_link3": "Seet yoon yépp (xët wu njëkk)",
+ "cor_js_title": "Yónnee xaalis {depart} → {arrivee} | Xaalya",
+ "cor_js_h1": "Méngale yónnee xaalis dale {depart} ba {arrivee}",
+ "cor_js_sub": "Ngir yónnee 500 {from}, lii la ki ngay yónnee di jot ci {to}.",
+ "cor_js_err": "Njuumte ci yeb xibaar yi.",
+ "cor_js_vide": "Amul benn xibaar ngir yoon wii.",
+ "cor_js_method": "Toftaloo bi dafa sukkandiku ci xaalis bi ñu xayma ne dina agsi, te amul benn lien liggéeyandoo. Fees yu référence yi ñu bind ci {date}.",
+ "cor_js_ctx1": "Yoon wu {depart} → {arrivee} am na {n} ñiy joxe liggéey. Ki gën a joxe xaalis ci li ñu xayma mooy {op}.",
+ "cor_js_ctx2": "Moytul peyu liggéey yu nëbbu: ci yónnee 500 {from}, wuute bi ci diggante ki gën ak ki gën a bon dafay agsi {ecart} {to}. Looloo tax war ngaa méngale saa su nekk xaalis bi dëgg di agsi."
+}

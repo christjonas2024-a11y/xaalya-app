@@ -10,3 +10,9 @@ traductions_africaines.json
 
 # Exports statistiques locaux Xaalya Store
 exports/
+
+# Catalogue généré par generate-rates.js (non utilisé par le site)
+operators-corridors.json
+
+# Fichiers locaux de Wrangler
+.wrangler/

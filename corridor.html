@@ -1,43 +1,98 @@
 <!DOCTYPE html>
-<html lang="en" class="dark" id="html-root">
+<html lang="fr" class="dark" id="html-root" data-i18n-page="corridor">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Xaalya | Comparateur de transfert</title>
   <meta id="meta-desc" name="description" content="Comparez les frais et taux pour envoyer de l'argent en Afrique.">
   <meta name="robots" content="index, follow">
-  <link rel="icon" type="image/png" href="assets/logo.png">
+  <link rel="icon" type="image/png" href="/assets/logo-optimized.png">
   
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = { darkMode: 'class', theme: { extend: { colors: { brand: { 400: '#34d399', 500: '#10b981', 600: '#059669' } } } } }
-  </script>
   <style>
-    :root { --bg-color: #0b0f19; --card-bg: #111827; --card-border: #1f2937; --text-main: #ffffff; }
-    body.light-mode { --bg-color: #f8fafc; --card-bg: #ffffff; --card-border: #e2e8f0; --text-main: #0f172a; background-color: var(--bg-color) !important; color: var(--text-main) !important; }
+    :root { --bg-color: #0c1a33; --card-bg: #172848; --card-border: #233859; --text-main: #ffffff; }
+    body.light-mode { --bg-color: #f7f9fc; --card-bg: #ffffff; --card-border: #e3e9f4; --text-main: #0c1a33; background-color: var(--bg-color) !important; color: var(--text-main) !important; }
     body.light-mode header, body.light-mode section { background-color: var(--card-bg) !important; border-color: var(--card-border) !important; }
   </style>
 </head>
 
-<body class="bg-slate-950 text-slate-100 min-h-screen font-sans antialiased">
+<link rel="stylesheet" href="/dist/output.css">
+<body class="bg-navy-950 text-navy-100 min-h-screen font-sans antialiased">
 
-  <header class="border-b border-slate-800/80 bg-slate-950/80 backdrop-blur sticky top-0 z-50">
-    <div class="max-w-4xl mx-auto px-4 py-3 flex items-center justify-between">
+<header class="border-b border-navy-800/80 bg-navy-950/80 backdrop-blur sticky top-0 z-50">
+  <div class="w-full mx-auto px-4 sm:px-8 lg:px-12 py-3 flex flex-wrap items-center justify-between gap-3">
+    <div class="flex items-center gap-3">
       <a href="/" class="flex items-center gap-3">
-        <div class="w-8 h-8 rounded-full overflow-hidden border border-emerald-500/40 bg-slate-900 flex items-center justify-center">
-          <img src="assets/logo.png" alt="Xaalya" class="w-full h-full object-cover">
+        <div class="flex items-center gap-2 bg-navy-900/80 border border-navy-800 px-3 py-1.5 rounded-xl">
+          <div class="w-9 h-9 min-w-[2.25rem] min-h-[2.25rem] rounded-full overflow-hidden border border-emerald-500/40 flex items-center justify-center bg-navy-900 shadow-sm shrink-0">
+            <picture>
+              <source srcset="/assets/logo.webp" type="image/webp">
+              <img src="/assets/logo-optimized.png" alt="Xaalya Logo" class="w-full h-full object-cover">
+            </picture>
+          </div>
+          <div class="flex flex-col">
+            <span class="text-lg font-black tracking-tight text-white leading-tight">XAALYA</span>
+            <span class="hidden sm:block text-2xs text-emerald-400 font-medium" data-i18n="pageName">Corridors</span>
+          </div>
         </div>
-        <span class="text-lg font-black tracking-tight text-white">XAALYA</span>
       </a>
-      <a href="/" data-i18n="cor_backLink" class="text-xs font-semibold text-slate-400 hover:text-white transition">← Retour au comparateur</a>
+    </div>
+
+    <nav id="main-menu" aria-label="Menu principal" class="hidden order-last w-full border-t border-navy-800 xl:order-none xl:flex xl:w-auto xl:border-0 xl:ml-auto xl:mr-6" data-i18n-aria="menuAria">
+        <ul class="flex flex-col py-2 text-sm font-semibold text-navy-200 xl:flex-row xl:items-center xl:gap-6 xl:py-0">
+        <li><a href="/" data-i18n="back" class="block py-2 xl:py-0 hover:text-emerald-400 transition-colors">Comparateur</a></li>
+        <li><a href="/notre-modele.html" data-i18n="navModel" class="block py-2 xl:py-0 hover:text-emerald-400 transition-colors">Notre modèle</a></li>
+        <li><a href="/store.html" class="block py-2 xl:py-0 hover:text-emerald-400 transition-colors">Store</a></li>
+        <li><a href="/XaalyaData.html" class="block py-2 xl:py-0 hover:text-emerald-400 transition-colors">XaalyaData</a></li>
+        <li><a href="/partenaires.html" data-i18n="navPartners" class="block py-2 xl:py-0 hover:text-emerald-400 transition-colors">Partenaires</a></li>
+        <li><a href="/transparence.html#faq" data-i18n="navFaq" class="block py-2 xl:py-0 hover:text-emerald-400 transition-colors">FAQ</a></li>
+        <li><a href="/contact.html" data-i18n="navContact" class="block py-2 xl:py-0 hover:text-emerald-400 transition-colors">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="flex items-center gap-2 sm:gap-3">
+        <label for="language-select" class="sr-only">Langue / Language</label>
+        <select id="language-select" class="bg-navy-950 border border-navy-700 text-white text-sm font-semibold rounded-lg px-3 py-2">
+            <option value="fr">🇫🇷 Français</option>
+            <option value="en">🇬🇧 English</option>
+            <option value="zu">🇿🇦 isiZulu</option>
+            <option value="ln">🇨🇩 Lingala</option>
+            <option value="sn">🇿🇼 Shona</option>
+            <option value="de">🇩🇪 Deutsch</option>
+            <option value="ar">🇸🇦 العربية</option>
+            <option value="pt">🇵🇹 Português</option>
+            <option value="es">🇪🇸 Español</option>
+            <option value="zh">🇨🇳 中文</option>
+            <option value="it">🇮🇹 Italiano</option>
+            <option value="sw">🇰🇪 Kiswahili</option>
+            <option value="am">🇪🇹 አማርኛ</option>
+            <option value="yo">🇳🇬 Èdè Yorùbá</option>
+            <option value="ha">🇳🇬 Hausa</option>
+            <option value="wo">🇸🇳 Wolof</option>
+            <option value="bm">🇲🇱 Bamanankan</option>
+        </select>
+        <button id="menu-toggle" type="button" class="xl:hidden inline-flex h-10 w-10 items-center justify-center rounded-lg border border-navy-800 bg-navy-900 text-navy-200 hover:text-emerald-400 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400" aria-controls="main-menu" aria-expanded="false" aria-label="Menu" data-i18n-aria="menuToggleAria">
+          <svg aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
     </div>
   </header>
 
-  <main class="max-w-4xl mx-auto px-4 py-10 space-y-10 w-full flex-grow">
+<!-- Bande défilante des indices des top corridors (ticker.js). Masquée tant que les taux ne sont pas chargés. -->
+<div id="rate-ticker" role="region" aria-label="Indices des top corridors" class="xaalya-ticker border-b border-navy-800/80 bg-navy-900/70" hidden>
+  <div class="flex items-stretch">
+    <span id="rate-ticker-label" class="shrink-0 flex items-center px-3 sm:px-4 max-w-[7.5rem] sm:max-w-none leading-tight text-[11px] sm:text-xs font-semibold uppercase tracking-wider text-emerald-400 bg-navy-950/80 border-r border-navy-800/80">Indices top corridors</span>
+    <div class="xaalya-ticker-viewport relative flex-1 overflow-hidden py-1" dir="ltr">
+      <div id="rate-ticker-track" class="xaalya-ticker-track inline-flex"></div>
+    </div>
+  </div>
+  <p id="rate-ticker-note" class="sr-only"></p>
+</div>
+
+  <main class="w-full mx-auto px-4 sm:px-8 lg:px-12 py-10 space-y-10 flex-grow">
 
     <!-- EN-TÊTE CORRIDOR DYNAMIQUE -->
     <section class="text-center space-y-3">
-      <h1 id="page-h1" data-i18n="cor_h1" class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
+      <h1 id="page-h1" class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
         Chargement...
       </h1>
       <p data-i18n="cor_intro" class="text-brand-400 font-semibold max-w-2xl mx-auto text-sm sm:text-base">
@@ -46,40 +101,40 @@
     </section>
 
     <!-- TABLEAU COMPARATIF DYNAMIQUE -->
-    <section class="bg-slate-900/90 border border-slate-800 p-6 rounded-2xl shadow-xl space-y-4">
+    <section class="bg-navy-900/90 border border-navy-800 p-6 rounded-2xl shadow-xl space-y-4">
       <h2 data-i18n="cor_table_title" class="text-xl font-bold text-white">Quel opérateur offre le meilleur taux ?</h2>
-      <p id="page-subtitle" data-i18n="cor_table_sub" class="text-sm text-slate-400">Chargement des données...</p>
+      <p id="page-subtitle" class="text-sm text-navy-400">Chargement des données...</p>
       
       <div class="overflow-x-auto">
         <table class="w-full text-left border-collapse">
           <thead>
-            <tr class="border-b border-slate-800 text-slate-400 text-xs uppercase">
+            <tr class="border-b border-navy-800 text-navy-400 text-xs uppercase">
               <th data-i18n="cor_th_rank" class="py-3 px-4">Rang</th>
               <th data-i18n="cor_th_op" class="py-3 px-4">Opérateur</th>
-              <th data-i18n="cor_th_fee" class="py-3 px-4">Frais</th>
+              <th data-i18n="cor_th_fee" class="py-3 px-4">Coût estimé</th>
               <th data-i18n="cor_th_rate" class="py-3 px-4">Taux appliqué</th>
               <th data-i18n="cor_th_recv" class="py-3 px-4">Montant reçu</th>
             </tr>
           </thead>
-          <tbody id="page-table-body" class="divide-y divide-slate-800/60">
-            <tr><td colspan="5" class="py-4 text-center text-slate-500">Chargement...</td></tr>
+          <tbody id="page-table-body" class="divide-y divide-navy-800/60">
+            <tr><td colspan="5" class="py-4 text-center text-navy-500">Chargement...</td></tr>
           </tbody>
         </table>
       </div>
-      <p id="page-method" class="text-xs text-slate-500 italic mt-2"></p>
+      <p id="page-method" class="text-xs text-navy-500 italic mt-2"></p>
     </section>
 
     <!-- CONTEXTE ÉDITORIAL DYNAMIQUE -->
     <section class="space-y-4">
       <h2 data-i18n="cor_context_title" class="text-2xl font-bold text-white">Ce qu'il faut savoir avant d'envoyer</h2>
-      <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 text-slate-300 text-sm leading-relaxed space-y-3">
+      <div class="bg-navy-900 border border-navy-800 rounded-2xl p-6 text-navy-300 text-sm leading-relaxed space-y-3">
         <p id="page-context1"></p>
         <p id="page-context2"></p>
       </div>
     </section>
 
     <!-- MAILLAGE INTERNE -->
-    <section class="border-t border-slate-800 pt-6">
+    <section class="border-t border-navy-800 pt-6">
       <h3 data-i18n="cor_links_title" class="text-lg font-bold text-white mb-4">Pour aller plus loin</h3>
       <ul class="space-y-2 text-sm">
         <li><a href="/notre-modele" class="text-emerald-400 hover:underline" data-i18n="cor_link1">Notre modèle et notre indépendance</a></li>
@@ -90,90 +145,164 @@
 
   </main>
 
-  <footer class="border-t border-slate-800/80 bg-slate-950 py-8 text-center text-xs text-slate-500">
-    <p>© 2026 Xaalya. <a href="/notre-modele" data-i18n="cor_footer_model" class="text-emerald-400 hover:underline">Notre modèle et notre indépendance</a></p>
+  <footer class="border-t border-navy-800/80 bg-navy-950 py-6 text-sm text-navy-400">
+    <div class="w-full mx-auto px-4 sm:px-8 lg:px-12 flex flex-col sm:flex-row items-center justify-between gap-3">
+      <p data-i18n="footer_copy">© 2026 Xaalya. Tous droits réservés.</p>
+      <nav aria-label="Informations légales" class="flex flex-wrap items-center justify-center gap-x-3 gap-y-1" data-i18n-aria="footerAria">
+        <a href="/contact.html" data-i18n="footer_contact" class="text-navy-300 hover:text-emerald-400 transition-colors">Contact</a>
+        <span aria-hidden="true" class="text-navy-600">|</span>
+        <a href="/transparence.html" class="text-navy-300 hover:text-emerald-400 transition-colors" data-i18n="footer_transp">Transparence &amp; mentions légales</a>
+        <span aria-hidden="true" class="text-navy-600">|</span>
+        <a href="/confidentialite.html" class="text-navy-300 hover:text-emerald-400 transition-colors" data-i18n="footer_privacy">Confidentialité</a>
+      </nav>
+    </div>
   </footer>
 
+  <script src="/lang-detect.js"></script>
   <script src="/i18n.js"></script>
+  <script src="/xaalyaRates.js"></script>
   <script>
     // ============================================================
     // LOGIQUE DYNAMIQUE DU CORRIDOR
     // ============================================================
-    const NOMS_PAYS = {
-      EUR: "Zone Euro", USD: "États-Unis", GBP: "Royaume-Uni", CAD: "Canada",
-      XOF: "Sénégal / Côte d'Ivoire / Mali", XAF: "Cameroun", NGN: "Nigeria",
-      GHS: "Ghana", KES: "Kenya", MAD: "Maroc", DZD: "Algérie", AOA: "Angola"
+    // Pays de chaque devise : leurs noms sont donnés par le navigateur dans la langue affichée.
+    const PAYS = {
+      EUR: ["EZ"], USD: ["US"], GBP: ["GB"], CAD: ["CA"], XOF: ["SN", "CI", "ML"], XAF: ["CM"],
+      NGN: ["NG"], GHS: ["GH"], KES: ["KE"], MAD: ["MA"], DZD: ["DZ"], AOA: ["AO"]
     };
+    const LOCALES = { fr: "fr-FR", en: "en-GB", es: "es-ES", pt: "pt-PT", de: "de-DE", it: "it-IT", ar: "ar", zh: "zh-CN",
+      sw: "sw", am: "am", yo: "yo", ha: "ha", zu: "zu", sn: "sn", ln: "ln", wo: "wo", bm: "bm" };
+    // Phrases de la page : texte français par défaut, traduction (clés cor_js_*) quand elle existe.
+    const TEXTES_FR = {
+      cor_js_title: "Envoyer de l'argent {depart} → {arrivee} | Xaalya",
+      cor_js_h1: "Comparer les transferts d'argent de {depart} vers {arrivee}",
+      cor_js_sub: "Pour un envoi de 500 {from}, voici ce que votre bénéficiaire reçoit en {to}.",
+      cor_js_err: "Erreur de chargement des données.",
+      cor_js_vide: "Aucune donnée pour ce corridor.",
+      cor_js_method: "Classement établi sur le montant net reçu estimé, sans lien d'affiliation. Taux de référence relevés le {date}.",
+      cor_js_ctx1: "Le corridor {depart} → {arrivee} est desservi par {n} opérateurs. Le meilleur montant estimé est proposé par {op}.",
+      cor_js_ctx2: "Attention aux frais cachés : sur un envoi de 500 {from}, l'écart entre le meilleur et le moins bon opérateur atteint {ecart} {to}. C'est pourquoi il faut toujours comparer le montant net reçu."
+    };
+    function langueAffichee() {
+      return (document.documentElement.lang || "fr").slice(0, 2);
+    }
+    function texte(cle, valeurs = {}) {
+      const modele = window.XaalyaI18n ? window.XaalyaI18n.texte(cle, TEXTES_FR[cle]) : TEXTES_FR[cle];
+      return modele.replace(/\{(\w+)\}/g, (tout, nom) => (nom in valeurs ? String(valeurs[nom]) : tout));
+    }
+    function nomPays(devise) {
+      const codes = PAYS[devise];
+      if (!codes) return devise;
+      try {
+        const noms = new Intl.DisplayNames([LOCALES[langueAffichee()] || "fr-FR", "fr-FR"], { type: "region" });
+        const nomsFr = new Intl.DisplayNames(["fr-FR"], { type: "region" });
+        // Certaines langues n'ont pas tous les noms (bambara, lingala) : le français prend le relais.
+        return codes.map((c) => { const n = noms.of(c); return n && n !== c ? n : nomsFr.of(c); }).join(" / ");
+      } catch (e) {
+        return devise;
+      }
+    }
+
+    const CODE_DEVISE = /^[A-Z]{3}$/;
+
+    function lireDevise(params, nom, parDefaut) {
+      const valeur = String(params.get(nom) || "").trim().toUpperCase();
+      return CODE_DEVISE.test(valeur) ? valeur : parDefaut;
+    }
+
+    function afficherMessage(texte) {
+      const tbody = document.getElementById('page-table-body');
+      const tr = document.createElement('tr');
+      const td = document.createElement('td');
+      td.colSpan = 5;
+      td.className = 'py-4 text-center text-red-400';
+      td.textContent = texte;
+      tr.appendChild(td);
+      tbody.replaceChildren(tr);
+    }
+
+    function cellule(texte, classes) {
+      const td = document.createElement('td');
+      td.className = 'py-4 px-4 ' + classes;
+      td.textContent = texte;
+      return td;
+    }
 
     async function chargerCorridor() {
-      // 1. Lire les paramètres de l'URL (ex: ?from=EUR&to=XOF)
+      // 1. Lire les paramètres de l'URL (ex: ?from=EUR&to=XOF), limités à des codes de devise
       const params = new URLSearchParams(window.location.search);
-      const from = params.get('from') || 'EUR';
-      const to = params.get('to') || 'XOF';
-      
+      const from = lireDevise(params, 'from', 'EUR');
+      const to = lireDevise(params, 'to', 'XOF');
+
       // 2. Mettre à jour le titre de la page
-      const nomDepart = NOMS_PAYS[from] || from;
-      const nomArrivee = NOMS_PAYS[to] || to;
-      
-      document.title = `Envoyer de l'argent ${nomDepart} → ${nomArrivee} | Xaalya`;
-      document.getElementById('page-h1').textContent = `Comparer les transferts d'argent de ${nomDepart} vers ${nomArrivee}`;
-      document.getElementById('page-subtitle').textContent = `Pour un envoi de 500 ${from}, voici ce que votre bénéficiaire reçoit en ${to}.`;
+      const nomDepart = nomPays(from);
+      const nomArrivee = nomPays(to);
+      const locale = LOCALES[langueAffichee()] || "fr-FR";
+      document.title = texte('cor_js_title', { depart: nomDepart, arrivee: nomArrivee });
+      document.getElementById('page-h1').textContent = texte('cor_js_h1', { depart: nomDepart, arrivee: nomArrivee });
+      document.getElementById('page-subtitle').textContent = texte('cor_js_sub', { from, to });
 
-      // 3. Charger les données de rates.json
-      try {
-        const response = await fetch('rates.json');
-        const data = await response.json();
-        
-        // 4. Trouver le bon corridor
-        const corridor = data.find(c => c.devisesDepart === from && c.deviseArrivee === to);
-        
-        if (!corridor || !corridor.offres) {
-          document.getElementById('page-table-body').innerHTML = `<tr><td colspan="5" class="py-4 text-center text-red-400">Aucune donnée pour ce corridor.</td></tr>`;
-          return;
-        }
-
-        // 5. Trier les opérateurs par montant reçu (calculé pour 500 unités)
-        const montantEnvoi = 500;
-        const offresCalculees = corridor.offres.map(op => {
-          const montantNet = Math.max(0, montantEnvoi - op.frais);
-          const montantRecu = montantNet * op.taux;
-          return { ...op, montantRecu };
-        }).sort((a, b) => b.montantRecu - a.montantRecu);
-
-        // 6. Remplir le tableau
-        const tbody = document.getElementById('page-table-body');
-        tbody.innerHTML = offresCalculees.map((op, index) => `
-          <tr class="hover:bg-slate-800/30">
-            <td class="py-4 px-4 font-bold ${index === 0 ? 'text-emerald-400' : 'text-slate-400'}">${index + 1}</td>
-            <td class="py-4 px-4 font-semibold text-white">${op.operateur}</td>
-            <td class="py-4 px-4 text-slate-300">${op.frais} ${from}</td>
-            <td class="py-4 px-4 text-slate-300">1 ${from} = ${op.taux.toFixed(2)} ${to}</td>
-            <td class="py-4 px-4 font-black ${index === 0 ? 'text-emerald-400' : 'text-white'}">${op.montantRecu.toLocaleString('fr-FR', {maximumFractionDigits: 0})} ${to}</td>
-          </tr>
-        `).join('');
-
-        // 7. Mettre à jour la méthodologie et le contexte
-        const dateMaj = new Date(corridor.misAJour).toLocaleDateString('fr-FR');
-        document.getElementById('page-method').textContent = `Classement établi sur le montant net reçu, sans lien d'affiliation. Taux relevés le ${dateMaj}.`;
-        
-        const meilleur = offresCalculees[0];
-        const pire = offresCalculees[offresCalculees.length - 1];
-        const ecart = (meilleur.montantRecu - pire.montantRecu).toFixed(0);
-        
-        document.getElementById('page-context1').textContent = `Le corridor ${nomDepart} → ${nomArrivee} est desservi par ${offresCalculees.length} opérateurs. Le meilleur taux actuel est proposé par ${meilleur.operateur}.`;
-        document.getElementById('page-context2').textContent = `Attention aux frais cachés : sur un envoi de 500 ${from}, l'écart entre le meilleur et le moins bon opérateur atteint ${ecart} ${to}. C'est pourquoi il faut toujours comparer le montant net reçu.`;
-
-      } catch (error) {
-        console.error("Erreur:", error);
-        document.getElementById('page-table-body').innerHTML = `<tr><td colspan="5" class="py-4 text-center text-red-400">Erreur de chargement des données.</td></tr>`;
+      // 3. Même calcul que le comparateur de l'accueil (xaalyaRates.js)
+      const modele = window.XaalyaModel;
+      if (!modele || typeof modele.computeEstimates !== 'function') {
+        afficherMessage(texte('cor_js_err'));
+        return;
       }
+      const montantEnvoi = 500;
+      const ratesData = await modele.loadRates();
+      const resultat = ratesData ? modele.computeEstimates({ source: from, target: to, amount: montantEnvoi, ratesData }) : null;
+      if (!resultat || !resultat.estimates.length) {
+        afficherMessage(texte('cor_js_vide'));
+        return;
+      }
+      const offres = resultat.estimates;
+      const nombre = (v, decimales) => v.toLocaleString(locale, { maximumFractionDigits: decimales });
+
+      // 4. Remplir le tableau (textContent : aucune donnée n'est interprétée comme du HTML)
+      const lignes = offres.map((op, index) => {
+        const tr = document.createElement('tr');
+        tr.className = 'hover:bg-navy-800/30';
+        const premier = index === 0;
+        tr.append(
+          cellule(String(index + 1), 'font-bold ' + (premier ? 'text-emerald-400' : 'text-navy-400')),
+          cellule(op.profile.name, 'font-semibold text-white'),
+          cellule(`${nombre(op.effectiveCostPct, 2)} %`, 'text-navy-300'),
+          cellule(`1 ${from} = ${nombre(op.netCentral / montantEnvoi, 2)} ${to}`, 'text-navy-300'),
+          cellule(`${nombre(op.netCentral, 0)} ${to}`, 'font-black ' + (premier ? 'text-emerald-400' : 'text-white'))
+        );
+        return tr;
+      });
+      document.getElementById('page-table-body').replaceChildren(...lignes);
+
+      // 5. Mettre à jour la méthodologie et le contexte
+      const dateMaj = ratesData.updatedAt ? new Date(ratesData.updatedAt).toLocaleDateString(locale) : '-';
+      document.getElementById('page-method').textContent = texte('cor_js_method', { date: dateMaj });
+
+      const meilleur = offres[0];
+      const pire = offres[offres.length - 1];
+      const ecart = nombre(meilleur.netCentral - pire.netCentral, 0);
+
+      document.getElementById('page-context1').textContent = texte('cor_js_ctx1', { depart: nomDepart, arrivee: nomArrivee, n: offres.length, op: meilleur.profile.name });
+      document.getElementById('page-context2').textContent = texte('cor_js_ctx2', { from, to, ecart });
     }
 
     // Lancer au chargement
     document.addEventListener('DOMContentLoaded', async function() {
-      await detecterLangueParDefaut();
-      await chargerCorridor();
+      try {
+        await chargerCorridor();
+      } catch (error) {
+        console.error("Erreur:", error);
+        afficherMessage(texte('cor_js_err'));
+      }
+    });
+    // Nouvelle langue choisie : on réécrit les phrases, les pays et les nombres.
+    document.addEventListener('xaalya:langue', () => {
+      chargerCorridor().catch(() => afficherMessage(texte('cor_js_err')));
     });
   </script>
+<script src="/ticker.js" defer></script>
+<script src="/menu.js" defer></script>
+<script src="/select-popup.js" defer></script>
+<script src="/back-to-top.js" defer></script>
 </body>
 </html>

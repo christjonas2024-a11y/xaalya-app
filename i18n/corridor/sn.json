@@ -1,0 +1,23 @@
+{
+ "pageName": "Nzira",
+ "cor_intro": "Miripo nemwero wekuchinjanisa zvinosanganisirwa. Huwandu chaihwo hunovandudzwa panguva imwe chete.",
+ "cor_table_title": "Ndeupi mupi webasa ane mwero wakanakisa?",
+ "cor_th_rank": "Chinzvimbo",
+ "cor_th_op": "Mupi webasa",
+ "cor_th_fee": "Mutengo unofungidzirwa",
+ "cor_th_rate": "Mwero wakashandiswa",
+ "cor_th_recv": "Huwandu hwakagamuchirwa",
+ "cor_context_title": "Zvaunofanira kuziva usati watumira",
+ "cor_links_title": "Kuziva zvakawanda",
+ "cor_link1": "Maitiro edu nerusununguko rwedu",
+ "cor_link2": "Vashambadzi nevadyidzana",
+ "cor_link3": "Ona nzira dzese (peji rekutanga)",
+ "cor_js_title": "Tumira mari {depart} → {arrivee} | Xaalya",
+ "cor_js_h1": "Enzanisa kutumira mari kubva ku{depart} kuenda ku{arrivee}",
+ "cor_js_sub": "Pakutumira 500 {from}, izvi ndizvo zvinogamuchirwa nemugamuchiri wako mu{to}.",
+ "cor_js_err": "Kukanganisa pakurodha data.",
+ "cor_js_vide": "Hapana data renzira iyi.",
+ "cor_js_method": "Rondedzero inobva pahuwandu chaihwo hunofungidzirwa kugamuchirwa, pasina chinongedzo chekushambadzira. Mitengo yereferenzi yakanyorwa musi wa{date}.",
+ "cor_js_ctx1": "Nzira ye{depart} → {arrivee} inoshandirwa nevapi vebasa {n}. Huwandu hwakanakisa hunofungidzirwa hunopiwa na{op}.",
+ "cor_js_ctx2": "Chenjerera miripo yakavanzika: pakutumira 500 {from}, mutsauko pakati pemupi webasa akanakisa neakaipisisa unosvika {ecart} {to}. Ndosaka uchifanira kugara uchienzanisa huwandu chaihwo hunogamuchirwa."
+}
